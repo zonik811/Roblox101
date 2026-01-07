@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Dashboard de progreso personal del Curso Roblox Game Development. Visualiza tu avance y accede a todo el contenido.">
+    <title>Mi Progreso | Curso Roblox Game Development</title>
+
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/pages.css">
+
+    <!-- Favicon -->
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎮</text></svg>">
+</head>
+
+<body>
+
+    <!-- ============== HEADER ============== -->
+    <header class="main-header">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">
+                <div class="logo-icon">🎮</div>
+                <span>Roblox Dev</span>
+            </a>
+
+            <nav class="main-nav" id="main-nav">
+                <ul class="nav-links">
+                    <li><a href="index.html" class="nav-link">Inicio</a></li>
+                    <li><a href="dashboard.html" class="nav-link active">Mi Progreso</a></li>
+                    <li><a href="index.html#fases" class="nav-link">Fases</a></li>
+                    <li><a href="index.html#herramientas" class="nav-link">Herramientas</a></li>
+                </ul>
+
+                <div class="nav-actions">
+                    <button id="theme-toggle" class="btn btn-icon btn-ghost" aria-label="Cambiar tema">
+                        🌙
+                    </button>
+                    <button onclick="ModalManager.open('settings-modal')" class="btn btn-ghost">
+                        ⚙️ Configuración
+                    </button>
+                </div>
+            </nav>
+
+            <button class="mobile-menu-toggle" id="mobile-menu-toggle" aria-label="Menú">
+                ☰
+            </button>
+        </div>
+    </header>
+
+    <!-- ============== MAIN CONTENT ============== -->
+    <main class="container" style="padding: var(--space-6) var(--space-2);">
+
+        <!-- Welcome Card -->
+        <div class="welcome-card" data-animate="fadeIn">
+            <h1>¡Bienvenido, Game Developer! 🎮</h1>
+            <p>Sigue tu progreso y continúa tu viaje para crear tu primer juego en Roblox</p>
+
+            <div class="progress-overview">
+                <div class="progress-stat">
+                    <span class="progress-stat-value" data-completed-days>0</span>
+                    <span class="progress-stat-label">Días Completados</span>
+                </div>
+                <div class="progress-stat">
+                    <span class="progress-stat-value" data-progress-text>0%</span>
+                    <span class="progress-stat-label">Progreso Total</span>
+                </div>
+                <div class="progress-stat">
+                    <span class="progress-stat-value" id="badges-count">0</span>
+                    <span class="progress-stat-label">Logros Desbloqueados</span>
+                </div>
+                <div class="progress-stat">
+                    <span class="progress-stat-value" id="current-phase">Fase 1</span>
+                    <span class="progress-stat-label">Fase Actual</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Dashboard Grid -->
+        <div class="dashboard-grid">
+
+            <!-- Main Content -->
+            <div class="dashboard-main">
+
+                <!-- Progress Section -->
+                <div class="card" data-animate="fadeIn">
+                    <div class="card-header">
+                        <h2 class="card-title">📊 Progreso General</h2>
+                    </div>
+                    <div class="card-body">
+                        <div class="progress-label">
+                            <span>Progreso Total</span>
+                            <span data-progress-text>0%</span>
+                        </div>
+                        <div class="progress progress-lg">
+                            <div class="progress-bar" data-progress="total" style="width: 0%"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Phase Progress -->
+                <div class="card mt-4" data-animate="fadeIn">
+                    <div class="card-header">
+                        <h2 class="card-title">🎯 Progreso por Fase</h2>
+                    </div>
+                    <div class="card-body">
+                        <div class="flex-col gap-3">
+                            <!-- Fase 1 -->
+                            <div>
+                                <div class="progress-label">
+                                    <span><span class="phase-badge phase-badge-1">Fase 1</span> Fundamentos
+                                        Teóricos</span>
+                                    <span id="phase-1-text">0/3</span>
+                                </div>
+                                <div class="progress">
+                                    <div class="progress-bar" data-progress="phase-1" style="width: 0%"></div>
+                                </div>
+                            </div>
+
+                            <!-- Fase 2 -->
+                            <div>
+                                <div class="progress-label">
+                                    <span><span class="phase-badge phase-badge-2">Fase 2</span> Roblox Studio</span>
+                                    <span id="phase-2-text">0/4</span>
+                                </div>
+                                <div class="progress">
+                                    <div class="progress-bar" data-progress="phase-2" style="width: 0%"></div>
+                                </div>
+                            </div>
+
+                            <!-- Fase 3 -->
+                            <div>
+                                <div class="progress-label">
+                                    <span><span class="phase-badge phase-badge-3">Fase 3</span> Programación Lua</span>
+                                    <span id="phase-3-text">0/5</span>
+                                </div>
+                                <div class="progress">
+                                    <div class="progress-bar" data-progress="phase-3" style="width: 0%"></div>
+                                </div>
+                            </div>
+
+                            <!-- Fase 4 -->
+                            <div>
+                                <div class="progress-label">
+                                    <span><span class="phase-badge phase-badge-4">Fase 4</span> Mecánicas de
+                                        Juego</span>
+                                    <span id="phase-4-text">0/5</span>
+                                </div>
+                                <div class="progress">
+                                    <div class="progress-bar" data-progress="phase-4" style="width: 0%"></div>
+                                </div>
+                            </div>
+
+                            <!-- Fase 5 -->
+                            <div>
+                                <div class="progress-label">
+                                    <span><span class="phase-badge phase-badge-5">Fase 5</span> Pulido y
+                                        Publicación</span>
+                                    <span id="phase-5-text">0/4</span>
+                                </div>
+                                <div class="progress">
+                                    <div class="progress-bar" data-progress="phase-5" style="width: 0%"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Days Grid -->
+                <div class="card mt-4" data-animate="fadeIn">
+                    <div class="card-header">
+                        <h2 class="card-title">📅 Todos los Días</h2>
+                        <div class="tabs">
+                            <button class="tab active" data-tab="all-days">Todos</button>
+                            <button class="tab" data-tab="fase-1">Fase 1</button>
+                            <button class="tab" data-tab="fase-2">Fase 2</button>
+                            <button class="tab" data-tab="fase-3">Fase 3</button>
+                            <button class="tab" data-tab="fase-4">Fase 4</button>
+                            <button class="tab" data-tab="fase-5">Fase 5</button>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div id="all-days" class="tab-content active days-grid">
+                            <!-- Days will be generated by JavaScript -->
+                        </div>
+                        <div id="fase-1" class="tab-content days-grid"></div>
+                        <div id="fase-2" class="tab-content days-grid"></div>
+                        <div id="fase-3" class="tab-content days-grid"></div>
+                        <div id="fase-4" class="tab-content days-grid"></div>
+                        <div id="fase-5" class="tab-content days-grid"></div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Sidebar -->
+            <div class="dashboard-sidebar">
+
+                <!-- Quick Actions -->
+                <div class="card" data-animate="fadeIn">
+                    <div class="card-header">
+                        <h3 class="card-title">🚀 Acceso Rápido</h3>
+                    </div>
+                    <div class="card-body flex-col gap-2">
+                        <a href="herramientas/gdd-editor.html" class="btn btn-primary">
+                            📝 Editor GDD
+                        </a>
+                        <a href="herramientas/concept-creator.html" class="btn btn-secondary">
+                            💡 Generador de Conceptos
+                        </a>
+                        <a href="herramientas/game-analyzer.html" class="btn btn-success">
+                            🔍 Analizador de Juegos
+                        </a>
+                        <hr style="margin: 8px 0; border-color: var(--surface);">
+                        <a href="herramientas/color-palette.html" class="btn btn-outline">
+                            🎨 Paletas de Color
+                        </a>
+                        <a href="herramientas/task-planner.html" class="btn btn-outline">
+                            📋 Planificador de Tareas
+                        </a>
+                        <a href="herramientas/script-library.html" class="btn btn-outline">
+                            📝 Biblioteca de Scripts
+                        </a>
+                        <a href="herramientas/naming-helper.html" class="btn btn-outline">
+                            🏷️ Naming Helper
+                        </a>
+                        <hr style="margin: 8px 0; border-color: var(--surface);">
+                        <button onclick="nextDay()" class="btn btn-outline">
+                            ▶️ Continuar donde dejé
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Badges -->
+                <div class="card mt-4" data-animate="fadeIn">
+                    <div class="card-header">
+                        <h3 class="card-title">🏆 Logros</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class="badges-display" id="badges-display">
+                            <!-- Badges will be generated by JavaScript -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Resources -->
+                <div class="card mt-4" data-animate="fadeIn">
+                    <div class="card-header">
+                        <h3 class="card-title">📚 Recursos</h3>
+                    </div>
+                    <div class="card-body flex-col gap-2">
+                        <a href="https://create.roblox.com/docs" target="_blank" class="btn btn-ghost text-left">
+                            📖 Documentación Roblox
+                        </a>
+                        <a href="https://devforum.roblox.com" target="_blank" class="btn btn-ghost text-left">
+                            💬 Dev Forum
+                        </a>
+                        <a href="https://www.lua.org/manual/5.1/" target="_blank" class="btn btn-ghost text-left">
+                            📘 Manual Lua
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+    </main>
+
+    <!-- ============== SETTINGS MODAL ============== -->
+    <div class="modal-overlay" id="settings-modal">
+        <div class="modal">
+            <div class="modal-header">
+                <h2 class="modal-title">⚙️ Configuración</h2>
+                <button class="modal-close" aria-label="Cerrar">×</button>
+            </div>
+            <div class="modal-body">
+                <div class="input-group">
+                    <label class="input-label">Tema</label>
+                    <select id="theme-select" class="select-field">
+                        <option value="dark">Oscuro</option>
+                        <option value="light">Claro</option>
+                    </select>
+                </div>
+
+                <div class="alert alert-warning">
+                    <strong>⚠️ Zona de Peligro</strong>
+                </div>
+
+                <div class="flex-col gap-2">
+                    <button onclick="StorageManager.exportData()" class="btn btn-outline">
+                        💾 Exportar Datos
+                    </button>
+                    <button onclick="document.getElementById('import-file').click()" class="btn btn-outline">
+                        📥 Importar Datos
+                    </button>
+                    <input type="file" id="import-file" accept=".json" style="display: none;"
+                        onchange="handleImport(event)">
+                    <button onclick="StorageManager.clearAll()" class="btn btn-danger">
+                        🗑️ Borrar Todos los Datos
+                    </button>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-ghost" data-modal-close>Cerrar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/main.js"></script>
+    <script>
+        // Course structure
+        const courseDays = [
+            // Fase 1
+            { day: 1, title: 'Fundamentos de Videojuegos y Géneros', phase: 1, available: true },
+            { day: 2, title: 'De la Idea al Concepto', phase: 1, available: true },
+            { day: 3, title: 'Game Design Document (GDD) Completo', phase: 1, available: true },
+            // Fase 2
+            { day: 4, title: 'Introducción a Roblox Studio', phase: 2, available: true },
+            { day: 5, title: 'Objetos, Propiedades y Jerarquía', phase: 2, available: true },
+            { day: 6, title: 'Terrenos, Iluminación y Ambientación', phase: 2, available: true },
+            { day: 7, title: 'Proyecto: Construye el Mundo Base', phase: 2, available: true },
+            // Fase 3
+            { day: 8, title: 'Introducción a Lua', phase: 3, available: true },
+            { day: 9, title: 'Variables, Funciones y Condicionales', phase: 3, available: true },
+            { day: 10, title: 'Loops y Tables', phase: 3, available: true },
+            { day: 11, title: 'Eventos y Conexiones', phase: 3, available: true },
+            { day: 12, title: 'Proyecto: Primera Mecánica Interactiva', phase: 3, available: true },
+            // Fase 4
+            { day: 13, title: 'Tweening y Movimiento de Objetos', phase: 4, available: true },
+            { day: 14, title: 'Sistemas de UI Avanzados', phase: 4, available: true },
+            { day: 15, title: 'DataStore y Persistencia', phase: 4, available: true },
+            { day: 16, title: 'Mecánicas Específicas por Género', phase: 4, available: true },
+            { day: 17, title: 'Proyecto: Mecánica Avanzada Completa', phase: 4, available: true },
+            // Fase 5
+            { day: 18, title: 'Optimización y Debugging', phase: 5, available: true },
+            { day: 19, title: 'Testing y Feedback', phase: 5, available: true },
+            { day: 20, title: 'Publicación en Roblox', phase: 5, available: true },
+            { day: 21, title: 'Proyecto Final y Graduación', phase: 5, available: true }
+        ];
+
+        // Badges configuration
+        const badgesConfig = [
+            { id: 'first_step', name: 'Primer Paso', icon: '🎯', description: 'Completa tu primer día' },
+            { id: 'designer', name: 'Diseñador', icon: '✏️', description: 'Completa Fase 1' },
+            { id: 'builder', name: 'Constructor', icon: '🏗️', description: 'Completa Fase 2' },
+            { id: 'programmer', name: 'Programador', icon: '💻', description: 'Completa Fase 3' },
+            { id: 'creative', name: 'Creativo', icon: '🎨', description: 'Completa Fase 4' },
+            { id: 'publisher', name: 'Publicador', icon: '🚀', description: 'Completa Fase 5' },
+            { id: 'game_developer', name: 'Game Developer', icon: '🏆', description: 'Completa todos los días' },
+            { id: 'color_master', name: 'Maestro del Color', icon: '🎨', description: 'Usa el Generador de Paletas' },
+            { id: 'task_master', name: 'Organizador Pro', icon: '📋', description: 'Crea 10 tareas' },
+            { id: 'code_collector', name: 'Coleccionista de Código', icon: '📝', description: 'Guarda 5 snippets favoritos' },
+            { id: 'name_expert', name: 'Experto en Nombres', icon: '🏷️', description: 'Genera 20 nombres' }
+        ];
+
+        // Generate day cards
+        function generateDayCards() {
+            const progress = ProgressTracker.getProgress();
+
+            courseDays.forEach(dayInfo => {
+                const card = document.createElement('a');
+                card.href = `dias/dia-${String(dayInfo.day).padStart(2, '0')}.html`;
+                card.className = 'card card-day';
+                card.dataset.day = dayInfo.day;
+                card.dataset.phase = dayInfo.phase;  // Add phase for filtering
+
+                if (ProgressTracker.isDayCompleted(dayInfo.day)) {
+                    card.classList.add('completed');
+                }
+
+                const isCompleted = ProgressTracker.isDayCompleted(dayInfo.day);
+                const statusText = isCompleted
+                    ? '✓ Completado - Repasar contenido'
+                    : (dayInfo.available ? '▶️ Comenzar este día' : '🔒 Disponible pronto');
+
+                card.innerHTML = `
+          <div class="flex-between mb-2">
+            <span class="badge badge-primary">Día ${dayInfo.day}</span>
+            <span class="phase-badge phase-badge-${dayInfo.phase}">Fase ${dayInfo.phase}</span>
+          </div>
+          <h3 class="card-title">${dayInfo.title}</h3>
+          <p class="card-body" style="${isCompleted ? 'color: var(--success); font-weight: 500;' : ''}">
+            ${statusText}
+          </p>
+        `;
+
+                // Add to all days
+                document.getElementById('all-days').appendChild(card);
+
+                // Add to phase-specific tab
+                const phaseCard = card.cloneNode(true);
+                phaseCard.href = card.href;
+                document.getElementById(`fase-${dayInfo.phase}`).appendChild(phaseCard);
+            });
+        }
+
+        // Generate badges
+        function generateBadges() {
+            const progress = ProgressTracker.getProgress();
+            const badgesContainer = document.getElementById('badges-display');
+
+            badgesConfig.forEach(badge => {
+                const isUnlocked = progress.badges.includes(badge.id);
+
+                const badgeEl = document.createElement('div');
+                badgeEl.className = `badge-item ${isUnlocked ? 'unlocked' : 'locked'}`;
+                badgeEl.innerHTML = `
+          <div class="badge-icon">${badge.icon}</div>
+          <div class="badge-name">${badge.name}</div>
+        `;
+
+                if (isUnlocked) {
+                    badgeEl.title = badge.description;
+                } else {
+                    badgeEl.title = `🔒 ${badge.description}`;
+                }
+
+                badgesContainer.appendChild(badgeEl);
+            });
+
+            // Update badge count
+            document.getElementById('badges-count').textContent = progress.badges.length;
+        }
+
+        // Update phase progress text
+        function updatePhaseText() {
+            for (let i = 1; i <= 5; i++) {
+                const phaseProgress = ProgressTracker.getPhaseProgress(i);
+                const textEl = document.getElementById(`phase-${i}-text`);
+                if (textEl) {
+                    textEl.textContent = `${phaseProgress.completed}/${phaseProgress.total}`;
+                }
+            }
+        }
+
+        // Navigate to next uncompleted day
+        function nextDay() {
+            const progress = ProgressTracker.getProgress();
+            let nextDay = progress.currentDay;
+
+            // Find first uncompleted day
+            for (let i = 1; i <= 21; i++) {
+                if (!progress.completedDays.includes(i)) {
+                    nextDay = i;
+                    break;
+                }
+            }
+
+            if (nextDay <= 21) {
+                window.location.href = `dias/dia-${String(nextDay).padStart(2, '0')}.html`;
+            } else {
+                ProgressTracker.showNotification('¡Felicidades! Has completado todos los días del curso 🎉', 'success');
+            }
+        }
+
+        // Update current phase display
+        function updateCurrentPhase() {
+            const progress = ProgressTracker.getProgress();
+            let currentPhase = 1;
+
+            for (let i = 1; i <= 5; i++) {
+                const phaseProgress = ProgressTracker.getPhaseProgress(i);
+                if (phaseProgress.percentage < 100) {
+                    currentPhase = i;
+                    break;
+                }
+                if (i === 5 && phaseProgress.percentage === 100) {
+                    currentPhase = 5;
+                }
+            }
+
+            document.getElementById('current-phase').textContent = `Fase ${currentPhase}`;
+        }
+
+        // Handle data import
+        function handleImport(event) {
+            const file = event.target.files[0];
+            if (file) {
+                StorageManager.importData(file);
+            }
+        }
+
+        // Mobile menu toggle
+        document.getElementById('mobile-menu-toggle').addEventListener('click', () => {
+            document.getElementById('main-nav').classList.toggle('active');
+        });
+
+        // Theme selector
+        document.getElementById('theme-select').addEventListener('change', (e) => {
+            ThemeManager.setTheme(e.target.value);
+        });
+
+        // Initialize on load
+        document.addEventListener('DOMContentLoaded', () => {
+            generateDayCards();
+            generateBadges();
+            updatePhaseText();
+            updateCurrentPhase();
+
+            // Set initial theme in selector
+            document.getElementById('theme-select').value = localStorage.getItem('theme') || 'dark';
+        });
+    </script>
+</body>
+
+</html>

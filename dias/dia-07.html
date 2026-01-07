@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Día 7: Proyecto - Construye el Mundo Base - Curso Roblox Game Development">
+    <title>Día 7: Proyecto - Mundo Base | Curso Roblox</title>
+
+    <link rel="stylesheet" href="../css/main.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="../css/pages.css">
+
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏗️</text></svg>">
+</head>
+
+<body>
+
+    <header class="main-header">
+        <div class="container nav-container">
+            <a href="../index.html" class="logo">
+                <div class="logo-icon">🎮</div>
+                <span>Roblox Dev</span>
+            </a>
+
+            <nav class="main-nav">
+                <ul class="nav-links">
+                    <li><a href="../index.html" class="nav-link">Inicio</a></li>
+                    <li><a href="../dashboard.html" class="nav-link">Dashboard</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <header class="day-header">
+        <div class="container">
+            <nav class="day-nav">
+                <a href="dia-06.html" class="btn btn-ghost" style="color: white;">
+                    ← Día 6
+                </a>
+                <a href="dia-08.html" class="btn btn-outline" style="color: white; border-color: white;">
+                    Día 8 →
+                </a>
+            </nav>
+
+            <h1 class="day-title">Día 7: Proyecto - Construye el Mundo Base</h1>
+
+            <div class="day-meta">
+                <span class="badge badge-primary" style="background: white; color: var(--primary);">Día 7/21</span>
+                <span class="phase-badge"
+                    style="background: rgba(255,255,255,0.2); color: white; border-color: white;">Fase 2: Roblox
+                    Studio</span>
+                <span style="color: rgba(255,255,255,0.9);">⏱️ 2-3 horas</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="container" style="padding: var(--space-6) var(--space-2);">
+
+        <div class="alert alert-info" data-animate="fadeIn">
+            🎉 <strong>¡Proyecto Integrador!</strong> Hoy aplicarás TODO lo aprendido en la Fase 2 para construir el
+            mundo base de TU juego según tu GDD.
+        </div>
+
+        <div class="day-objectives" data-animate="fadeIn">
+            <h3>🎯 Objetivos del Proyecto</h3>
+            <ul class="objectives-list">
+                <li>Crear el mundo base de tu juego basado en tu GDD (Día 3)</li>
+                <li>Aplicar técnicas de construcción, terrenos e iluminación</li>
+                <li>Implementar una organización profesional del proyecto</li>
+                <li>Establecer las bases para añadir mecánicas después</li>
+                <li>Tener un mundo completo, pulido y listo para programar</li>
+            </ul>
+        </div>
+
+        <div class="day-content">
+
+            <section data-animate="fadeIn">
+                <h2>📋 Antes de Empezar: Revisa tu GDD</h2>
+
+                <div class="card">
+                    <p>Este proyecto se basa en el <strong>Game Design Document</strong> que creaste en el Día 3.</p>
+
+                    <h4>Abre tu GDD y revisa:</h4>
+                    <ul class="objectives-list">
+                        <li><strong>Worldbuilding:</strong> ¿Dónde ocurre tu juego? (Ciudad, naturaleza, espacio,
+                            fantasía)</li>
+                        <li><strong>Estética Visual:</strong> ¿Qué estilo tiene? (Realista, cartoon, oscuro, colorido)
+                        </li>
+                        <li><strong>Ambientación:</strong> ¿Qué hora del día? ¿Qué clima?</li>
+                        <li><strong>Mecánicas Principales:</strong> ¿Qué tipo de terreno necesitas? (Plano para
+                            carreras, vertical para obby, etc.)</li>
+                    </ul>
+
+                    <div class="mt-3">
+                        <a href="../herramientas/gdd-editor.html" class="btn btn-primary">
+                            📝 Abrir mi GDD
+                        </a>
+                    </div>
+                </div>
+
+                <div class="alert alert-warning mt-3">
+                    ⚠️ <strong>Importante:</strong> Si tu GDD no está completo, tómate 15-30 minutos para completarlo
+                    antes de empezar a construir.
+                </div>
+            </section>
+
+            <section data-animate="fadeIn">
+                <h2>🗺️ Planificación del Mundo</h2>
+
+                <div class="card">
+                    <h3>Paso 1: Define el Alcance</h3>
+                    <p>No intentes construir el juego completo hoy. Enfócate en el <strong>MVP (Minimum Viable
+                            Product)</strong>.</p>
+
+                    <div class="grid grid-2 mt-3">
+                        <div>
+                            <h4>✅ Incluir Hoy:</h4>
+                            <ul class="text-secondary">
+                                <li>Área principal de juego (donde ocurre la acción)</li>
+                                <li>Spawn point (donde aparece el jugador)</li>
+                                <li>Límites del mundo</li>
+                                <li>Estructuras básicas necesarias</li>
+                                <li>Terreno y ambientación</li>
+                            </ul>
+                        </div>
+
+                        <div>
+                            <h4>⏳ Dejar para Después:</h4>
+                            <ul class="text-secondary">
+                                <li>Decoración excesiva</li>
+                                <li>Áreas secundarias/bonus</li>
+                                <li>Animaciones complejas</li>
+                                <li>Efectos avanzados de partículas</li>
+                                <li>Scripts (Fase 3)</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card mt-3">
+                    <h3>Paso 2: Sketch del Layout</h3>
+                    <p>Antes de construir, haz un bosquejo rápido (aunque sea en papel) de cómo se verá tu mundo desde
+                        arriba.</p>
+
+                    <p><strong>Marca en tu sketch:</strong></p>
+                    <ul class="objectives-list">
+                        <li>📍 Spawn location (punto de inicio)</li>
+                        <li>🎯 Área de juego principal</li>
+                        <li>🚧 Obstáculos principales (si aplica)</li>
+                        <li>🏁 Meta o punto final (si aplica)</li>
+                        <li>🌳 Zonas de decoración</li>
+                        <li>🚫 Límites del mundo</li>
+                    </ul>
+
+                    <div class="alert alert-info mt-2">
+                        💡 No necesita ser un dibujo perfecto. Solo una guía visual de 5 minutos.
+                    </div>
+                </div>
+            </section>
+
+            <section data-animate="fadeIn">
+                <h2>🏗️ Fases de Construcción</h2>
+
+                <p>Sigue estas fases en orden para un flujo de trabajo eficiente:</p>
+
+                <div class="accordion">
+                    <div class="accordion-item">
+                        <button class="accordion-header">
+                            <span>Fase 1: Base y Terreno (30-45 min)</span>
+                            <span class="accordion-icon">▼</span>
+                        </button>
+                        <div class="accordion-content">
+                            <div class="accordion-body">
+                                <h4>1.1 Elimina el Baseplate por defecto</h4>
+                                <p class="text-secondary">Selecciona el Baseplate en el Workspace y elimínalo (Delete)
+                                </p>
+
+                                <h4 class="mt-3">1.2 Crea el terreno base</h4>
+                                <p><strong>Opción A - Para juegos con terreno natural:</strong></p>
+                                <ul>
+                                    <li>Usa <strong>Terrain Editor → Generate</strong> para crear paisaje</li>
+                                    <li>Elige el bioma según tu GDD</li>
+                                    <li>Tamaño recomendado: 512-1024</li>
+                                    <li>Modifica con Sculpt y Paint según necesites</li>
+                                </ul>
+
+                                <p class="mt-2"><strong>Opción B - Para juegos con suelo plano:</strong></p>
+                                <ul>
+                                    <li>Crea una Part grande y plana</li>
+                                    <li>Tamaño típico: 200x1x200 o más grande</li>
+                                    <li>Material: Grass, Concrete, o el que necesites</li>
+                                    <li>Anchored = true, Locked = true</li>
+                                </ul>
+
+                                <h4 class="mt-3">1.3 Define los límites</h4>
+                                <p>Crea paredes invisibles o límites naturales para que el jugador no se salga:</p>
+                                <ul>
+                                    <li>Parts invisibles (Transparency = 1, CanCollide = true) en los bordes</li>
+                                    <li>O usa terreno elevado (montañas, paredes)</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item">
+                        <button class="accordion-header">
+                            <span>Fase 2: Estructuras Principales (45-60 min)</span>
+                            <span class="accordion-icon">▼</span>
+                        </button>
+                        <div class="accordion-content">
+                            <div class="accordion-body">
+                                <h4>2.1 Construye según tu género</h4>
+
+                                <p><strong>Si tu juego es un Obby:</strong></p>
+                                <ul>
+                                    <li>Crea al menos 10 plataformas/obstáculos</li>
+                                    <li>Varía altura y dificultad progresivamente</li>
+                                    <li>Usa diferentes formas (cubos, cilindros, wedges)</li>
+                                </ul>
+
+                                <p class="mt-2"><strong>Si tu juego es Tycoon/Simulator:</strong></p>
+                                <ul>
+                                    <li>Crea el área de construcción/trabajo del jugador</li>
+                                    <li>Añade estructuras iniciales (edificio principal)</li>
+                                    <li>Deja espacio para expansión</li>
+                                </ul>
+
+                                <p class="mt-2"><strong>Si tu juego es RPG/Adventure:</strong></p>
+                                <ul>
+                                    <li>Crea el pueblo/área inicial</li>
+                                    <li>Construye 2-3 edificios básicos</li>
+                                    <li>Define caminos principales</li>
+                                </ul>
+
+                                <p class="mt-2"><strong>Si tu juego es otro género:</strong></p>
+                                <ul>
+                                    <li>Construye las estructuras que tu GDD especifica</li>
+                                    <li>Enfócate en la funcionalidad, no en detalles</li>
+                                </ul>
+
+                                <h4 class="mt-3">2.2 Organiza en Models</h4>
+                                <p>Mientras construyes:</p>
+                                <ul>
+                                    <li>Agrupa objetos relacionados en Models (Ctrl + G)</li>
+                                    <li>Usa nombres descriptivos</li>
+                                    <li>Establece PrimaryPart en cada Model</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item">
+                        <button class="accordion-header">
+                            <span>Fase 3: Spawn y Gameplay (20-30 min)</span>
+                            <span class="accordion-icon">▼</span>
+                        </button>
+                        <div class="accordion-content">
+                            <div class="accordion-body">
+                                <h4>3.1 Configura el SpawnLocation</h4>
+                                <ol>
+                                    <li>En Home → Gameplay, añade un <strong>SpawnLocation</strong></li>
+                                    <li>Colócalo donde quieres que aparezca el jugador</li>
+                                    <li>Ajusta su tamaño y color si quieres</li>
+                                    <li>Propiedades importantes:
+                                        <ul>
+                                            <li><strong>Neutral = true</strong> (todos los equipos pueden usar)</li>
+                                            <li><strong>Duration = 5-10</strong> (tiempo de respawn)</li>
+                                        </ul>
+                                    </li>
+                                </ol>
+
+                                <h4 class="mt-3">3.2 Prueba el flujo de juego</h4>
+                                <ul>
+                                    <li>Presiona Play (F5)</li>
+                                    <li>Verifica que spawns en el lugar correcto</li>
+                                    <li>Camina por el mundo completo</li>
+                                    <li>Prueba que las colisiones funcionan correctamente</li>
+                                    <li>Verifica que no hay "agujeros" por donde caer</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item">
+                        <button class="accordion-header">
+                            <span>Fase 4: Iluminación y Ambiente (30-45 min)</span>
+                            <span class="accordion-icon">▼</span>
+                        </button>
+                        <div class="accordion-content">
+                            <div class="accordion-body">
+                                <h4>4.1 Configura Lighting según tu GDD</h4>
+                                <p>Revisa la sección "Estética Visual" de tu GDD y configura:</p>
+                                <ul>
+                                    <li><strong>TimeOfDay:</strong> Según la atmósfera que quieres</li>
+                                    <li><strong>Brightness:</strong> Ajusta para visibilidad</li>
+                                    <li><strong>Ambient:</strong> Color de luz ambiental</li>
+                                    <li><strong>Fog (opcional):</strong> Para profundidad o misterio</li>
+                                </ul>
+
+                                <h4 class="mt-3">4.2 Añade un SkyBox</h4>
+                                <ul>
+                                    <li>Busca en la Toolbox un SkyBox apropiado</li>
+                                    <li>O usa el sky por defecto con configuraciones personalizadas</li>
+                                </ul>
+
+                                <h4 class="mt-3">4.3 Añade luces puntuales (si necesitas)</h4>
+                                <ul>
+                                    <li>PointLights en lámparas o antorchas</li>
+                                    <li>SpotLights para áreas específicas</li>
+                                    <li>Recuerda: no más de 15-20 luces visibles a la vez</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item">
+                        <button class="accordion-header">
+                            <span>Fase 5: Organización Final (15-20 min)</span>
+                            <span class="accordion-icon">▼</span>
+                        </button>
+                        <div class="accordion-content">
+                            <div class="accordion-body">
+                                <h4>5.1 Estructura tu Workspace</h4>
+                                <p>Organiza todo en una jerarquía clara:</p>
+                                <pre><code>📁 Workspace
+├── 🗂️ Escenario
+│   ├── 🏔️ Terreno
+│   ├── 🏠 EdificiosPrincipales
+│   └── 🌳 Decoracion
+├── 🗂️ Gameplay
+│   ├── 🎮 SpawnLocation
+│   └── 🎯 [Objetos de juego]
+└── 🗂️ Limites
+    └── 🚧 ParadesInvisibles</code></pre>
+
+                                <h4 class="mt-3">5.2 Checklist de Organización</h4>
+                                <ul>
+                                    <li>☑️ Todo tiene nombres descriptivos</li>
+                                    <li>☑️ Objetos similares agrupados en Models</li>
+                                    <li>☑️ Models tienen PrimaryPart definida</li>
+                                    <li>☑️ Suelo y paredes están Anchored</li>
+                                    <li>☑️ Objetos que no deben moverse están Locked</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section data-animate="fadeIn">
+                <h2>✅ Lista de Verificación Final</h2>
+
+                <div class="card">
+                    <h3>Antes de Marcar como Completado</h3>
+
+                    <p>Asegúrate de que tu mundo cumple con estos criterios:</p>
+
+                    <div class="grid grid-2">
+                        <div>
+                            <h4>🏗️ Construcción</h4>
+                            <ul class="text-secondary">
+                                <li>☑️ Terreno/base completo</li>
+                                <li>☑️ Área de juego principal construida</li>
+                                <li>☑️ Spawn location configurado</li>
+                                <li>☑️ Límites del mundo definidos</li>
+                                <li>☑️ Colisiones funcionan correctamente</li>
+                            </ul>
+                        </div>
+
+                        <div>
+                            <h4>🎨 Estética</h4>
+                            <ul class="text-secondary">
+                                <li>☑️ Iluminación configurada</li>
+                                <li>☑️ Colores coherentes con el tema</li>
+                                <li>☑️ Materiales apropiados</li>
+                                <li>☑️ SkyBox instalado (opcional)</li>
+                                <li>☑️ Atmósfera general apropiada</li>
+                            </ul>
+                        </div>
+
+                        <div>
+                            <h4>🗂️ Organización</h4>
+                            <ul class="text-secondary">
+                                <li>☑️ Workspace bien estructurado</li>
+                                <li>☑️ Nombres descriptivos</li>
+                                <li>☑️ Models con PrimaryPart</li>
+                                <li>☑️ Objetos correctamente Anchored/Locked</li>
+                            </ul>
+                        </div>
+
+                        <div>
+                            <h4>🎮 Funcionalidad</h4>
+                            <ul class="text-secondary">
+                                <li>☑️ Se puede caminar por todo el mundo</li>
+                                <li>☑️ No hay bugs visuales obvios</li>
+                                <li>☑️ El jugador no puede caer infinitamente</li>
+                                <li>☑️ Spawns en el lugar correcto</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section data-animate="fadeIn">
+                <h2>💡 Consejos Importantes</h2>
+
+                <div class="grid grid-2">
+                    <div class="card">
+                        <h4>⏰ Gestión del Tiempo</h4>
+                        <p class="text-secondary">Este proyecto debería tomar 2-3 horas. Si te toma más:</p>
+                        <ul class="text-secondary">
+                            <li>Puede que estés siendo demasiado detallista</li>
+                            <li>Enfócate en lo esencial primero</li>
+                            <li>Siempre puedes mejorar después</li>
+                        </ul>
+                    </div>
+
+                    <div class="card">
+                        <h4>🎯 Scope Creep</h4>
+                        <p class="text-secondary">Es fácil querer añadir "solo una cosa más":</p>
+                        <ul class="text-secondary">
+                            <li>Mantente fiel a tu GDD original</li>
+                            <li>Anota ideas extras para después</li>
+                            <li>Recuerda: un MVP funcional > un proyecto incompleto perfecto</li>
+                        </ul>
+                    </div>
+
+                    <div class="card">
+                        <h4>🔧 Iteración</h4>
+                        <p class="text-secondary">Este no es el mundo final:</p>
+                        <ul class="text-secondary">
+                            <li>Está bien si no es perfecto</li>
+                            <li>Podrás mejorarlo más adelante</li>
+                            <li>Lo importante es tener una base sólida</li>
+                        </ul>
+                    </div>
+
+                    <div class="card">
+                        <h4>💾 Guarda Frecuentemente</h4>
+                        <p class="text-secondary">Protege tu trabajo:</p>
+                        <ul class="text-secondary">
+                            <li>Ctrl + S cada 10-15 minutos</li>
+                            <li>File → Publish to Roblox regularmente</li>
+                            <li>Considera guardar versiones (v1, v2, etc.)</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <section data-animate="fadeIn">
+                <h2>🎉 Al Terminar</h2>
+
+                <div class="card"
+                    style="background: linear-gradient(135deg, rgba(230, 57, 70, 0.1), rgba(69, 123, 157, 0.1));">
+                    <h3>¡Felicidades! Has completado la Fase 2</h3>
+
+                    <p>Si has llegado hasta aquí con tu mundo base completado, ya tienes:</p>
+                    <ul class="objectives-list">
+                        <li>✅ Un concepto sólido y documentado (GDD)</li>
+                        <li>✅ Dominio de las herramientas de Roblox Studio</li>
+                        <li>✅ Un mundo visualmente coherente y funcional</li>
+                        <li>✅ Las bases para añadir mecánicas de juego</li>
+                    </ul>
+
+                    <div class="alert alert-info mt-3">
+                        🚀 <strong>Próximos pasos:</strong> En la Fase 3 (Días 8-12) aprenderás programación en Lua para
+                        dar vida a tu mundo con mecánicas, interactividad y lógica de juego.
+                    </div>
+
+                    <h4 class="mt-4">Guarda tu Proyecto</h4>
+                    <ol class="objectives-list">
+                        <li><strong>File → Publish to Roblox</strong></li>
+                        <li>Dale un nombre descriptivo: "[NombreJuego]_MundoBase_v1"</li>
+                        <li>Añade descripción y tags apropiados</li>
+                        <li>Guárdalo como "Private" por ahora</li>
+                    </ol>
+
+                    <div class="alert alert-success mt-3">
+                        🏆 <strong>¡Badge desbloqueado!</strong> Al completar este día, desbloquearás el badge
+                        "Constructor" por completar la Fase 2.
+                    </div>
+                </div>
+            </section>
+
+            <section data-animate="fadeIn">
+                <h2>📚 Recursos de Inspiración</h2>
+                <div class="grid grid-2">
+                    <a href="https://www.roblox.com/discover" target="_blank" class="card"
+                        style="text-decoration: none;">
+                        <h4>🎮 Roblox Discover</h4>
+                        <p class="text-secondary">Explora juegos populares para inspirarte</p>
+                    </a>
+
+                    <a href="https://create.roblox.com/docs/resources/beyond-the-dark" target="_blank" class="card"
+                        style="text-decoration: none;">
+                        <h4>🎨 Case Studies</h4>
+                        <p class="text-secondary">Aprende cómo se hicieron juegos exitosos</p>
+                    </a>
+                </div>
+            </section>
+
+        </div>
+
+        <div class="day-footer" data-animate="fadeIn">
+            <div class="completion-checkbox" id="completion-checkbox">
+                <input type="checkbox" id="day-complete" onchange="toggleDayCompletion(7)">
+                <label for="day-complete">Marcar día como completado</label>
+            </div>
+
+            <div class="flex gap-2">
+                <a href="dia-06.html" class="btn btn-ghost">
+                    ← Día 6
+                </a>
+                <a href="dia-08.html" class="btn btn-primary">
+                    Día 8: Introducción a Lua →
+                </a>
+            </div>
+        </div>
+
+    </main>
+
+    <script src="../js/main.js"></script>
+    <script>
+        window.addEventListener('DOMContentLoaded', () => {
+            const checkbox = document.getElementById('day-complete');
+            const container = document.getElementById('completion-checkbox');
+
+            if (ProgressTracker.isDayCompleted(7)) {
+                checkbox.checked = true;
+                container.classList.add('checked');
+            }
+        });
+
+        function toggleDayCompletion(dayNumber) {
+            const checkbox = document.getElementById('day-complete');
+            const container = document.getElementById('completion-checkbox');
+
+            if (checkbox.checked) {
+                ProgressTracker.completeDay(dayNumber);
+                container.classList.add('checked');
+            } else {
+                ProgressTracker.uncompleteDay(dayNumber);
+                container.classList.remove('checked');
+            }
+
+            updateProgressDisplays();
+        }
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Día 17: Proyecto - Mecánica Avanzada Completa - Curso Roblox Game Development">
+    <title>Día 17: Proyecto Avanzado | Curso Roblox</title>
+
+    <link rel="stylesheet" href="../css/main.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="../css/pages.css">
+
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚀</text></svg>">
+</head>
+
+<body>
+
+    <header class="main-header">
+        <div class="container nav-container">
+            <a href="../index.html" class="logo">
+                <div class="logo-icon">🎮</div>
+                <span>Roblox Dev</span>
+            </a>
+
+            <nav class="main-nav">
+                <ul class="nav-links">
+                    <li><a href="../index.html" class="nav-link">Inicio</a></li>
+                    <li><a href="../dashboard.html" class="nav-link">Dashboard</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <header class="day-header">
+        <div class="container">
+            <nav class="day-nav">
+                <a href="dia-16.html" class="btn btn-ghost" style="color: white;">
+                    ← Día 16
+                </a>
+                <a href="dia-18.html" class="btn btn-outline" style="color: white; border-color: white;">
+                    Día 18 →
+                </a>
+            </nav>
+
+            <h1 class="day-title">Día 17: Proyecto - Mecánica Avanzada Completa</h1>
+
+            <div class="day-meta">
+                <span class="badge badge-primary" style="background: white; color: var(--primary);">Día 17/21</span>
+                <span class="phase-badge"
+                    style="background: rgba(255,255,255,0.2); color: white; border-color: white;">Fase 4: Mecánicas
+                    Avanzadas</span>
+                <span style="color: rgba(255,255,255,0.9);">⏱️ 3-5 horas</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="container" style="padding: var(--space-6) var(--space-2);">
+
+        <div class="alert alert-info" data-animate="fadeIn">
+            🎉 <strong>¡Proyecto Final de la Fase 4!</strong> Integra TODAS las mecánicas avanzadas aprendidas en un
+            sistema completo y funcional.
+        </div>
+
+        <div class="day-objectives" data-animate="fadeIn">
+            <h3>🎯 Objetivos del Proyecto</h3>
+            <ul class="objectives-list">
+                <li>Integrar tweening, UI, DataStore y mecánicas de género</li>
+                <li>Crear un sistema jugable de principio a fin</li>
+                <li>Implementar guardado de progreso</li>
+                <li>Añadir UI informativa y funcional</li>
+                <li>Pulir con animaciones y feedback</li>
+            </ul>
+        </div>
+
+        <div class="day-content">
+
+            <section data-animate="fadeIn">
+                <h2>📋 Requisitos del Proyecto</h2>
+
+                <div class="card">
+                    <h3>Tu juego debe tener:</h3>
+
+                    <div class="grid grid-2">
+                        <div>
+                            <h4>✅ Mecánicas Core</h4>
+                            <ul class="text-secondary">
+                                <li>Loop de juego completo (inicio → juego → fin)</li>
+                                <li>Al menos 2 mecánicas principales</li>
+                                <li>Sistema de progresión</li>
+                                <li>Condiciones de victoria/objetivo</li>
+                            </ul>
+                        </div>
+
+                        <div>
+                            <h4>✅ Sistemas Técnicos</h4>
+                            <ul class="text-secondary">
+                                <li>DataStore (guardado/carga)</li>
+                                <li>UI funcional (HUD + menús)</li>
+                                <li>Al menos 3 objetos con tweens</li>
+                                <li>Feedback visual/sonoro</li>
+                            </ul>
+                        </div>
+
+                        <div>
+                            <h4>✅ Pulido</h4>
+                            <ul class="text-secondary">
+                                <li>Instrucciones claras para el jugador</li>
+                                <li>Sin bugs obvios</li>
+                                <li>Estéticamente coherente</li>
+                                <li>Código bien comentado</li>
+                            </ul>
+                        </div>
+
+                        <div>
+                            <h4>✅ Organización</h4>
+                            <ul class="text-secondary">
+                                <li>Scripts en ubicaciones correctas</li>
+                                <li>Nombres descriptivos</li>
+                                <li>Jerarquía limpia en Explorer</li>
+                                <li>Uso de Models y carpetas</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section data-animate="fadeIn">
+                <h2>🏗️ Fases de Desarrollo</h2>
+
+                <div class="accordion">
+                    <div class="accordion-item">
+                        <button class="accordion-header">
+                            <span>Fase 1: Integración de Sistemas Base (1-2 horas)</span>
+                            <span class="accordion-icon">▼</span>
+                        </button>
+                        <div class="accordion-content">
+                            <div class="accordion-body">
+                                <h4>1.1 DataStore + Leaderstats</h4>
+                                <p>Implementa sistema completo de guardado para:</p>
+                                <ul>
+                                    <li>Monedas/puntos</li>
+                                    <li>Nivel/experiencia</li>
+                                    <li>Items desbloqueados</li>
+                                    <li>Checkpoint o progreso actual</li>
+                                </ul>
+
+                                <h4 class="mt-3">1.2 HUD Principal</h4>
+                                <p>Crea ScreenGui con:</p>
+                                <ul>
+                                    <li>Display de stats principales</li>
+                                    <li>Barra de progreso (si aplica)</li>
+                                    <li>Contador de objetivo</li>
+                                    <li>Botón de menú/pausa</li>
+                                </ul>
+
+                                <h4 class="mt-3">1.3 Conectar Sistemas</h4>
+                                <p>Asegura que:</p>
+                                <ul>
+                                    <li>UI se actualiza cuando cambian stats</li>
+                                    <li>Cambios se guardan en DataStore</li>
+                                    <li>Al reentrar, carga datos correctamente</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item">
+                        <button class="accordion-header">
+                            <span>Fase 2: Mecánicas de Gameplay (1-2 horas)</span>
+                            <span class="accordion-icon">▼</span>
+                        </button>
+                        <div class="accordion-content">
+                            <div class="accordion-body">
+                                <h4>2.1 Mecánica Principal</h4>
+                                <p>Implementa la mecánica CORE de tu juego:</p>
+                                <ul>
+                                    <li><strong>Obby:</strong> Nivel completo con checkpoints y meta</li>
+                                    <li><strong>Tycoon:</strong> Sistema de generación + compras funcional</li>
+                                    <li><strong>RPG:</strong> Combate + inventario básico</li>
+                                    <li><strong>Simulator:</strong> Click farming + upgrades</li>
+                                </ul>
+
+                                <h4 class="mt-3">2.2 Mecánica Secundaria</h4>
+                                <p>Añade una mecánica complementaria:</p>
+                                <ul>
+                                    <li>Power-ups</li>
+                                    <li>Tienda de items</li>
+                                    <li>Sistema de niveles</li>
+                                    <li>Coleccionables</li>
+                                </ul>
+
+                                <h4 class="mt-3">2.3 Loop de Juego</h4>
+                                <p>Define claramente:</p>
+                                <ul>
+                                    <li>¿Cómo empieza el jugador?</li>
+                                    <li>¿Qué hace repetidamente?</li>
+                                    <li>¿Cuál es el objetivo/meta?</li>
+                                    <li>¿Hay recompensas/progresión?</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item">
+                        <button class="accordion-header">
+                            <span>Fase 3: Animaciones y Feedback (45-60 min)</span>
+                            <span class="accordion-icon">▼</span>
+                        </button>
+                        <div class="accordion-content">
+                            <div class="accordion-body">
+                                <h4>3.1 Tweens en Objetos Clave</h4>
+                                <ul>
+                                    <li>Plataformas móviles con tweens suaves</li>
+                                    <li>Items coleccionables que giran/flotan</li>
+                                    <li>Puertas que se abren/cierran animadas</li>
+                                    <li>Efectos visuales en power-ups</li>
+                                </ul>
+
+                                <h4 class="mt-3">3.2 Animaciones de UI</h4>
+                                <ul>
+                                    <li>Menú que se desliza al abrir</li>
+                                    <li>Notificaciones que aparecen/desaparecen</li>
+                                    <li>Botones con hover effects</li>
+                                    <li>Counter que se actualiza con tween</li>
+                                </ul>
+
+                                <h4 class="mt-3">3.3 Feedback</h4>
+                                <ul>
+                                    <li>Mensajes para acciones importantes</li>
+                                    <li>Cambios visuales (colores, partículas)</li>
+                                    <li>Sonidos (opcional pero recomendado)</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item">
+                        <button class="accordion-header">
+                            <span>Fase 4: Pulido y Testing (30-45 min)</span>
+                            <span class="accordion-icon">▼</span>
+                        </button>
+                        <div class="accordion-content">
+                            <div class="accordion-body">
+                                <h4>4.1 Testing Exhaustivo</h4>
+                                <p>Prueba estos escenarios:</p>
+                                <ul>
+                                    <li>Jugador nuevo (primera vez)</li>
+                                    <li>Jugador que regresa (carga datos)</li>
+                                    <li>Completar objetivo principal</li>
+                                    <li>Gastar todos los recursos</li>
+                                    <li>Morir/fallar (si aplica)</li>
+                                </ul>
+
+                                <h4 class="mt-3">4.2 Bugs Comunes</h4>
+                                <p>Verifica:</p>
+                                <ul>
+                                    <li>No hay errores en Output</li>
+                                    <li>DataStore guarda correctamente</li>
+                                    <li>UI no se sale de pantalla</li>
+                                    <li>Tweens no se atascan</li>
+                                    <li>No hay infinite loops accidentales</li>
+                                </ul>
+
+                                <h4 class="mt-3">4.3 Documentación</h4>
+                                <ul>
+                                    <li>Comentarios en código complejo</li>
+                                    <li>README con instrucciones (opcional)</li>
+                                    <li>Descripción del juego para publicar</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section data-animate="fadeIn">
+                <h2>✅ Checklist Final de Verificación</h2>
+
+                <div class="card">
+                    <h3>Antes de Marcar como Completado</h3>
+
+                    <div class="grid grid-2">
+                        <div>
+                            <h4>💻 Funcionalidad</h4>
+                            <ul class="text-secondary">
+                                <li>☑️ El juego se puede jugar de inicio a fin</li>
+                                <li>☑️ Todas las mecánicas funcionan correctamente</li>
+                                <li>☑️ DataStore guarda y carga bien</li>
+                                <li>☑️ UI muestra información correcta</li>
+                                <li>☑️ No hay bugs críticos</li>
+                                <li>☑️ Se probó con múltiples jugadores (si es multiplayer)</li>
+                            </ul>
+                        </div>
+
+                        <div>
+                            <h4>✨ Pulido</h4>
+                            <ul class="text-secondary">
+                                <li>☑️ Al menos 3 objetos con tweens</li>
+                                <li>☑️ UI con animaciones</li>
+                                <li>☑️ Feedback claro al jugador</li>
+                                <li>☑️ Instrucciones visibles</li>
+                                <li>☑️ Estéticamente consistente</li>
+                                <li>☑️ Colores y tema coherentes</li>
+                            </ul>
+                        </div>
+
+                        <div>
+                            <h4>🗂️ Organización</h4>
+                            <ul class="text-secondary">
+                                <li>☑️ Scripts en carpetas correctas</li>
+                                <li>☑️ Nombres descriptivos en todo</li>
+                                <li>☑️ Explorer bien organizado</li>
+                                <li>☑️ Uso de Models donde corresponde</li>
+                                <li>☑️ Assets organizados</li>
+                            </ul>
+                        </div>
+
+                        <div>
+                            <h4>📖 Código</h4>
+                            <ul class="text-secondary">
+                                <li>☑️ Comentarios en secciones complejas</li>
+                                <li>☑️ Variables con nombres claros</li>
+                                <li>☑️ Sin código comentado/basura</li>
+                                <li>☑️ Funciones bien estructuradas</li>
+                                <li>☑️ Sin warnings en Output</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section data-animate="fadeIn">
+                <h2>🎓 Reflexión de la Fase 4</h2>
+
+                <div class="card"
+                    style="background: linear-gradient(135deg, rgba(230, 57, 70, 0.1), rgba(69, 123, 157, 0.1));">
+                    <h3>¿Qué has logrado en la Fase 4?</h3>
+
+                    <p>Si completaste este proyecto, ahora dominas:</p>
+                    <ul class="objectives-list">
+                        <li>✅ Tweening para animaciones profesionales</li>
+                        <li>✅ Sistemas de UI complejos y funcionales</li>
+                        <li>✅ Persistencia de datos con DataStore</li>
+                        <li>✅ Mecánicas específicas de tu género</li>
+                        <li>✅ Integración de múltiples sistemas</li>
+                        <li>✅ Desarrollo de juegos completos</li>
+                    </ul>
+
+                    <div class="alert alert-success mt-3">
+                        🏆 <strong>¡Milestone épico!</strong> Al completar este día, desbloquearás el badge "Maestro"
+                        por completar la Fase 4 completa.
+                    </div>
+
+                    <div class="alert alert-info mt-3">
+                        🚀 <strong>Próximos pasos:</strong> En la Fase 5 (Días 18-20) aprenderás a pulir, optimizar y
+                        publicar tu juego para que el mundo lo juegue.
+                    </div>
+                </div>
+            </section>
+
+            <section data-animate="fadeIn">
+                <h2>💡 Tips para el Éxito</h2>
+
+                <div class="grid grid-2">
+                    <div class="card">
+                        <h4>Gestión del Tiempo</h4>
+                        <ul class="text-secondary">
+                            <li>Divide el proyecto en sesiones</li>
+                            <li>Prioriza funcionalidad sobre perfección</li>
+                            <li>Guarda frecuentemente</li>
+                            <li>Publica a Roblox como backup</li>
+                        </ul>
+                    </div>
+
+                    <div class="card">
+                        <h4>Si te Atascas</h4>
+                        <ul class="text-secondary">
+                            <li>Revisa días anteriores del curso</li>
+                            <li>Consulta la documentación de Roblox</li>
+                            <li>Simplifica la mecánica problemática</li>
+                            <li>Pide ayuda en DevForum</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <section data-animate="fadeIn">
+                <h2>📚 Recursos Finales</h2>
+                <div class="grid grid-2">
+                    <a href="https://create.roblox.com/docs" target="_blank" class="card"
+                        style="text-decoration: none;">
+                        <h4>📖 Roblox Documentation</h4>
+                        <p class="text-secondary">Referencia completa</p>
+                    </a>
+
+                    <a href="https://devforum.roblox.com/" target="_blank" class="card" style="text-decoration: none;">
+                        <h4>💬 Developer Forum</h4>
+                        <p class="text-secondary">Comunidad de ayuda</p>
+                    </a>
+                </div>
+            </section>
+
+        </div>
+
+        <div class="day-footer" data-animate="fadeIn">
+            <div class="completion-checkbox" id="completion-checkbox">
+                <input type="checkbox" id="day-complete" onchange="toggleDayCompletion(17)">
+                <label for="day-complete">Marcar día como completado</label>
+            </div>
+
+            <div class="flex gap-2">
+                <a href="dia-16.html" class="btn btn-ghost">
+                    ← Día 16
+                </a>
+                <a href="dia-18.html" class="btn btn-primary">
+                    Día 18: Fase 5 - Pulido →
+                </a>
+            </div>
+        </div>
+
+    </main>
+
+    <script src="../js/main.js"></script>
+    <script>
+        window.addEventListener('DOMContentLoaded', () => {
+            const checkbox = document.getElementById('day-complete');
+            const container = document.getElementById('completion-checkbox');
+
+            if (ProgressTracker.isDayCompleted(17)) {
+                checkbox.checked = true;
+                container.classList.add('checked');
+            }
+        });
+
+        function toggleDayCompletion(dayNumber) {
+            const checkbox = document.getElementById('day-complete');
+            const container = document.getElementById('completion-checkbox');
+
+            if (checkbox.checked) {
+                ProgressTracker.completeDay(dayNumber);
+                container.classList.add('checked');
+            } else {
+                ProgressTracker.uncompleteDay(dayNumber);
+                container.classList.remove('checked');
+            }
+
+            updateProgressDisplays();
+        }
+    </script>
+</body>
+
+</html>

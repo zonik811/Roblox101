@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Día 18: Optimización y Debugging - Curso Roblox Game Development">
+    <title>Día 18: Optimización y Debugging | Curso Roblox</title>
+
+    <link rel="stylesheet" href="../css/main.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="../css/pages.css">
+
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
+</head>
+
+<body>
+
+    <header class="main-header">
+        <div class="container nav-container">
+            <a href="../index.html" class="logo">
+                <div class="logo-icon">🎮</div>
+                <span>Roblox Dev</span>
+            </a>
+
+            <nav class="main-nav">
+                <ul class="nav-links">
+                    <li><a href="../index.html" class="nav-link">Inicio</a></li>
+                    <li><a href="../dashboard.html" class="nav-link">Dashboard</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <header class="day-header">
+        <div class="container">
+            <nav class="day-nav">
+                <a href="dia-17.html" class="btn btn-ghost" style="color: white;">
+                    ← Día 17
+                </a>
+                <a href="dia-19.html" class="btn btn-outline" style="color: white; border-color: white;">
+                    Día 19 →
+                </a>
+            </nav>
+
+            <h1 class="day-title">Día 18: Optimización y Debugging</h1>
+
+            <div class="day-meta">
+                <span class="badge badge-primary" style="background: white; color: var(--primary);">Día 18/21</span>
+                <span class="phase-badge"
+                    style="background: rgba(255,255,255,0.2); color: white; border-color: white;">Fase 5: Pulido y
+                    Publicación</span>
+                <span style="color: rgba(255,255,255,0.9);">⏱️ 60-90 minutos</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="container" style="padding: var(--space-6) var(--space-2);">
+
+        <div class="alert alert-info" data-animate="fadeIn">
+            ⚡ <strong>¡Bienvenido a la Fase Final!</strong> Ahora pulirás tu juego para que funcione perfectamente y
+            esté listo para publicar.
+        </div>
+
+        <div class="day-objectives" data-animate="fadeIn">
+            <h3>🎯 Objetivos de Aprendizaje</h3>
+            <ul class="objectives-list">
+                <li>Identificar y solucionar bugs comunes</li>
+                <li>Optimizar el rendimiento del juego</li>
+                <li>Usar herramientas de debugging de Roblox</li>
+                <li>Mejorar la experiencia del jugador</li>
+                <li>Preparar el juego para publicación</li>
+            </ul>
+        </div>
+
+        <div class="day-content">
+
+            <section data-animate="fadeIn">
+                <h2>🐛 Debugging: Encontrar y Arreglar Errores</h2>
+
+                <div class="card">
+                    <h3>Herramientas de Debugging</h3>
+
+                    <h4>1. Output Window</h4>
+                    <p>Tu mejor amiga. Revísala SIEMPRE:</p>
+                    <ul>
+                        <li>Errores en rojo</li>
+                        <li>Warnings en amarillo</li>
+                        <li>Tus prints en blanco</li>
+                    </ul>
+
+                    <h4 class="mt-3">2. Breakpoints y Debug Mode</h4>
+                    <p>En Studio, puedes pausar la ejecución:</p>
+                    <ul>
+                        <li>Haz clic en el número de línea para añadir breakpoint</li>
+                        <li>Run con F8 (modo debug)</li>
+                        <li>Inspecciona variables en ese momento</li>
+                    </ul>
+
+                    <h4 class="mt-3">3. Developer Console (F9)</h4>
+                    <p>Muestra logs, errores, y estadísticas del servidor:</p>
+                    <ul>
+                        <li>Server: Errores del servidor</li>
+                        <li>Client: Errores del cliente</li>
+                        <li>Log: Todos los prints</li>
+                        <li>Memory: Uso de memoria</li>
+                    </ul>
+                </div>
+            </section>
+
+            <section data-animate="fadeIn">
+                <h2>🔧 Errores Comunes y Soluciones</h2>
+
+                <div class="accordion">
+                    <div class="accordion-item">
+                        <button class="accordion-header">
+                            <span>"attempt to index nil" - El Más Común</span>
+                            <span class="accordion-icon">▼</span>
+                        </button>
+                        <div class="accordion-content">
+                            <div class="accordion-body">
+                                <p><strong>Problema:</strong> Intentas acceder a algo que no existe</p>
+
+                                <pre><code>-- ❌ Error
+local parte = workspace.MiParte  -- Si no existe, es nil
+parte.Color = Color3.new(1,0,0)  -- Error!
+
+-- ✅ Solución
+local parte = workspace:FindFirstChild("MiParte")
+if parte then
+    parte.Color = Color3.new(1,0,0)
+else
+    warn("MiParte no encontrada")
+end</code></pre>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item">
+                        <button class="accordion-header">
+                            <span>Infinite Loops - Juego se Congela</span>
+                            <span class="accordion-icon">▼</span>
+                        </button>
+                        <div class="accordion-content">
+                            <div class="accordion-body">
+                                <pre><code>-- ❌ Error - Loop infinito sin wait
+while true do
+    print("Ejecutando")
+    -- Sin wait, congela el juego
+end
+
+-- ✅ Solución
+while true do
+    print("Ejecutando")
+    wait(1)  -- SIEMPRE añade wait en loops infinitos
+end</code></pre>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item">
+                        <button class="accordion-header">
+                            <span>DataStore Fails - No Guarda Datos</span>
+                            <span class="accordion-icon">▼</span>
+                        </button>
+                        <div class="accordion-content">
+                            <div class="accordion-body">
+                                <pre><code>-- ✅ Siempre usa pcall
+local success, errorMsg = pcall(function()
+    dataStore:SetAsync(key, data)
+end)
+
+if not success then
+    warn("Error guardando datos:", errorMsg)
+    -- Intenta de nuevo o loguea
+end</code></pre>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section data-animate="fadeIn">
+                <h2>⚡ Optimización de Rendimiento</h2>
+
+                <div class="card">
+                    <h3>Reglas de Oro</h3>
+
+                    <h4>1. Limita Loops Costosos</h4>
+                    <pre><code>-- ❌ Malo - Loop cada frame
+game:GetService("RunService").Heartbeat:Connect(function()
+    -- Código pesado aquí
+end)
+
+-- ✅ Mejor - Loop cada X tiempo
+while true do
+    wait(0.5)  -- Solo cada medio segundo
+    -- Código aquí
+end</code></pre>
+
+                    <h4 class="mt-3">2. Usa :GetChildren() con Cuidado</h4>
+                    <pre><code>-- ❌ Malo - Busca en todo Workspace cada vez
+for _, part in pairs(workspace:GetDescendants()) do
+    -- Muy costoso
+end
+
+-- ✅ Mejor - Guarda referencia
+local partsFolder = workspace.PartsFolder
+for _, part in pairs(partsFolder:GetChildren()) do
+    -- Más eficiente
+end</code></pre>
+
+                    <h4 class="mt-3">3. Limita Tweens Simultáneos</h4>
+                    <p>No crees cientos de tweens a la vez. Limita a 10-20 objetos animados visibles.</p>
+
+                    <h4 class="mt-3">4. Streaming Enabled</h4>
+                    <p>Para mundos grandes, activa StreamingEnabled en Workspace para cargar solo lo que el jugador ve.
+                    </p>
+                </div>
+            </section>
+
+            <section data-animate="fadeIn">
+                <h2>📊 Stats para Monitorear</h2>
+
+                <div class="card">
+                    <p>Presiona <strong>Shift + F3</strong> en Studio para ver stats en tiempo real:</p>
+
+                    <div class="grid grid-2 mt-3">
+                        <div>
+                            <h4>FPS (Frames Per Second)</h4>
+                            <p class="text-secondary">Debe estar cerca de 60. Si baja de 30, hay problemas de
+                                rendimiento.</p>
+                        </div>
+
+                        <div>
+                            <h4>Memory Usage</h4>
+                            <p class="text-secondary">Uso de memoria. Idealmente &lt; 500 MB para juegos simples.</p>
+                        </div>
+
+                        <div>
+                            <h4>Ping</h4>
+                            <p class="text-secondary">Latencia de red. &lt; 100ms es bueno.</p>
+                        </div>
+
+                        <div>
+                            <h4>Physics Step</h4>
+                            <p class="text-secondary">Tiempo de cálculo de física. Debe ser bajo.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section data-animate="fadeIn">
+                <h2>✅ Checklist de Pulido</h2>
+
+                <div class="card">
+                    <h3>Antes de Publicar</h3>
+
+                    <div class="grid grid-2">
+                        <div>
+                            <h4>📝 Funcionalidad</h4>
+                            <ul class="text-secondary">
+                                <li>☑️ No hay errores en Output</li>
+                                <li>☑️ Todas las mecánicas funcionan</li>
+                                <li>☑️ DataStore guarda/carga bien</li>
+                                <li>☑️ No hay bugs game-breaking</li>
+                                <li>☑️ UI funciona en todas las resoluciones</li>
+                            </ul>
+                        </div>
+
+                        <div>
+                            <h4>⚡ Rendimiento</h4>
+                            <ul class="text-secondary">
+                                <li>☑️ FPS &gt; 30 consistentemente</li>
+                                <li>☑️ No hay lag visible</li>
+                                <li>☑️ Memoria estable</li>
+                                <li>☑️ Límite de tweens respetado</li>
+                            </ul>
+                        </div>
+
+                        <div>
+                            <h4>🎨 Experiencia</h4>
+                            <ul class="text-secondary">
+                                <li>☑️ Tutorial/instrucciones claras</li>
+                                <li>☑️ Feedback en todas las acciones</li>
+                                <li>☑️ Sin elementos confusos</li>
+                                <li>☑️ Spawn seguro</li>
+                            </ul>
+                        </div>
+
+                        <div>
+                            <h4>🔒 Seguridad</h4>
+                            <ul class="text-secondary">
+                                <li>☑️ No hay exploits obvios</li>
+                                <li>☑️ RemoteEvents validados</li>
+                                <li>☑️ Items importantes en ServerStorage</li>
+                                <li>☑️ Límites de rate en acciones</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section data-animate="fadeIn">
+                <h2>📝 Ejercicio del Día</h2>
+
+                <div class="card"
+                    style="background: linear-gradient(135deg, rgba(230, 57, 70, 0.1), rgba(69, 123, 157, 0.1));">
+                    <h3>🔍 Auditoría Completa de tu Juego</h3>
+
+                    <h4>Paso 1: Revisión de Output (15 min)</h4>
+                    <ol class="objectives-list">
+                        <li>Juega tu juego por 5 minutos</li>
+                        <li>Revisa TODA la Output window</li>
+                        <li>Anota todos los errores y warnings</li>
+                        <li>Arregla cada uno</li>
+                    </ol>
+
+                    <h4 class="mt-3">Paso 2: Test de Stress (15 min)</h4>
+                    <ul class="objectives-list">
+                        <li>Corre el juego con stats visibles (Shift + F3)</li>
+                        <li>Observa FPS y memoria</li>
+                        <li>Identifica áreas con lag</li>
+                        <li>Optimiza los puntos problemáticos</li>
+                    </ul>
+
+                    <h4 class="mt-3">Paso 3: Test de Casos Límite (20 min)</h4>
+                    <p>Prueba escenarios extremos:</p>
+                    <ul class="objectives-list">
+                        <li>Gastar todo el dinero</li>
+                        <li>Morir/fallar repetidamente</li>
+                        <li>Salir y volver (DataStore)</li>
+                        <li>Spam de botones/acciones</li>
+                    </ul>
+
+                    <h4 class="mt-3">Paso 4: Pulido Final (20 min)</h4>
+                    <ul class="objectives-list">
+                        <li>Añade mensajes de ayuda donde falten</li>
+                        <li>Mejora feedback visual</li>
+                        <li>Corrige cualquier bug menor</li>
+                        <li>Limpia Output de prints innecesarios</li>
+                    </ul>
+                </div>
+            </section>
+
+            <section data-animate="fadeIn">
+                <h2>💡 Tips de Debugging</h2>
+
+                <div class="grid grid-2">
+                    <div class="card">
+                        <h4>Metodología</h4>
+                        <ul class="text-secondary">
+                            <li>Lee el error COMPLETO</li>
+                            <li>Identifica la línea exacta</li>
+                            <li>Reproduce el error consistentemente</li>
+                            <li>Aísla el problema</li>
+                            <li>Prueba la solución</li>
+                        </ul>
+                    </div>
+
+                    <div class="card">
+                        <h4>Herramientas</h4>
+                        <ul class="text-secondary">
+                            <li>print() para debugging temporal</li>
+                            <li>warn() para avisos importantes</li>
+                            <li>Breakpoints para pausar código</li>
+                            <li>Developer Console para logs</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+
+        <div class="day-footer" data-animate="fadeIn">
+            <div class="completion-checkbox" id="completion-checkbox">
+                <input type="checkbox" id="day-complete" onchange="toggleDayCompletion(18)">
+                <label for="day-complete">Marcar día como completado</label>
+            </div>
+
+            <div class="flex gap-2">
+                <a href="dia-17.html" class="btn btn-ghost">
+                    ← Día 17
+                </a>
+                <a href="dia-19.html" class="btn btn-primary">
+                    Día 19: Testing →
+                </a>
+            </div>
+        </div>
+
+    </main>
+
+    <script src="../js/main.js"></script>
+    <script>
+        window.addEventListener('DOMContentLoaded', () => {
+            const checkbox = document.getElementById('day-complete');
+            const container = document.getElementById('completion-checkbox');
+
+            if (ProgressTracker.isDayCompleted(18)) {
+                checkbox.checked = true;
+                container.classList.add('checked');
+            }
+        });
+
+        function toggleDayCompletion(dayNumber) {
+            const checkbox = document.getElementById('day-complete');
+            const container = document.getElementById('completion-checkbox');
+
+            if (checkbox.checked) {
+                ProgressTracker.completeDay(dayNumber);
+                container.classList.add('checked');
+            } else {
+                ProgressTracker.uncompleteDay(dayNumber);
+                container.classList.remove('checked');
+            }
+
+            updateProgressDisplays();
+        }
+    </script>
+</body>
+
+</html>

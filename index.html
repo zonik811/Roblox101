@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+    content="Curso completo de desarrollo de videojuegos para Roblox. Aprende a crear, programar y publicar tu propio juego en 21 días.">
+  <meta name="keywords" content="Roblox, desarrollo de videojuegos, programación, Lua, curso online, game development">
+  <title>Curso Roblox: De la Idea al Juego Publicado | Game Development Academy</title>
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+
+  <!-- Favicon -->
+  <link rel="icon"
+    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎮</text></svg>">
+</head>
+
+<body>
+
+  <!-- ============== HEADER ============== -->
+  <header class="main-header">
+    <div class="container nav-container">
+      <a href="index.html" class="logo">
+        <div class="logo-icon">🎮</div>
+        <span>Roblox Dev</span>
+      </a>
+
+      <nav class="main-nav" id="main-nav">
+        <ul class="nav-links">
+          <li><a href="index.html" class="nav-link active">Inicio</a> </li>
+          <li><a href="dashboard.html" class="nav-link">Mi Progreso</a></li>
+          <li><a href="#fases" class="nav-link">Fases</a></li>
+          <li><a href="#herramientas" class="nav-link">Herramientas</a></li>
+        </ul>
+
+        <div class="nav-actions">
+          <button id="theme-toggle" class="btn btn-icon btn-ghost" aria-label="Cambiar tema">
+            🌙
+          </button>
+          <a href="dashboard.html" class="btn btn-primary">Comenzar Curso</a>
+        </div>
+      </nav>
+
+      <button class="mobile-menu-toggle" id="mobile-menu-toggle" aria-label="Menú">
+        ☰
+      </button>
+    </div>
+  </header>
+
+  <!-- ============== HERO SECTION ============== -->
+  <section class="hero">
+    <div class="container">
+      <div class="hero-content" data-animate="fadeIn">
+        <div class="hero-badge">
+          <span>✨</span>
+          <span>Curso 100% Práctico</span>
+        </div>
+
+        <h1 class="hero-title">
+          Crea Tu Propio Juego en <span class="text-gradient">Roblox</span>
+        </h1>
+
+        <p class="hero-description">
+          De la idea al juego publicado en 21 días. Aprende diseño, programación en Lua y publicación. Sin experiencia
+          previa necesaria.
+        </p>
+
+        <div class="hero-actions">
+          <a href="dashboard.html" class="btn btn-primary btn-lg">
+            Comenzar Ahora
+          </a>
+          <a href="#fases" class="btn btn-outline btn-lg">
+            Ver Contenido
+          </a>
+        </div>
+
+        <div class="hero-stats">
+          <div class="hero-stat">
+            <span class="hero-stat-value">21</span>
+            <span class="hero-stat-label">Días de Contenido</span>
+          </div>
+          <div class="hero-stat">
+            <span class="hero-stat-value">5</span>
+            <span class="hero-stat-label">Fases Prácticas</span>
+          </div>
+          <div class="hero-stat">
+            <span class="hero-stat-value">1</span>
+            <span class="hero-stat-label">Juego Completo</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============== FASES SECTION ============== -->
+  <section class="phases-section" id="fases">
+    <div class="container">
+      <div class="section-header" data-animate="fadeIn">
+        <h2 class="section-title">Las 5 Fases del Curso</h2>
+        <p class="section-description">
+          Un viaje estructurado desde los fundamentos hasta la publicación de tu juego
+        </p>
+      </div>
+
+      <div class="phases-grid">
+        <!-- Fase 1 -->
+        <div class="phase-card" data-animate="fadeIn">
+          <div class="phase-number">01</div>
+          <h3 class="phase-title">Fundamentos Teóricos</h3>
+          <p class="phase-days">Días 1-3</p>
+          <p class="phase-description">
+            Aprende los fundamentos del diseño de videojuegos y crea tu Game Design Document completo.
+          </p>
+          <ul class="phase-topics">
+            <li class="phase-topic">Elementos de videojuegos</li>
+            <li class="phase-topic">Generación de ideas</li>
+            <li class="phase-topic">Game Design Document</li>
+            <li class="phase-topic">Worldbuilding y mecánicas</li>
+          </ul>
+        </div>
+
+        <!-- Fase 2 -->
+        <div class="phase-card" data-animate="fadeIn">
+          <div class="phase-number">02</div>
+          <h3 class="phase-title">Roblox Studio</h3>
+          <p class="phase-days">Días 4-7</p>
+          <p class="phase-description">
+            Domina las herramientas de Roblox Studio y construye el mundo de tu juego.
+          </p>
+          <ul class="phase-topics">
+            <li class="phase-topic">Interfaz de Roblox Studio</li>
+            <li class="phase-topic">Objetos y propiedades</li>
+            <li class="phase-topic">Terrenos e iluminación</li>
+            <li class="phase-topic">Proyecto: Tu primer mundo</li>
+          </ul>
+        </div>
+
+        <!-- Fase 3 -->
+        <div class="phase-card" data-animate="fadeIn">
+          <div class="phase-number">03</div>
+          <h3 class="phase-title">Programación Lua</h3>
+          <p class="phase-days">Días 8-12</p>
+          <p class="phase-description">
+            Aprende a programar en Lua y crea interacciones dinámicas en tu juego.
+          </p>
+          <ul class="phase-topics">
+            <li class="phase-topic">Variables y tipos de datos</li>
+            <li class="phase-topic">Condicionales y ciclos</li>
+            <li class="phase-topic">Scripts y eventos</li>
+            <li class="phase-topic">Manejo de inputs</li>
+          </ul>
+        </div>
+
+        <!-- Fase 4 -->
+        <div class="phase-card" data-animate="fadeIn">
+          <div class="phase-number">04</div>
+          <h3 class="phase-title">Mecánicas de Juego</h3>
+          <p class="phase-days">Días 13-17</p>
+          <p class="phase-description">
+            Implementa las mecánicas core de tu juego y crea interfaces de usuario.
+          </p>
+          <ul class="phase-topics">
+            <li class="phase-topic">Sistemas de movimiento</li>
+            <li class="phase-topic">Coleccionables y puntuación</li>
+            <li class="phase-topic">UI/UX con ScreenGUI</li>
+            <li class="phase-topic">Teleports y zonas</li>
+          </ul>
+        </div>
+
+        <!-- Fase 5 -->
+        <div class="phase-card" data-animate="fadeIn">
+          <div class="phase-number">05</div>
+          <h3 class="phase-title">Pulido y Publicación</h3>
+          <p class="phase-days">Días 18-21</p>
+          <p class="phase-description">
+            Añade efectos, optimiza tu juego y publícalo en Roblox para el mundo.
+          </p>
+          <ul class="phase-topics">
+            <li class="phase-topic">Efectos visuales y sonido</li>
+            <li class="phase-topic">Testing y debugging</li>
+            <li class="phase-topic">Optimización</li>
+            <li class="phase-topic">Publicación y monetización</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============== HERRAMIENTAS SECTION ============== -->
+  <section class="phases-section" style="background: var(--background-alt);" id="herramientas">
+    <div class="container">
+      <div class="section-header" data-animate="fadeIn">
+        <h2 class="section-title">Herramientas Interactivas</h2>
+        <p class="section-description">
+          Plantillas y herramientas para facilitar tu proceso de desarrollo
+        </p>
+      </div>
+
+      <div class="grid grid-3">
+        <!-- GDD Editor -->
+        <div class="card card-glass" data-animate="fadeIn">
+          <div class="card-header">
+            <h3 class="card-title">📝 Editor GDD</h3>
+          </div>
+          <div class="card-body">
+            <p>Crea y edita tu Game Design Document con nuestra herramienta interactiva. Guarda tu progreso
+              automáticamente.</p>
+          </div>
+          <div class="card-footer">
+            <a href="herramientas/gdd-editor.html" class="btn btn-primary">Abrir Editor</a>
+          </div>
+        </div>
+
+        <div class="grid grid-3 gap-4">
+          <div class="card card-glass" data-animate="fadeIn">
+            <h3>📝 Editor GDD</h3>
+            <p class="text-secondary">Crea tu Game Design Document completo con auto-guardado y export a Markdown.</p>
+            <a href="herramientas/gdd-editor.html" class="btn btn-primary mt-3">Abrir Editor</a>
+          </div>
+
+          <div class="card card-glass" data-animate="fadeIn">
+            <h3>💡 Generador de Conceptos</h3>
+            <p class="text-secondary">Genera ideas de juegos aleatorias o crea tus propios conceptos únicos.</p>
+            <a href="herramientas/concept-creator.html" class="btn btn-primary mt-3">Generar Ideas</a>
+          </div>
+
+          <div class="card card-glass" data-animate="fadeIn">
+            <h3>🔍 Analizador de Juegos</h3>
+            <p class="text-secondary">Analiza y compara hasta 3 juegos para aprender de los mejores.</p>
+            <a href="herramientas/game-analyzer.html" class="btn btn-primary mt-3">Analizar Juegos</a>
+          </div>
+        </div>
+
+        <h3 class="text-center mt-6 mb-4" data-animate="fadeIn">🛠️ Más Herramientas</h3>
+
+        <div class="grid grid-4 gap-3">
+          <div class="card" data-animate="fadeIn">
+            <div style="font-size: 2.5rem; text-align: center; margin-bottom: 12px;">🎨</div>
+            <h4 style="text-align: center;">Paletas de Color</h4>
+            <p class="text-secondary" style="font-size: 14px; text-align: center;">
+              Genera paletas perfectas para tu UI
+            </p>
+            <a href="herramientas/color-palette.html" class="btn btn-outline btn-sm mt-2" style="width: 100%;">
+              Explorar
+            </a>
+          </div>
+
+          <div class="card" data-animate="fadeIn">
+            <div style="font-size: 2.5rem; text-align: center; margin-bottom: 12px;">📋</div>
+            <h4 style="text-align: center;">Task Planner</h4>
+            <p class="text-secondary" style="font-size: 14px; text-align: center;">
+              Organiza tu proyecto con Kanban
+            </p>
+            <a href="herramientas/task-planner.html" class="btn btn-outline btn-sm mt-2" style="width: 100%;">
+              Planificar
+            </a>
+          </div>
+
+          <div class="card" data-animate="fadeIn">
+            <div style="font-size: 2.5rem; text-align: center; margin-bottom: 12px;">📝</div>
+            <h4 style="text-align: center;">Script Library</h4>
+            <p class="text-secondary" style="font-size: 14px; text-align: center;">
+              Código Lua listo para copiar
+            </p>
+            <a href="herramientas/script-library.html" class="btn btn-outline btn-sm mt-2" style="width: 100%;">
+              Ver Snippets
+            </a>
+          </div>
+
+          <div class="card" data-animate="fadeIn">
+            <div style="font-size: 2.5rem; text-align: center; margin-bottom: 12px;">🏷️</div>
+            <h4 style="text-align: center;">Naming Helper</h4>
+            <p class="text-secondary" style="font-size: 14px; text-align: center;">
+              Nombres consistentes y profesionales
+            </p>
+            <a href="herramientas/naming-helper.html" class="btn btn-outline btn-sm mt-2" style="width: 100%;">
+              Generar
+            </a>
+          </div>
+        </div>
+      </div>
+  </section>
+
+  <!-- ============== CTA SECTION ============== -->
+  <section class="hero" style="padding: var(--space-8) 0;">
+    <div class="container">
+      <div class="hero-content" data-animate="fadeIn">
+        <h2 class="hero-title" style="font-size: clamp(2rem, 4vw, 3rem);">
+          ¿Listo para Crear Tu Juego?
+        </h2>
+        <p class="hero-description">
+          Comienza tu viaje en el desarrollo de videojuegos hoy mismo. Todo lo que necesitas está aquí.
+        </p>
+        <div class="hero-actions">
+          <a href="dashboard.html" class="btn btn-primary btn-lg">
+            Ir al Dashboard
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============== FOOTER ============== -->
+  <footer class="main-footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-section">
+          <h4>Curso Roblox</h4>
+          <p class="text-secondary">
+            De la idea al juego publicado en 21 días. Aprende desarrollo de videojuegos desde cero.
+          </p>
+        </div>
+
+        <div class="footer-section">
+          <h4>Navegación</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">Inicio</a></li>
+            <li><a href="dashboard.html">Dashboard</a></li>
+            <li><a href="#fases">Fases del Curso</a></li>
+            <li><a href="#herramientas">Herramientas</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-section">
+          <h4>Recursos</h4>
+          <ul class="footer-links">
+            <li><a href="https://create.roblox.com/docs" target="_blank">Documentación Roblox</a></li>
+            <li><a href="https://devforum.roblox.com" target="_blank">Dev Forum</a></li>
+            <li><a href="https://www.lua.org/manual/5.1/" target="_blank">Manual Lua</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-section">
+          <h4>Herramientas</h4>
+          <ul class="footer-links">
+            <li><a href="herramientas/gdd-editor.html">Editor GDD</a></li>
+            <li><a href="herramientas/concept-creator.html">Generador de Conceptos</a></li>
+            <li><a href="herramientas/game-analyzer.html">Analizador de Juegos</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>© 2026 Curso Roblox Game Development. Creado con 💙 para futuros desarrolladores de juegos.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="js/main.js"></script>
+  <script>
+    // Mobile menu toggle
+    document.getElementById('mobile-menu-toggle').addEventListener('click', () => {
+      document.getElementById('main-nav').classList.toggle('active');
+    });
+  </script>
+</body>
+
+</html>

@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Naming Convention Helper para Roblox - Curso Roblox Game Development">
+    <title>Naming Helper | Curso Roblox</title>
+
+    <link rel="stylesheet" href="../css/main.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="../css/pages.css">
+
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏷️</text></svg>">
+
+    <style>
+        .generator-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+            margin-top: 24px;
+        }
+
+        @media (max-width: 768px) {
+            .generator-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .generator-card {
+            background: var(--surface);
+            border-radius: 12px;
+            padding: 24px;
+            border: 2px solid transparent;
+            transition: all 0.3s;
+        }
+
+        .generator-card:hover {
+            border-color: var(--primary);
+            transform: translateY(-2px);
+        }
+
+        .generator-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 20px;
+            padding-bottom: 16px;
+            border-bottom: 2px solid var(--background);
+        }
+
+        .generator-icon {
+            font-size: 32px;
+        }
+
+        .generator-title {
+            font-size: 20px;
+            font-weight: 600;
+        }
+
+        .generator-description {
+            color: var(--text-secondary);
+            font-size: 14px;
+            margin-bottom: 16px;
+        }
+
+        .input-group {
+            margin-bottom: 16px;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .result-box {
+            background: var(--background);
+            border-radius: 8px;
+            padding: 16px;
+            margin-top: 16px;
+            border: 2px solid var(--success);
+        }
+
+        .result-name {
+            font-family: 'Fira Code', monospace;
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--success);
+            margin-bottom: 8px;
+            word-break: break-all;
+        }
+
+        .result-convention {
+            font-size: 12px;
+            color: var(--text-secondary);
+            margin-bottom: 12px;
+        }
+
+        .history-card {
+            background: var(--surface);
+            border-radius: 12px;
+            padding: 20px;
+            margin-top: 24px;
+        }
+
+        .history-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px;
+            background: var(--background);
+            border-radius: 8px;
+            margin-bottom: 8px;
+        }
+
+        .history-name {
+            font-family: 'Fira Code', monospace;
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        .history-type {
+            font-size: 12px;
+            color: var(--text-secondary);
+        }
+
+        .convention-badge {
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 11px;
+            font-weight: 600;
+            background: var(--info);
+            color: white;
+        }
+
+        .examples-section {
+            background: var(--background);
+            border-radius: 8px;
+            padding: 12px;
+            margin-top: 12px;
+        }
+
+        .example-item {
+            font-family: 'Fira Code', monospace;
+            font-size: 13px;
+            padding: 6px 0;
+            color: var(--text-secondary);
+        }
+
+        .example-item strong {
+            color: var(--success);
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="main-header">
+        <div class="container nav-container">
+            <a href="../index.html" class="logo">
+                <div class="logo-icon">🎮</div>
+                <span>Roblox Dev</span>
+            </a>
+
+            <nav class="main-nav">
+                <ul class="nav-links">
+                    <li><a href="../index.html" class="nav-link">Inicio</a></li>
+                    <li><a href="../dashboard.html" class="nav-link">Dashboard</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container" style="padding: var(--space-6) var(--space-2);">
+
+        <div class="text-center mb-6" data-animate="fadeIn">
+            <h1 style="font-size: 2.5rem; margin-bottom: 1rem;">🏷️ Naming Helper</h1>
+            <p class="text-secondary" style="font-size: 1.2rem;">Genera nombres consistentes y profesionales</p>
+        </div>
+
+        <div class="alert alert-info mb-4" data-animate="fadeIn">
+            💡 <strong>Tip:</strong> Sigue las convenciones de Roblox para código más legible y profesional.
+        </div>
+
+        <!-- Stats -->
+        <div class="card mb-4" data-animate="fadeIn">
+            <div class="card-body flex-between">
+                <div>
+                    <span style="font-size: 24px; font-weight: 700; color: var(--primary);"
+                        id="total-generated">0</span>
+                    <span class="text-secondary"> nombres generados</span>
+                </div>
+                <button onclick="clearHistory()" class="btn btn-ghost">
+                    🗑️ Limpiar Historial
+                </button>
+            </div>
+        </div>
+
+        <!-- Generators Grid -->
+        <div class="generator-grid">
+
+            <!-- Variable Generator -->
+            <div class="generator-card" data-animate="fadeIn">
+                <div class="generator-header">
+                    <div class="generator-icon">📦</div>
+                    <div>
+                        <div class="generator-title">Variables</div>
+                    </div>
+                </div>
+
+                <p class="generator-description">Genera nombres para variables siguiendo camelCase</p>
+
+                <div class="input-group">
+                    <label>Describe la variable:</label>
+                    <input type="text" id="var-input" placeholder="Ej: contador de monedas"
+                        style="width: 100%; padding: 10px; border-radius: 8px; border: 2px solid var(--surface); background: var(--background); color: var(--text-primary);">
+                </div>
+
+                <div class="input-group">
+                    <label>Tipo:</label>
+                    <select id="var-type"
+                        style="width: 100%; padding: 10px; border-radius: 8px; border: 2px solid var(--surface); background: var(--background); color: var(--text-primary);">
+                        <option value="local">Local</option>
+                        <option value="instance">Instance/Object</option>
+                        <option value="number">Number/Value</option>
+                        <option value="boolean">Boolean</option>
+                        <option value="table">Table/Array</option>
+                    </select>
+                </div>
+
+                <button onclick="generateVariable()" class="btn btn-primary" style="width: 100%;">
+                    Generar Variable
+                </button>
+
+                <div id="var-result"></div>
+
+                <div class="examples-section">
+                    <div style="font-weight: 600; margin-bottom: 8px; font-size: 13px;">Ejemplos:</div>
+                    <div class="example-item">• <strong>playerHealth</strong> (número)</div>
+                    <div class="example-item">• <strong>isGameActive</strong> (boolean)</div>
+                    <div class="example-item">• <strong>coinsList</strong> (tabla)</div>
+                </div>
+            </div>
+
+            <!-- Function Generator -->
+            <div class="generator-card" data-animate="fadeIn">
+                <div class="generator-header">
+                    <div class="generator-icon">⚡</div>
+                    <div>
+                        <div class="generator-title">Funciones</div>
+                    </div>
+                </div>
+
+                <p class="generator-description">Genera nombres para funciones siguiendo camelCase</p>
+
+                <div class="input-group">
+                    <label>Acción de la función:</label>
+                    <input type="text" id="func-input" placeholder="Ej: calcular daño del jugador"
+                        style="width: 100%; padding: 10px; border-radius: 8px; border: 2px solid var(--surface); background: var(--background); color: var(--text-primary);">
+                </div>
+
+                <div class="input-group">
+                    <label>Prefijo:</label>
+                    <select id="func-prefix"
+                        style="width: 100%; padding: 10px; border-radius: 8px; border: 2px solid var(--surface); background: var(--background); color: var(--text-primary);">
+                        <option value="">Ninguno</option>
+                        <option value="on">on (evento)</option>
+                        <option value="get">get (obtener)</option>
+                        <option value="set">set (establecer)</option>
+                        <option value="update">update (actualizar)</option>
+                        <option value="create">create (crear)</option>
+                        <option value="delete">delete (eliminar)</option>
+                    </select>
+                </div>
+
+                <button onclick="generateFunction()" class="btn btn-primary" style="width: 100%;">
+                    Generar Función
+                </button>
+
+                <div id="func-result"></div>
+
+                <div class="examples-section">
+                    <div style="font-weight: 600; margin-bottom: 8px; font-size: 13px;">Ejemplos:</div>
+                    <div class="example-item">• <strong>calculatePlayerDamage()</strong></div>
+                    <div class="example-item">• <strong>onPlayerJoined()</strong></div>
+                    <div class="example-item">• <strong>updateHealthBar()</strong></div>
+                </div>
+            </div>
+
+            <!-- Service Generator -->
+            <div class="generator-card" data-animate="fadeIn">
+                <div class="generator-header">
+                    <div class="generator-icon">🔧</div>
+                    <div>
+                        <div class="generator-title">Services/Managers</div>
+                    </div>
+                </div>
+
+                <p class="generator-description">Genera nombres para módulos y servicios (PascalCase)</p>
+
+                <div class="input-group">
+                    <label>Propósito del servicio:</label>
+                    <input type="text" id="service-input" placeholder="Ej: gestión de monedas"
+                        style="width: 100%; padding: 10px; border-radius: 8px; border: 2px solid var(--surface); background: var(--background); color: var(--text-primary);">
+                </div>
+
+                <div class="input-group">
+                    <label>Sufijo:</label>
+                    <select id="service-suffix"
+                        style="width: 100%; padding: 10px; border-radius: 8px; border: 2px solid var(--surface); background: var(--background); color: var(--text-primary);">
+                        <option value="Manager">Manager</option>
+                        <option value="Service">Service</option>
+                        <option value="Controller">Controller</option>
+                        <option value="Handler">Handler</option>
+                        <option value="System">System</option>
+                    </select>
+                </div>
+
+                <button onclick="generateService()" class="btn btn-primary" style="width: 100%;">
+                    Generar Service
+                </button>
+
+                <div id="service-result"></div>
+
+                <div class="examples-section">
+                    <div style="font-weight: 600; margin-bottom: 8px; font-size: 13px;">Ejemplos:</div>
+                    <div class="example-item">• <strong>CoinManager</strong></div>
+                    <div class="example-item">• <strong>PlayerService</strong></div>
+                    <div class="example-item">• <strong>InventoryController</strong></div>
+                </div>
+            </div>
+
+            <!-- Event Generator -->
+            <div class="generator-card" data-animate="fadeIn">
+                <div class="generator-header">
+                    <div class="generator-icon">📡</div>
+                    <div>
+                        <div class="generator-title">Events/Remotes</div>
+                    </div>
+                </div>
+
+                <p class="generator-description">Genera nombres para RemoteEvents y BindableEvents</p>
+
+                <div class="input-group">
+                    <label>Acción del evento:</label>
+                    <input type="text" id="event-input" placeholder="Ej: comprar item"
+                        style="width: 100%; padding: 10px; border-radius: 8px; border: 2px solid var(--surface); background: var(--background); color: var(--text-primary);">
+                </div>
+
+                <div class="input-group">
+                    <label>Tipo:</label>
+                    <select id="event-type"
+                        style="width: 100%; padding: 10px; border-radius: 8px; border: 2px solid var(--surface); background: var(--background); color: var(--text-primary);">
+                        <option value="Remote">RemoteEvent</option>
+                        <option value="RemoteFunction">RemoteFunction</option>
+                        <option value="Bindable">BindableEvent</option>
+                    </select>
+                </div>
+
+                <button onclick="generateEvent()" class="btn btn-primary" style="width: 100%;">
+                    Generar Event
+                </button>
+
+                <div id="event-result"></div>
+
+                <div class="examples-section">
+                    <div style="font-weight: 600; margin-bottom: 8px; font-size: 13px;">Ejemplos:</div>
+                    <div class="example-item">• <strong>OnPurchaseItem</strong> (Remote)</div>
+                    <div class="example-item">• <strong>GetPlayerData</strong> (Function)</div>
+                    <div class="example-item">• <strong>HealthChanged</strong> (Bindable)</div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- History -->
+        <div class="history-card" data-animate="fadeIn">
+            <h2 style="margin-bottom: 16px;">📜 Historial (últimos 10)</h2>
+            <div id="history-container">
+                <p class="text-secondary">No hay nombres generados aún</p>
+            </div>
+        </div>
+
+        <!-- Best Practices -->
+        <div class="card mt-4" data-animate="fadeIn">
+            <div class="card-header">
+                <h3 class="card-title">📚 Mejores Prácticas</h3>
+            </div>
+            <div class="card-body">
+                <div class="grid grid-2 gap-4">
+                    <div>
+                        <h4>✅ Hacer:</h4>
+                        <ul style="line-height: 2;">
+                            <li><strong>camelCase</strong> para variables y funciones</li>
+                            <li><strong>PascalCase</strong> para clases/módulos</li>
+                            <li>Nombres descriptivos y claros</li>
+                            <li>Prefijos <code>is</code>/<code>has</code> para booleans</li>
+                            <li>Verbos para funciones (<code>get</code>, <code>update</code>)</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4>❌ Evitar:</h4>
+                        <ul style="line-height: 2;">
+                            <li>Nombres de una letra (<code>x</code>, <code>y</code>)</li>
+                            <li>Abreviaciones confusas (<code>btn</code>, <code>usr</code>)</li>
+                            <li>snake_case en Lua/Roblox</li>
+                            <li>Nombres genéricos (<code>temp</code>, <code>data</code>)</li>
+                            <li>MAYÚSCULAS (excepto constantes)</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <script src="../js/main.js"></script>
+    <script>
+        let history = JSON.parse(localStorage.getItem('roblox_naming_history')) || [];
+        let totalGenerated = parseInt(localStorage.getItem('roblox_naming_total')) || 0;
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            updateHistory();
+            updateStats();
+        });
+
+        // Generate Variable
+        function generateVariable() {
+            const input = document.getElementById('var-input').value.trim();
+            const type = document.getElementById('var-type').value;
+
+            if (!input) {
+                ProgressTracker.showNotification('Escribe una descripción', 'warning');
+                return;
+            }
+
+            let name = toCamelCase(input);
+
+            // Add prefix based on type
+            if (type === 'boolean' && !name.startsWith('is') && !name.startsWith('has')) {
+                name = 'is' + capitalize(name);
+            } else if (type === 'table' && !name.endsWith('s') && !name.endsWith('List')) {
+                name += 'List';
+            }
+
+            showResult('var-result', name, 'camelCase', 'Variable');
+            addToHistory(name, 'Variable', 'camelCase');
+        }
+
+        // Generate Function
+        function generateFunction() {
+            const input = document.getElementById('func-input').value.trim();
+            const prefix = document.getElementById('func-prefix').value;
+
+            if (!input) {
+                ProgressTracker.showNotification('Escribe una acción', 'warning');
+                return;
+            }
+
+            let name = toCamelCase(input);
+
+            if (prefix) {
+                name = prefix + capitalize(name);
+            }
+
+            showResult('func-result', name, 'camelCase', 'Función');
+            addToHistory(name + '()', 'Función', 'camelCase');
+        }
+
+        // Generate Service
+        function generateService() {
+            const input = document.getElementById('service-input').value.trim();
+            const suffix = document.getElementById('service-suffix').value;
+
+            if (!input) {
+                ProgressTracker.showNotification('Escribe un propósito', 'warning');
+                return;
+            }
+
+            let name = toPascalCase(input);
+
+            if (!name.endsWith(suffix)) {
+                name += suffix;
+            }
+
+            showResult('service-result', name, 'PascalCase', 'Service');
+            addToHistory(name, 'Service', 'PascalCase');
+        }
+
+        // Generate Event
+        function generateEvent() {
+            const input = document.getElementById('event-input').value.trim();
+            const type = document.getElementById('event-type').value;
+
+            if (!input) {
+                ProgressTracker.showNotification('Escribe una acción', 'warning');
+                return;
+            }
+
+            let name = toPascalCase(input);
+
+            // Add prefix for RemoteFunction
+            if (type === 'RemoteFunction' && !name.startsWith('Get') && !name.startsWith('Set')) {
+                name = 'Get' + name;
+            }
+
+            showResult('event-result', name, 'PascalCase', type);
+            addToHistory(name, type, 'PascalCase');
+        }
+
+        // Show result
+        function showResult(containerId, name, convention, type) {
+            const container = document.getElementById(containerId);
+            container.innerHTML = `
+        <div class="result-box">
+          <div class="result-name">${name}</div>
+          <div class="result-convention">
+            <span class="convention-badge">${convention}</span>
+            <span style="margin-left: 8px;">${type}</span>
+          </div>
+          <button onclick="copyName('${name}')" class="btn btn-success btn-sm" style="width: 100%;">
+            📋 Copiar Nombre
+          </button>
+        </div>
+      `;
+        }
+
+        // Add to history
+        function addToHistory(name, type, convention) {
+            const entry = { name, type, convention, timestamp: Date.now() };
+            history.unshift(entry);
+            history = history.slice(0, 10); // Keep only last 10
+
+            totalGenerated++;
+
+            localStorage.setItem('roblox_naming_history', JSON.stringify(history));
+            localStorage.setItem('roblox_naming_total', totalGenerated);
+
+            updateHistory();
+            updateStats();
+
+            // Check for badge
+            if (totalGenerated >= 20) {
+                unlockNameExpertBadge();
+            }
+        }
+
+        // Update history display
+        function updateHistory() {
+            const container = document.getElementById('history-container');
+
+            if (history.length === 0) {
+                container.innerHTML = '<p class="text-secondary">No hay nombres generados aún</p>';
+                return;
+            }
+
+            container.innerHTML = history.map(entry => `
+        <div class="history-item">
+          <div>
+            <div class="history-name">${entry.name}</div>
+            <div class="history-type">${entry.type} • ${entry.convention}</div>
+          </div>
+          <button onclick="copyName('${entry.name.replace(/'/g, "\\'")}', false)" class="btn btn-ghost btn-sm">
+            📋
+          </button>
+        </div>
+      `).join('');
+        }
+
+        // Update stats
+        function updateStats() {
+            document.getElementById('total-generated').textContent = totalGenerated;
+        }
+
+        // Copy name
+        async function copyName(name, showNotification = true) {
+            try {
+                await navigator.clipboard.writeText(name);
+                if (showNotification) {
+                    ProgressTracker.showNotification('Nombre copiado', 'success');
+                }
+            } catch (err) {
+                ProgressTracker.showNotification('Error al copiar', 'danger');
+            }
+        }
+
+        // Clear history
+        function clearHistory() {
+            if (!confirm('¿Limpiar todo el historial?')) return;
+
+            history = [];
+            totalGenerated = 0;
+            localStorage.removeItem('roblox_naming_history');
+            localStorage.removeItem('roblox_naming_total');
+
+            updateHistory();
+            updateStats();
+
+            ProgressTracker.showNotification('Historial limpiado', 'info');
+        }
+
+        // Utility functions
+        function toCamelCase(str) {
+            return str
+                .toLowerCase()
+                .replace(/[^a-zA-Z0-9]+(.)/g, (m, chr) => chr.toUpperCase())
+                .replace(/^./, (chr) => chr.toLowerCase());
+        }
+
+        function toPascalCase(str) {
+            const camel = toCamelCase(str);
+            return camel.charAt(0).toUpperCase() + camel.slice(1);
+        }
+
+        function capitalize(str) {
+            return str.charAt(0).toUpperCase() + str.slice(1);
+        }
+
+        // Unlock badge
+        function unlockNameExpertBadge() {
+            const progress = ProgressTracker.getProgress();
+            if (!progress.badges.includes('name_expert')) {
+                progress.badges.push('name_expert');
+                StorageManager.set(StorageManager.KEYS.PROGRESS, progress);
+                ProgressTracker.showBadgeNotification('Experto en Nombres');
+            }
+        }
+    </script>
+</body>
+
+</html>

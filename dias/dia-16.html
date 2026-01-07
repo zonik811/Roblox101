@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Día 16: Mecánicas Específicas por Género - Curso Roblox Game Development">
+    <title>Día 16: Mecánicas por Género | Curso Roblox</title>
+
+    <link rel="stylesheet" href="../css/main.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="../css/pages.css">
+
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎯</text></svg>">
+</head>
+
+<body>
+
+    <header class="main-header">
+        <div class="container nav-container">
+            <a href="../index.html" class="logo">
+                <div class="logo-icon">🎮</div>
+                <span>Roblox Dev</span>
+            </a>
+
+            <nav class="main-nav">
+                <ul class="nav-links">
+                    <li><a href="../index.html" class="nav-link">Inicio</a></li>
+                    <li><a href="../dashboard.html" class="nav-link">Dashboard</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <header class="day-header">
+        <div class="container">
+            <nav class="day-nav">
+                <a href="dia-15.html" class="btn btn-ghost" style="color: white;">
+                    ← Día 15
+                </a>
+                <a href="dia-17.html" class="btn btn-outline" style="color: white; border-color: white;">
+                    Día 17 →
+                </a>
+            </nav>
+
+            <h1 class="day-title">Día 16: Mecánicas Específicas por Género</h1>
+
+            <div class="day-meta">
+                <span class="badge badge-primary" style="background: white; color: var(--primary);">Día 16/21</span>
+                <span class="phase-badge"
+                    style="background: rgba(255,255,255,0.2); color: white; border-color: white;">Fase 4: Mecánicas
+                    Avanzadas</span>
+                <span style="color: rgba(255,255,255,0.9);">⏱️ 60-90 minutos (lectura + elección)</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="container" style="padding: var(--space-6) var(--space-2);">
+
+        <div class="alert alert-info" data-animate="fadeIn">
+            🎯 <strong>Día de especialización!</strong> Hoy aprenderás mecánicas específicas del género de TU juego.
+            Elige la sección que corresponda.
+        </div>
+
+        <div class="day-objectives" data-animate="fadeIn">
+            <h3>🎯 Objetivos de Aprendizaje</h3>
+            <ul class="objectives-list">
+                <li>Identificar mecánicas clave de tu género</li>
+                <li>Implementar al menos una mecánica avanzada específica</li>
+                <li>Aprender patrones comunes del género elegido</li>
+                <li>Aplicarlo directamente a tu proyecto</li>
+            </ul>
+        </div>
+
+        <div class="day-content">
+
+            <section data-animate="fadeIn">
+                <h2>🎮 Elige tu Género</h2>
+
+                <p>Selecciona el género que mejor describe tu juego. Estudia ESA sección en profundidad.</p>
+
+                <div class="grid grid-2">
+                    <div class="card">
+                        <h3>🏃 Obby/Parkour</h3>
+                        <p>Plataformas, obstáculos, checkpoints</p>
+                    </div>
+
+                    <div class="card">
+                        <h3>🏭 Tycoon</h3>
+                        <p>Construcción, generación de recursos, upgrades</p>
+                    </div>
+
+                    <div class="card">
+                        <h3>⚔️ RPG/Adventure</h3>
+                        <p>Combate, inventario, quests, NPCs</p>
+                    </div>
+
+                    <div class="card">
+                        <h3>🎰 Simulator</h3>
+                        <p>Clicker, auto-farm, rebirth, pets</p>
+                    </div>
+                </div>
+            </section>
+
+            <section data-animate="fadeIn">
+                <h2>🏃 Género: Obby/Parkour</h2>
+
+                <div class="accordion">
+                    <div class="accordion-item">
+                        <button class="accordion-header">
+                            <span>Sistema de Checkpoints Avanzado</span>
+                            <span class="accordion-icon">▼</span>
+                        </button>
+                        <div class="accordion-content">
+                            <div class="accordion-body">
+                                <pre><code>-- Sistema completo con persistencia
+local DataStoreService = game:GetService("DataStoreService")
+local checkpointStore = DataStoreService:GetDataStore("Checkpoints")
+local checkpoints = workspace.Checkpoints:GetChildren()
+
+-- Cargar checkpoint del jugador
+game.Players.PlayerAdded:Connect(function(player)
+    local checkpointNum = checkpointStore:GetAsync(player.UserId) or 1
+    
+    local cpValue = Instance.new("IntValue")
+    cpValue.Name = "CurrentCheckpoint"
+    cpValue.Value = checkpointNum
+    cpValue.Parent = player
+    
+    player.CharacterAdded:Connect(function(character)
+        wait(0.5)
+        if checkpoints[player.CurrentCheckpoint.Value] then
+            character:MoveTo(checkpoints[player.CurrentCheckpoint.Value].Position + Vector3.new(0, 3, 0))
+        end
+    end)
+end)
+
+-- Sistema de toques
+for i, checkpoint in ipairs(checkpoints) do
+    checkpoint.Touched:Connect(function(hit)
+        local humanoid = hit.Parent:FindFirstChild("Humanoid")
+        if humanoid then
+            local player = game.Players:GetPlayerFromCharacter(hit.Parent)
+            if player and player.CurrentCheckpoint.Value < i then
+                player.CurrentCheckpoint.Value = i
+                checkpointStore:SetAsync(player.UserId, i)
+                print(player.Name, "checkpoint", i)
+            end
+        end
+    end)
+end</code></pre>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item">
+                        <button class="accordion-header">
+                            <span>Mecánica: Kill Brick con Respawn</span>
+                            <span class="accordion-icon">▼</span>
+                        </button>
+                        <div class="accordion-content">
+                            <div class="accordion-body">
+                                <pre><code>local killPart = workspace.KillPart
+
+killPart.Touched:Connect(function(hit)
+    local humanoid = hit.Parent:FindFirstChild("Humanoid")
+    if humanoid then
+        humanoid.Health = 0
+    end
+end)</code></pre>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item">
+                        <button class="accordion-header">
+                            <span>Power-Up de Velocidad</span>
+                            <span class="accordion-icon">▼</span>
+                        </button>
+                        <div class="accordion-content">
+                            <div class="accordion-body">
+                                <pre><code>local speedBoost = workspace.SpeedBoost
+local BOOST_DURATION = 10
+local BOOST_MULTIPLIER = 2
+
+speedBoost.Touched:Connect(function(hit)
+    local humanoid = hit.Parent:FindFirstChild("Humanoid")
+    if humanoid then
+        local normalSpeed = 16
+        humanoid.WalkSpeed = normalSpeed * BOOST_MULTIPLIER
+        
+        -- Efecto visual
+        speedBoost.Transparency = 1
+        
+        wait(BOOST_DURATION)
+        humanoid.WalkSpeed = normalSpeed
+        
+        wait(5)
+        speedBoost.Transparency = 0
+    end
+end)</code></pre>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section data-animate="fadeIn">
+                <h2>🏭 Género: Tycoon</h2>
+
+                <div class="accordion">
+                    <div class="accordion-item">
+                        <button class="accordion-header">
+                            <span>Sistema de Generador + Recolector</span>
+                            <span class="accordion-icon">▼</span>
+                        </button>
+                        <div class="accordion-content">
+                            <div class="accordion-body">
+                                <pre><code>local generador = workspace.Generador
+local zonaRecoleccion = workspace.ZonaRecoleccion
+local dineroGenerado = 0
+
+-- Generar dinero continuamente
+spawn(function()
+    while true do
+        wait(5)
+        dineroGenerado = dineroGenerado + 10
+        print("Dinero generado:", dineroGenerado)
+    end
+end)
+
+-- Recolectar
+zonaRecoleccion.Touched:Connect(function(hit)
+    local humanoid = hit.Parent:FindFirstChild("Humanoid")
+    if humanoid and dineroGenerado > 0 then
+        local player = game.Players:GetPlayerFromCharacter(hit.Parent)
+        if player and player:FindFirstChild("leaderstats") then
+            player.leaderstats.Dinero.Value += dineroGenerado
+            dineroGenerado = 0
+        end
+    end
+end)</code></pre>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item">
+                        <button class="accordion-header">
+                            <span>Sistema de Compra de Edificios</span>
+                            <span class="accordion-icon">▼</span>
+                        </button>
+                        <div class="accordion-content">
+                            <div class="accordion-body">
+                                <pre><code>local botonCompra = workspace.BotonEdificio
+local edificio = workspace.EdificioOculto
+local PRECIO = 100
+
+botonCompra.ClickDetector.MouseClick:Connect(function(player)
+    local leaderstats = player:FindFirstChild("leaderstats")
+    if leaderstats then
+        local dinero = leaderstats:FindFirstChild("Dinero")
+        
+        if dinero and dinero.Value >= PRECIO then
+            dinero.Value -= PRECIO
+            edificio.Transparency = 0
+            edificio.CanCollide = true
+            botonCompra:Destroy()
+        else
+            print("No tienes suficiente dinero")
+        end
+    end
+end)</code></pre>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section data-animate="fadeIn">
+                <h2>⚔️ Género: RPG/Adventure</h2>
+
+                <div class="accordion">
+                    <div class="accordion-item">
+                        <button class="accordion-header">
+                            <span>Sistema de Combate Click-to-Attack</span>
+                            <span class="accordion-icon">▼</span>
+                        </button>
+                        <div class="accordion-content">
+                            <div class="accordion-body">
+                                <pre><code>-- Tool de Espada
+local tool = script.Parent
+local handle = tool.Handle
+local DAMAGE = 20
+local debounce = false
+
+tool.Activated:Connect(function()
+    if debounce then return end
+    debounce = true
+    
+    local player = tool.Parent.Parent
+    local character = player.Character
+    
+    -- Animación (si tienes)
+    -- animation:Play()
+    
+    -- Detectar enemigos cercanos
+    local hitbox = Instance.new("Part")
+    hitbox.Size = Vector3.new(5, 5, 3)
+    hitbox.CFrame = character.HumanoidRootPart.CFrame * CFrame.new(0, 0, -3)
+    hitbox.Transparency = 1
+    hitbox.CanCollide = false
+    hitbox.Parent = workspace
+    
+    for _, v in pairs(hitbox:GetTouchingParts()) do
+        local enemyHumanoid = v.Parent:FindFirstChild("Humanoid")
+        if enemyHumanoid and v.Parent ~= character then
+            enemyHumanoid:TakeDamage(DAMAGE)
+        end
+    end
+    
+    hitbox:Destroy()
+    wait(1)
+    debounce = false
+end)</code></pre>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item">
+                        <button class="accordion-header">
+                            <span>Sistema de Inventario Básico</span>
+                            <span class="accordion-icon">▼</span>
+                        </button>
+                        <div class="accordion-content">
+                            <div class="accordion-body">
+                                <pre><code>-- ModuleScript para inventario
+local Inventario = {}
+
+function Inventario.new(player)
+    local self = {}
+    self.items = {}
+    self.maxSlots = 20
+    
+    function self:AddItem(itemName, cantidad)
+        if #self.items >= self.maxSlots then
+            return false, "Inventario lleno"
+        end
+        
+        table.insert(self.items, {name = itemName, qty = cantidad})
+        return true
+    end
+    
+    function self:RemoveItem(itemName)
+        for i, item in ipairs(self.items) do
+            if item.name == itemName then
+                table.remove(self.items, i)
+                return true
+            end
+        end
+        return false
+    end
+    
+    return self
+end
+
+return Inventario</code></pre>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section data-animate="fadeIn">
+                <h2>🎰 Género: Simulator</h2>
+
+                <div class="accordion">
+                    <div class="accordion-item">
+                        <button class="accordion-header">
+                            <span>Sistema de Click para Recursos</span>
+                            <span class="accordion-icon">▼</span>
+                        </button>
+                        <div class="accordion-content">
+                            <div class="accordion-body">
+                                <pre><code>-- LocalScript en StarterPlayer.StarterCharacterScripts
+local UserInputService = game:GetService("UserInputService")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local player = game.Players.LocalPlayer
+
+-- Remote Event para comunicar al servidor
+local clickEvent = ReplicatedStorage:WaitForChild("ClickEvent")
+
+local clickPower = 1
+local debounce = false
+
+UserInputService.InputBegan:Connect(function(input, gameProcessed)
+    if gameProcessed then return end
+    
+    if input.UserInputType == Enum.UserInputType.MouseButton1 and not debounce then
+        debounce = true
+        
+        -- Enviar al servidor
+        clickEvent:FireServer(clickPower)
+        
+        -- Cooldown
+        wait(0.1)
+        debounce = false
+    end
+end)
+
+-- Script en ServerScriptService
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local clickEvent = Instance.new("RemoteEvent")
+clickEvent.Name = "ClickEvent"
+clickEvent.Parent = ReplicatedStorage
+
+clickEvent.OnServerEvent:Connect(function(player, clickPower)
+    local leaderstats = player:FindFirstChild("leaderstats")
+    if leaderstats then
+        local coins = leaderstats:FindFirstChild("Monedas")
+        if coins then
+            coins.Value += clickPower
+        end
+    end
+end)</code></pre>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item">
+                        <button class="accordion-header">
+                            <span>Sistema de Rebirth</span>
+                            <span class="accordion-icon">▼</span>
+                        </button>
+                        <div class="accordion-content">
+                            <div class="accordion-body">
+                                <pre><code>local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local rebirthEvent = Instance.new("RemoteEvent")
+rebirthEvent.Name = "Rebirth"
+rebirthEvent.Parent = ReplicatedStorage
+
+local REBIRTH_COST = 1000
+
+rebirthEvent.OnServerEvent:Connect(function(player)
+    local leaderstats = player:FindFirstChild("leaderstats")
+    if not leaderstats then return end
+    
+    local coins = leaderstats:FindFirstChild("Monedas")
+    local rebirths = leaderstats:FindFirstChild("Rebirths")
+    
+    if coins and rebirths and coins.Value >= REBIRTH_COST then
+        -- Resetear monedas pero aumentar multiplicador
+        coins.Value = 0
+        rebirths.Value += 1
+        
+        print(player.Name, "hizo rebirth! Total:", rebirths.Value)
+    end
+end)</code></pre>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section data-animate="fadeIn">
+                <h2>📝 Tarea del Día</h2>
+
+                <div class="card"
+                    style="background: linear-gradient(135deg, rgba(230, 57, 70, 0.1), rgba(69, 123, 157, 0.1));">
+                    <h3>Implementa UNA mecánica avanzada</h3>
+                    <p>Basándote en la sección de tu género:</p>
+
+                    <ol class="objectives-list">
+                        <li>Elige UNA mecánica que necesites en tu juego</li>
+                        <li>Implementala completamente</li>
+                        <li>Pruébala exhaustivamente</li>
+                        <li>Puele y añade feedback visual/sonoro</li>
+                    </ol>
+
+                    <div class="alert alert-success mt-3">
+                        ✅ <strong>Al terminar deberías tener:</strong> Una mecánica funcional y pulida lista para tu
+                        juego final.
+                    </div>
+                </div>
+            </section>
+
+        </div>
+
+        <div class="day-footer" data-animate="fadeIn">
+            <div class="completion-checkbox" id="completion-checkbox">
+                <input type="checkbox" id="day-complete" onchange="toggleDayCompletion(16)">
+                <label for="day-complete">Marcar día como completado</label>
+            </div>
+
+            <div class="flex gap-2">
+                <a href="dia-15.html" class="btn btn-ghost">
+                    ← Día 15
+                </a>
+                <a href="dia-17.html" class="btn btn-primary">
+                    Día 17: Proyecto Final Fase 4 →
+                </a>
+            </div>
+        </div>
+
+    </main>
+
+    <script src="../js/main.js"></script>
+    <script>
+        window.addEventListener('DOMContentLoaded', () => {
+            const checkbox = document.getElementById('day-complete');
+            const container = document.getElementById('completion-checkbox');
+
+            if (ProgressTracker.isDayCompleted(16)) {
+                checkbox.checked = true;
+                container.classList.add('checked');
+            }
+        });
+
+        function toggleDayCompletion(dayNumber) {
+            const checkbox = document.getElementById('day-complete');
+            const container = document.getElementById('completion-checkbox');
+
+            if (checkbox.checked) {
+                ProgressTracker.completeDay(dayNumber);
+                container.classList.add('checked');
+            } else {
+                ProgressTracker.uncompleteDay(dayNumber);
+                container.classList.remove('checked');
+            }
+
+            updateProgressDisplays();
+        }
+    </script>
+</body>
+
+</html>

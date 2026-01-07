@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Día 10: Loops y Tables - Curso Roblox Game Development">
+    <title>Día 10: Loops y Tables | Curso Roblox</title>
+
+    <link rel="stylesheet" href="../css/main.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="../css/pages.css">
+
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔄</text></svg>">
+</head>
+
+<body>
+
+    <header class="main-header">
+        <div class="container nav-container">
+            <a href="../index.html" class="logo">
+                <div class="logo-icon">🎮</div>
+                <span>Roblox Dev</span>
+            </a>
+
+            <nav class="main-nav">
+                <ul class="nav-links">
+                    <li><a href="../index.html" class="nav-link">Inicio</a></li>
+                    <li><a href="../dashboard.html" class="nav-link">Dashboard</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <header class="day-header">
+        <div class="container">
+            <nav class="day-nav">
+                <a href="dia-09.html" class="btn btn-ghost" style="color: white;">
+                    ← Día 9
+                </a>
+                <a href="dia-11.html" class="btn btn-outline" style="color: white; border-color: white;">
+                    Día 11 →
+                </a>
+            </nav>
+
+            <h1 class="day-title">Día 10: Loops y Tables</h1>
+
+            <div class="day-meta">
+                <span class="badge badge-primary" style="background: white; color: var(--primary);">Día 10/21</span>
+                <span class="phase-badge"
+                    style="background: rgba(255,255,255,0.2); color: white; border-color: white;">Fase 3: Programación
+                    Lua</span>
+                <span style="color: rgba(255,255,255,0.9);">⏱️ 90-120 minutos</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="container" style="padding: var(--space-6) var(--space-2);">
+
+        <div class="day-objectives" data-animate="fadeIn">
+            <h3>🎯 Objetivos de Aprendizaje</h3>
+            <ul class="objectives-list">
+                <li>Usar loops (bucles) para repetir código automáticamente</li>
+                <li>Dominar los 3 tipos de loops: for, while, repeat-until</li>
+                <li>Crear y manipular tables (arrays y diccionarios)</li>
+                <li>Iterar sobre tables con loops</li>
+                <li>Aplicar loops y tables a problemas reales del juego</li>
+            </ul>
+        </div>
+
+        <div class="day-content">
+
+            <section data-animate="fadeIn">
+                <h2>🔄 Loops: Repitiendo Código</h2>
+
+                <p>Los <strong>loops</strong> (bucles) permiten ejecutar el mismo código múltiples veces sin escribirlo
+                    varias veces.</p>
+
+                <div class="card">
+                    <h3>❌ Sin Loops (Repetitivo)</h3>
+                    <pre><code>print("Nº 1")
+print("Nº 2")
+print("Nº 3")
+print("Nº 4")
+print("Nº 5")
+-- ¿Y si necesito 100 líneas? ¡Terrible!</code></pre>
+
+                    <h3 class="mt-3">✅ Con Loops (Eficiente)</h3>
+                    <pre><code>for i = 1, 5 do
+    print("Nº " .. i)
+end
+-- ¡Solo 3 líneas para cualquier cantidad!</code></pre>
+                </div>
+            </section>
+
+            <section data-animate="fadeIn">
+                <h2>🔢 For Loop - Loop Numérico</h2>
+
+                <p>El <strong>for loop</strong> repite código un número específico de veces.</p>
+
+                <div class="card">
+                    <h3>Sintaxis Básica</h3>
+                    <pre><code>for variable = inicio, fin do
+    -- código aquí
+end
+
+-- Ejemplo
+for i = 1, 10 do
+    print(i)
+end
+-- Imprime: 1, 2, 3, 4, 5, 6, 7, 8, 9, 10</code></pre>
+
+                    <div class="alert alert-info mt-2">
+                        💡 <code>i</code> es la variable del loop. Cambia automáticamente en cada iteración.
+                    </div>
+                </div>
+
+                <div class="card mt-3">
+                    <h3>For Loop con Paso (Step)</h3>
+                    <p>Puedes controlar cuánto aumenta <code>i</code> en cada iteración:</p>
+
+                    <pre><code>-- Paso de 2 en 2
+for i = 0, 10, 2 do
+    print(i)
+end
+-- Resultado: 0, 2, 4, 6, 8, 10
+
+-- Contar hacia atrás
+for i = 10, 1, -1 do
+    print(i)
+end
+-- Resultado: 10, 9, 8, 7, 6, 5, 4, 3, 2, 1
+
+-- Saltar de 5 en 5
+for i = 0, 50, 5 do
+    print(i)
+end
+-- Resultado: 0, 5, 10, 15, 20, 25, 30, 35, 40, 45, 50</code></pre>
+                </div>
+
+                <div class="card mt-3">
+                    <h3>Ejemplos Prácticos</h3>
+
+                    <div class="accordion">
+                        <div class="accordion-item">
+                            <button class="accordion-header">
+                                <span>Crear Múltiples Objetos</span>
+                                <span class="accordion-icon">▼</span>
+                            </button>
+                            <div class="accordion-content">
+                                <div class="accordion-body">
+                                    <pre><code>-- Crear 10 parts en fila
+for i = 1, 10 do
+    local part = Instance.new("Part")
+    part.Size = Vector3.new(4, 1, 4)
+    part.Position = Vector3.new(i * 5, 5, 0)
+    part.Anchored = true
+    part.Parent = workspace
+end</code></pre>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item">
+                            <button class="accordion-header">
+                                <span>Cuenta Regresiva</span>
+                                <span class="accordion-icon">▼</span>
+                            </button>
+                            <div class="accordion-content">
+                                <div class="accordion-body">
+                                    <pre><code>print("Iniciando en...")
+for i = 5, 1, -1 do
+    print(i)
+    wait(1)  -- Espera 1 segundo
+end
+print("¡GO!")</code></pre>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item">
+                            <button class="accordion-header">
+                                <span>Sumar Números</span>
+                                <span class="accordion-icon">▼</span>
+                            </button>
+                            <div class="accordion-content">
+                                <div class="accordion-body">
+                                    <pre><code>local suma = 0
+for i = 1, 100 do
+    suma = suma + i
+end
+print("Suma de 1 a 100:", suma)
+-- Resultado: 5050</code></pre>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section data-animate="fadeIn">
+                <h2>⚡ While Loop - Loop Condicional</h2>
+
+                <p>El <strong>while loop</strong> repite mientras una condición sea verdadera.</p>
+
+                <div class="card">
+                    <h3>Sintaxis</h3>
+                    <pre><code>while condicion do
+    -- código aquí
+end
+
+-- Ejemplo
+local contador = 1
+while contador <= 5 do
+    print("Contador:", contador)
+    contador = contador + 1
+end
+-- Resultado: 1, 2, 3, 4, 5</code></pre>
+
+                    <div class="alert alert-warning mt-2">
+                        ⚠️ <strong>Cuidado:</strong> Si la condición nunca se vuelve falsa, el loop nunca termina
+                        (infinite loop). ¡Siempre asegúrate de que la condición cambie!
+                    </div>
+                </div>
+
+                <div class="card mt-3">
+                    <h3>Ejemplos Prácticos</h3>
+
+                    <pre><code>-- Incrementar hasta alcanzar objetivo
+local puntos = 0
+local objetivo = 100
+
+while puntos < objetivo do
+    puntos = puntos + 10
+    print("Puntos:", puntos)
+end
+print("¡Objetivo alcanzado!")
+
+-- Loop de juego simple
+local juegoActivo = true
+local turno = 1
+
+while juegoActivo do
+    print("Turno", turno)
+    
+    -- Simular condición de victoria
+    if turno >= 10 then
+        juegoActivo = false
+        print("¡Juego terminado!")
+    end
+    
+    turno = turno + 1
+end</code></pre>
+                </div>
+            </section>
+
+            <section data-animate="fadeIn">
+                <h2>🔁 Repeat-Until Loop</h2>
+
+                <p>Similar a while, pero la condición se verifica <strong>después</strong> de ejecutar el código (se
+                    ejecuta al menos una vez).</p>
+
+                <div class="card">
+                    <h3>Sintaxis</h3>
+                    <pre><code>repeat
+    -- código aquí
+until condicion
+
+-- Ejemplo
+local numero = 1
+repeat
+    print(numero)
+    numero = numero + 1
+until numero > 5
+-- Resultado: 1, 2, 3, 4, 5</code></pre>
+
+                    <div class="grid grid-2 mt-3">
+                        <div>
+                            <p><strong>While:</strong></p>
+                            <p class="text-secondary">Verifica condición ANTES. Puede no ejecutarse nunca.</p>
+                        </div>
+                        <div>
+                            <p><strong>Repeat-Until:</strong></p>
+                            <p class="text-secondary">Verifica condición DESPUÉS. Se ejecuta al menos una vez.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section data-animate="fadeIn">
+                <h2>🗂️ Tables: Colecciones de Datos</h2>
+
+                <p>Las <strong>tables</strong> son estructuras que almacenan múltiples valores. Son la estructura de
+                    datos más importante en Lua.</p>
+
+                <div class="card">
+                    <h3>Arrays (Listas Ordenadas)</h3>
+                    <p>Almacenan valores en orden con índices numéricos (empiezan en 1, no en 0):</p>
+
+                    <pre><code>-- Crear un array
+local frutas = {"Manzana", "Banana", "Naranja", "Uva"}
+
+-- Acceder a elementos (índices empiezan en 1)
+print(frutas[1])  -- "Manzana"
+print(frutas[2])  -- "Banana"
+print(frutas[4])  -- "Uva"
+
+-- Añadir elementos
+table.insert(frutas, "Sandía")  -- Añade al final
+print(frutas[5])  -- "Sandía"
+
+table.insert(frutas, 2, "Fresa")  -- Inserta en posición 2
+-- Ahora: {"Manzana", "Fresa", "Banana", "Naranja", "Uva", "Sandía"}
+
+-- Eliminar elementos
+table.remove(frutas, 3)  -- Elimina posición 3 ("Banana")
+
+-- Tamaño del array
+print(#frutas)  -- Operador # devuelve el tamaño</code></pre>
+                </div>
+
+                <div class="card mt-3">
+                    <h3>Diccionarios (Clave-Valor)</h3>
+                    <p>Almacenan valores asociados a claves (nombres):</p>
+
+                    <pre><code>-- Crear un diccionario
+local jugador = {
+    nombre = "Alex",
+    nivel = 5,
+    salud = 100,
+    vivo = true
+}
+
+-- Acceder a valores
+print(jugador.nombre)  -- "Alex"
+print(jugador.nivel)   -- 5
+
+-- Otra forma de acceder (usando corchetes)
+print(jugador["salud"])  -- 100
+
+-- Modificar valores
+jugador.nivel = 6
+jugador.salud = 80
+
+-- Añadir nuevas claves
+jugador.experiencia = 250
+jugador.clase = "Guerrero"
+
+print(jugador.experiencia)  -- 250</code></pre>
+                </div>
+
+                <div class="card mt-3">
+                    <h3>Tables Mixtas</h3>
+                    <p>Puedes combinar arrays y diccionarios:</p>
+
+                    <pre><code>local mochila = {
+    -- Propiedades (diccionario)
+    capacidad = 20,
+    peso = 0,
+    
+    -- Lista de items (array)
+    items = {"Espada", "Poción", "Escudo"}
+}
+
+print(mochila.capacidad)    -- 20
+print(mochila.items[1])     -- "Espada"
+table.insert(mochila.items, "Antorcha")</code></pre>
+                </div>
+            </section>
+
+            <section data-animate="fadeIn">
+                <h2>🔄 Loops + Tables = Poder</h2>
+
+                <p>La combinación de loops y tables es extremadamente poderosa.</p>
+
+                <div class="card">
+                    <h3>Iterar sobre Arrays - ipairs()</h3>
+                    <pre><code>local nombres = {"Ana", "Luis", "María", "Pedro", "Carmen"}
+
+-- Recorrer array con índices
+for i, nombre in ipairs(nombres) do
+    print(i, nombre)
+end
+
+-- Resultado:
+-- 1 Ana
+-- 2 Luis
+-- 3 María
+-- 4 Pedro
+-- 5 Carmen
+
+-- Si solo necesitas el valor (no el índice)
+for _, nombre in ipairs(nombres) do
+    print("Hola, " .. nombre)
+end</code></pre>
+                </div>
+
+                <div class="card mt-3">
+                    <h3>Iterar sobre Diccionarios - pairs()</h3>
+                    <pre><code>local stats = {
+    fuerza = 10,
+    velocidad = 15,
+    inteligencia = 12
+}
+
+-- Recorrer diccionario
+for clave, valor in pairs(stats) do
+    print(clave .. ": " .. valor)
+end
+
+-- Resultado:
+-- fuerza: 10
+-- velocidad: 15
+-- inteligencia: 12</code></pre>
+
+                    <div class="alert alert-info mt-2">
+                        💡 <strong>ipairs vs pairs:</strong><br>
+                        • <code>ipairs()</code> - Para arrays (orden garantizado, solo índices numéricos)<br>
+                        • <code>pairs()</code> - Para diccionarios (sin orden garantizado, cualquier clave)
+                    </div>
+                </div>
+
+                <div class="card mt-3">
+                    <h3>Ejemplos Prácticos Avanzados</h3>
+
+                    <div class="accordion">
+                        <div class="accordion-item">
+                            <button class="accordion-header">
+                                <span>Buscar en un Array</span>
+                                <span class="accordion-icon">▼</span>
+                            </button>
+                            <div class="accordion-content">
+                                <div class="accordion-body">
+                                    <pre><code>local jugadores = {"Alex", "María", "Pedro", "Ana"}
+local buscar = "Pedro"
+local encontrado = false
+
+for i, nombre in ipairs(jugadores) do
+    if nombre == buscar then
+        print("Jugador encontrado en posición", i)
+        encontrado = true
+        break  -- Salir del loop
+    end
+end
+
+if not encontrado then
+    print("Jugador no encontrado")
+end</code></pre>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item">
+                            <button class="accordion-header">
+                                <span>Filtrar Datos</span>
+                                <span class="accordion-icon">▼</span>
+                            </button>
+                            <div class="accordion-content">
+                                <div class="accordion-body">
+                                    <pre><code>local numeros = {5, 12, 8, 15, 3, 20, 7}
+local mayoresA10 = {}
+
+for _, num in ipairs(numeros) do
+    if num > 10 then
+        table.insert(mayoresA10, num)
+    end
+end
+
+print("Números mayores a 10:", table.concat(mayoresA10, ", "))
+-- Resultado: 12, 15, 20</code></pre>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item">
+                            <button class="accordion-header">
+                                <span>Procesar Múltiples Jugadores</span>
+                                <span class="accordion-icon">▼</span>
+                            </button>
+                            <div class="accordion-content">
+                                <div class="accordion-body">
+                                    <pre><code>local jugadores = {
+    {nombre = "Alex", salud = 100, nivel = 5},
+    {nombre = "María", salud = 80, nivel = 7},
+    {nombre = "Pedro", salud = 50, nivel = 3}
+}
+
+-- Curar a todos los jugadores
+for i, jugador in ipairs(jugadores) do
+    jugador.salud = 100
+    print(jugador.nombre .. " ha sido curado")
+end
+
+-- Buscar jugador de mayor nivel
+local maxNivel = 0
+local mejorJugador = nil
+
+for _, jugador in ipairs(jugadores) do
+    if jugador.nivel > maxNivel then
+        maxNivel = jugador.nivel
+        mejorJugador = jugador.nombre
+    end
+end
+
+print("Mejor jugador:", mejorJugador, "nivel", maxNivel)</code></pre>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section data-animate="fadeIn">
+                <h2>🛠️ Funciones Útiles de Table</h2>
+
+                <div class="grid grid-2">
+                    <div class="card">
+                        <h4>table.insert()</h4>
+                        <pre><code>local lista = {1, 2, 3}
+table.insert(lista, 4)  -- {1,2,3,4}
+table.insert(lista, 1, 0)  -- {0,1,2,3,4}</code></pre>
+                    </div>
+
+                    <div class="card">
+                        <h4>table.remove()</h4>
+                        <pre><code>local lista = {1, 2, 3, 4}
+table.remove(lista)  -- Elimina último
+table.remove(lista, 2)  -- Elimina índice 2</code></pre>
+                    </div>
+
+                    <div class="card">
+                        <h4>table.concat()</h4>
+                        <pre><code>local palabras = {"Hola", "mundo"}
+local frase = table.concat(palabras, " ")
+print(frase)  -- "Hola mundo"</code></pre>
+                    </div>
+
+                    <div class="card">
+                        <h4>table.sort()</h4>
+                        <pre><code>local nums = {5, 2, 8, 1, 9}
+table.sort(nums)
+-- Ahora: {1, 2, 5, 8, 9}</code></pre>
+                    </div>
+                </div>
+            </section>
+
+            <section data-animate="fadeIn">
+                <h2>📝 Ejercicio Práctico del Día</h2>
+
+                <div class="card"
+                    style="background: linear-gradient(135deg, rgba(230, 57, 70, 0.1), rgba(69, 123, 157, 0.1));">
+                    <div class="card-header">
+                        <h3 class="card-title">🎮 Sistema de Inventario y Tienda</h3>
+                    </div>
+                    <div class="card-body">
+                        <p>Crea un sistema completo de inventario con tienda para tu juego.</p>
+
+                        <h4>Parte 1: Crear la Tienda (25 min)</h4>
+                        <p>Crea una table con al menos 5 items a la venta:</p>
+                        <pre><code>local tienda = {
+    {nombre = "Espada", precio = 100, dano = 10},
+    {nombre = "Escudo", precio = 75, defensa = 5},
+    -- ... añade al menos 3 más
+}</code></pre>
+
+                        <p class="mt-2">Funciones requeridas:</p>
+                        <ul class="objectives-list">
+                            <li><code>mostrarTienda()</code> - Muestra todos los items con un loop</li>
+                            <li><code>buscarItem(nombre)</code> - Encuentra un item por nombre</li>
+                        </ul>
+
+                        <h4 class="mt-4">Parte 2: Sistema de Inventario (30 min)</h4>
+                        <p>Crea un inventario del jugador:</p>
+                        <pre><code>local inventario = {
+    oro = 500,
+    items = {}
+}</code></pre>
+
+                        <p class="mt-2">Funciones requeridas:</p>
+                        <ul class="objectives-list">
+                            <li><code>comprarItem(nombreItem)</code> - Compra si tienes suficiente oro</li>
+                            <li><code>venderItem(nombreItem)</code> - Vende por la mitad del precio</li>
+                            <li><code>mostrarInventario()</code> - Lista todo lo que tienes</li>
+                            <li><code>contarItems()</code> - Devuelve cuántos items diferentes tienes</li>
+                        </ul>
+
+                        <h4 class="mt-4">Parte 3: Estadísticas (20 min)</h4>
+                        <p>Añade funciones de análisis:</p>
+                        <ul class="objectives-list">
+                            <li><code>calcularDanoTotal()</code> - Suma el daño de todas las armas</li>
+                            <li><code>calcularDefensaTotal()</code> - Suma la defensa de todos los escudos</li>
+                            <li><code>itemMasCaro()</code> - Encuentra el item más valioso en el inventario</li>
+                        </ul>
+
+                        <h4 class="mt-4">Parte 4: Pruebas (15 min)</h4>
+                        <p>Simula una sesión de juego:</p>
+                        <pre><code>mostrarTienda()
+comprarItem("Espada")
+comprarItem("Escudo")
+mostrarInventario()
+print("Daño total:", calcularDanoTotal())
+venderItem("Escudo")
+print("Oro restante:", inventario.oro)</code></pre>
+
+                        <div class="alert alert-info mt-3">
+                            💡 <strong>Bonus:</strong>
+                            <ul>
+                                <li>Límite de capacidad en el inventario (máx 10 items)</li>
+                                <li>Descuentos aleatorios con <code>math.random()</code></li>
+                                <li>Sistema de "items únicos" (solo puedes tener 1)</li>
+                            </ul>
+                        </div>
+
+                        <div class="alert alert-success mt-3">
+                            ✅ <strong>Al terminar</strong> deberías tener:
+                            <ul>
+                                <li>Una tienda funcional con múltiples items</li>
+                                <li>Sistema de compra/venta completo</li>
+                                <li>Al menos 8 funciones trabajando juntas</li>
+                                <li>Uso extensivo de loops y tables</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section data-animate="fadeIn">
+                <h2>💡 Tips y Trucos</h2>
+
+                <div class="grid grid-2">
+                    <div class="card">
+                        <h4>Loops</h4>
+                        <ul class="text-secondary">
+                            <li>Usa <code>break</code> para salir del loop</li>
+                            <li>Usa <code>continue</code> para saltar a la siguiente iteración</li>
+                            <li>Evita infinite loops - siempre cambia la condición</li>
+                            <li>For loops son mejores cuando sabes cuántas veces repetir</li>
+                        </ul>
+                    </div>
+
+                    <div class="card">
+                        <h4>Tables</h4>
+                        <ul class="text-secondary">
+                            <li>Los índices empiezan en 1, no en 0</li>
+                            <li>Usa ipairs para arrays, pairs para diccionarios</li>
+                            <li>El operador <code>#</code> da el tamaño de arrays</li>
+                            <li>Tables son siempre por referencia</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <section data-animate="fadeIn">
+                <h2>🐛 Errores Comunes</h2>
+
+                <div class="accordion">
+                    <div class="accordion-item">
+                        <button class="accordion-header">
+                            <span>Error: "infinite loop detected"</span>
+                            <span class="accordion-icon">▼</span>
+                        </button>
+                        <div class="accordion-content">
+                            <div class="accordion-body">
+                                <p><strong>Problema:</strong> Tu loop nunca termina</p>
+
+                                <p class="mt-2"><strong>❌ Incorrecto:</strong></p>
+                                <pre><code>local x = 1
+while x < 10 do
+    print(x)
+    -- ¡Olvidas incrementar x!
+end</code></pre>
+
+                                <p class="mt-2"><strong>✅ Correcto:</strong></p>
+                                <pre><code>local x = 1
+while x < 10 do
+    print(x)
+    x = x + 1  -- Incrementar
+end</code></pre>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item">
+                        <button class="accordion-header">
+                            <span>Error: "attempt to index nil value"</span>
+                            <span class="accordion-icon">▼</span>
+                        </button>
+                        <div class="accordion-content">
+                            <div class="accordion-body">
+                                <p><strong>Problema:</strong> Intentas acceder a un índice que no existe</p>
+
+                                <p class="mt-2"><strong>❌ Incorrecto:</strong></p>
+                                <pre><code>local lista = {1, 2, 3}
+print(lista[10])  -- nil</code></pre>
+
+                                <p class="mt-2"><strong>✅ Correcto:</strong></p>
+                                <pre><code>local lista = {1, 2, 3}
+if lista[10] then
+    print(lista[10])
+else
+    print("Índice no existe")
+end</code></pre>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section data-animate="fadeIn">
+                <h2>📚 Recursos Adicionales</h2>
+                <div class="grid grid-2">
+                    <a href="https://create.roblox.com/docs/scripting/luau/tables" target="_blank" class="card"
+                        style="text-decoration: none;">
+                        <h4>🗂️ Tables en Lua</h4>
+                        <p class="text-secondary">Documentación oficial sobre tables</p>
+                    </a>
+
+                    <a href="https://create.roblox.com/docs/scripting/luau/control-structures" target="_blank"
+                        class="card" style="text-decoration: none;">
+                        <h4>🔄 Control Structures</h4>
+                        <p class="text-secondary">Guía de loops y estructuras de control</p>
+                    </a>
+                </div>
+            </section>
+
+        </div>
+
+        <div class="day-footer" data-animate="fadeIn">
+            <div class="completion-checkbox" id="completion-checkbox">
+                <input type="checkbox" id="day-complete" onchange="toggleDayCompletion(10)">
+                <label for="day-complete">Marcar día como completado</label>
+            </div>
+
+            <div class="flex gap-2">
+                <a href="dia-09.html" class="btn btn-ghost">
+                    ← Día 9
+                </a>
+                <a href="dia-11.html" class="btn btn-primary">
+                    Día 11: Eventos y Conexiones →
+                </a>
+            </div>
+        </div>
+
+    </main>
+
+    <script src="../js/main.js"></script>
+    <script>
+        window.addEventListener('DOMContentLoaded', () => {
+            const checkbox = document.getElementById('day-complete');
+            const container = document.getElementById('completion-checkbox');
+
+            if (ProgressTracker.isDayCompleted(10)) {
+                checkbox.checked = true;
+                container.classList.add('checked');
+            }
+        });
+
+        function toggleDayCompletion(dayNumber) {
+            const checkbox = document.getElementById('day-complete');
+            const container = document.getElementById('completion-checkbox');
+
+            if (checkbox.checked) {
+                ProgressTracker.completeDay(dayNumber);
+                container.classList.add('checked');
+            } else {
+                ProgressTracker.uncompleteDay(dayNumber);
+                container.classList.remove('checked');
+            }
+
+            updateProgressDisplays();
+        }
+    </script>
+</body>
+
+</html>

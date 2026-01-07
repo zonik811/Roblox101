@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Día 15: DataStore y Persistencia - Curso Roblox Game Development">
+    <title>Día 15: DataStore y Persistencia | Curso Roblox</title>
+
+    <link rel="stylesheet" href="../css/main.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="../css/pages.css">
+
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💾</text></svg>">
+</head>
+
+<body>
+
+    <header class="main-header">
+        <div class="container nav-container">
+            <a href="../index.html" class="logo">
+                <div class="logo-icon">🎮</div>
+                <span>Roblox Dev</span>
+            </a>
+
+            <nav class="main-nav">
+                <ul class="nav-links">
+                    <li><a href="../index.html" class="nav-link">Inicio</a></li>
+                    <li><a href="../dashboard.html" class="nav-link">Dashboard</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <header class="day-header">
+        <div class="container">
+            <nav class="day-nav">
+                <a href="dia-14.html" class="btn btn-ghost" style="color: white;">
+                    ← Día 14
+                </a>
+                <a href="dia-16.html" class="btn btn-outline" style="color: white; border-color: white;">
+                    Día 16 →
+                </a>
+            </nav>
+
+            <h1 class="day-title">Día 15: DataStore y Persistencia de Datos</h1>
+
+            <div class="day-meta">
+                <span class="badge badge-primary" style="background: white; color: var(--primary);">Día 15/21</span>
+                <span class="phase-badge"
+                    style="background: rgba(255,255,255,0.2); color: white; border-color: white;">Fase 4: Mecánicas
+                    Avanzadas</span>
+                <span style="color: rgba(255,255,255,0.9);">⏱️ 90-120 minutos</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="container" style="padding: var(--space-6) var(--space-2);">
+
+        <div class="alert alert-info" data-animate="fadeIn">
+            💾 <strong>¡Concepto crucial!</strong> DataStore permite que el progreso de los jugadores se guarde entre
+            sesiones. Sin esto, pierden todo al salir.
+        </div>
+
+        <div class="day-objectives" data-animate="fadeIn">
+            <h3>🎯 Objetivos de Aprendizaje</h3>
+            <ul class="objectives-list">
+                <li>Entender qué es DataStore y por qué es esencial</li>
+                <li>Guardar y cargar datos de jugadores</li>
+                <li>Usar GetAsync, SetAsync, UpdateAsync</li>
+                <li>Implementar sistema de guardado automático</li>
+                <li>Manejar errores y límites de API</li>
+                <li>Crear sistemas de progreso persistente</li>
+            </ul>
+        </div>
+
+        <div class="day-content">
+
+            <section data-animate="fadeIn">
+                <h2>💾 ¿Qué es DataStore?</h2>
+
+                <div class="card">
+                    <p><strong>DataStore</strong> es el sistema de Roblox para guardar datos de jugadores en la nube.
+                    </p>
+
+                    <div class="grid grid-2 mt-3">
+                        <div>
+                            <p><strong>Sin DataStore:</strong></p>
+                            <ul class="text-secondary">
+                                <li>Los datos solo existen durante la sesión</li>
+                                <li>Al salir, todo se pierde</li>
+                                <li>Los jugadores empiezan desde cero siempre</li>
+                            </ul>
+                        </div>
+
+                        <div>
+                            <p><strong>Con DataStore:</strong></p>
+                            <ul class="text-secondary">
+                                <li>Progreso se guarda en la nube</li>
+                                <li>Al regresar, mantiene su progreso</li>
+                                <li>Funciona entre servidores diferentes</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="alert alert-warning mt-3">
+                        ⚠️ <strong>Importante:</strong> DataStore solo funciona en juegos publicados. En Studio se
+                        simula localmente.
+                    </div>
+                </div>
+            </section>
+
+            <section data-animate="fadeIn">
+                <h2>🔧 Sistema Básico de Guardado</h2>
+
+                <div class="card">
+                    <h3>Estructura Completa</h3>
+                    <pre><code>-- Script en ServerScriptService
+local DataStoreService = game:GetService("DataStoreService")
+local Players = game:GetService("Players")
+
+-- Obtener datastore
+local playerDataStore = DataStoreService:GetDataStore("PlayerData")
+
+-- Datos por defecto
+local function getDefaultData()
+    return {
+        Monedas = 0,
+        Nivel = 1,
+        Experiencia = 0,
+        Inventario = {}
+    }
+end
+
+-- Cargar datos cuando el jugador se une
+Players.PlayerAdded:Connect(function(player)
+    local success, data = pcall(function()
+        return playerDataStore:GetAsync(player.UserId)
+    end)
+    
+    local playerData = data or getDefaultData()
+    
+    -- Crear leaderstats
+    local leaderstats = Instance.new("Folder")
+    leaderstats.Name = "leaderstats"
+    leaderstats.Parent = player
+    
+    local monedas = Instance.new("IntValue")
+    monedas.Name = "Monedas"
+    monedas.Value = playerData.Monedas
+    monedas.Parent = leaderstats
+    
+    local nivel = Instance.new("IntValue")
+    nivel.Name = "Nivel"
+    nivel.Value = playerData.Nivel
+    nivel.Parent = leaderstats
+    
+    print("Datos cargados para", player.Name)
+end)
+
+-- Guardar datos cuando el jugador sale
+Players.PlayerRemoving:Connect(function(player)
+    local leaderstats = player:FindFirstChild("leaderstats")
+    if not leaderstats then return end
+    
+    local dataToSave = {
+        Monedas = leaderstats.Monedas.Value,
+        Nivel = leaderstats.Nivel.Value
+    }
+    
+    local success, errorMsg = pcall(function()
+        playerDataStore:SetAsync(player.UserId, dataToSave)
+    end)
+    
+    if success then
+        print("Datos guardados para", player.Name)
+    else
+        warn("Error guardando datos:", errorMsg)
+    end
+end)
+
+-- Guardado automático cada 5 minutos
+while wait(300) do
+    for _, player in pairs(Players:GetPlayers()) do
+        local leaderstats = player:FindFirstChild("leaderstats")
+        if leaderstats then
+            local dataToSave = {
+                Monedas = leaderstats.Monedas.Value,
+                Nivel = leaderstats.Nivel.Value
+            }
+            
+            pcall(function()
+                playerDataStore:SetAsync(player.UserId, dataToSave)
+            end)
+        end
+    end
+    print("Guardado automático completado")
+end</code></pre>
+                </div>
+            </section>
+
+            <section data-animate="fadeIn">
+                <h2>📚 Métodos del DataStore</h2>
+
+                <div class="accordion">
+                    <div class="accordion-item">
+                        <button class="accordion-header">
+                            <span>GetAsync - Obtener Datos</span>
+                            <span class="accordion-icon">▼</span>
+                        </button>
+                        <div class="accordion-content">
+                            <div class="accordion-body">
+                                <pre><code>local success, data = pcall(function()
+    return dataStore:GetAsync(key)
+end)
+
+if success then
+    if data then
+        print("Datos encontrados:", data)
+    else
+        print("Primera vez del jugador")
+        data = getDefaultData()
+    end
+else
+    warn("Error al cargar datos")
+    data = getDefaultData()
+end</code></pre>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item">
+                        <button class="accordion-header">
+                            <span>SetAsync - Guardar Datos</span>
+                            <span class="accordion-icon">▼</span>
+                        </button>
+                        <div class="accordion-content">
+                            <div class="accordion-body">
+                                <pre><code>local dataToSave = {
+    Monedas = 1000,
+    Nivel = 5
+}
+
+local success, errorMsg = pcall(function()
+    dataStore:SetAsync(player.UserId, dataToSave)
+end)
+
+if not success then
+    warn("Error guardando:", errorMsg)
+end</code></pre>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item">
+                        <button class="accordion-header">
+                            <span>UpdateAsync - Actualizar de Forma Segura</span>
+                            <span class="accordion-icon">▼</span>
+                        </button>
+                        <div class="accordion-content">
+                            <div class="accordion-body">
+                                <pre><code>-- Más seguro que SetAsync para actualizaciones
+dataStore:UpdateAsync(player.UserId, function(oldData)
+    local data = oldData or getDefaultData()
+    
+    -- Modificar datos
+    data.Monedas = data.Monedas + 100
+    
+    -- Retornar datos actualizados
+    return data
+end)</code></pre>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section data-animate="fadeIn">
+                <h2>⚠️ Mejores Prácticas y Limitaciones</h2>
+
+                <div class="grid grid-2">
+                    <div class="card">
+                        <h4>✅ Hacer</h4>
+                        <ul class="text-secondary">
+                            <li>Siempre usa pcall() para manejar errores</li>
+                            <li>Guarda al salir Y periódicamente</li>
+                            <li>Usa UserId como key (nunca Name)</li>
+                            <li>Ten datos por defecto siempre</li>
+                            <li>Limita el tamaño de datos (&lt;4MB)</li>
+                        </ul>
+                    </div>
+
+                    <div class="card">
+                        <h4>❌ Evitar</h4>
+                        <ul class="text-secondary">
+                            <li>Guardar cada segundo (límites de API)</li>
+                            <li>Guardar durante game:BindToClose()</li>
+                            <li>Almacenar datos sensibles</li>
+                            <li>Nombres de jugador como keys</li>
+                            <li>DataStores sin pcall</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="alert alert-warning mt-3">
+                    ⚠️ <strong>Límites de API:</strong> GetAsync/SetAsync tienen cooldowns. No abuses de las llamadas o
+                    fallarán.
+                </div>
+            </section>
+
+            <section data-animate="fadeIn">
+                <h2>📝 Ejercicio Práctico del Día</h2>
+
+                <div class="card"
+                    style="background: linear-gradient(135deg, rgba(230, 57, 70, 0.1), rgba(69, 123, 157, 0.1));">
+                    <div class="card-header">
+                        <h3 class="card-title">💰 Sistema de Progresión Completo</h3>
+                    </div>
+                    <div class="card-body">
+                        <p>Implementa un sistema completo que guarde múltiples stats del jugador.</p>
+
+                        <h4>Datos a Guardar</h4>
+                        <ul class="objectives-list">
+                            <li>Monedas</li>
+                            <li>Nivel y Experiencia</li>
+                            <li>Items comprados (tabla)</li>
+                            <li>Estadísticas (partidas jugadas, victorias)</li>
+                            <li>Configuración (música on/off, etc.)</li>
+                        </ul>
+
+                        <h4 class="mt-4">Funcionalidad Requerida</h4>
+                        <ol class="objectives-list">
+                            <li>Cargar datos al entrar</li>
+                            <li>Guardar al salir</li>
+                            <li>Guardado automático cada 2 minutos</li>
+                            <li>Comando admin para resetear datos</li>
+                            <li>Manejo de errores con mensajes informativos</li>
+                        </ol>
+
+                        <div class="alert alert-success mt-3">
+                            ✅ <strong>Al terminar, prueba:</strong>
+                            <ul>
+                                <li>Juega, gana monedas/XP</li>
+                                <li>Sal del juego</li>
+                                <li>Vuelve a entrar</li>
+                                <li>Verifica que mantienes tu progreso</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section data-animate="fadeIn">
+                <h2>📚 Recursos de DataStore</h2>
+                <div class="grid grid-2">
+                    <a href="https://create.roblox.com/docs/cloud-services/data-stores" target="_blank" class="card"
+                        style="text-decoration: none;">
+                        <h4>💾 Data Stores Guide</h4>
+                        <p class="text-secondary">Guía oficial completa</p>
+                    </a>
+
+                    <a href="https://create.roblox.com/docs/reference/engine/classes/DataStoreService" target="_blank"
+                        class="card" style="text-decoration: none;">
+                        <h4>📖 DataStoreService API</h4>
+                        <p class="text-secondary">Referencia técnica</p>
+                    </a>
+                </div>
+            </section>
+
+        </div>
+
+        <div class="day-footer" data-animate="fadeIn">
+            <div class="completion-checkbox" id="completion-checkbox">
+                <input type="checkbox" id="day-complete" onchange="toggleDayCompletion(15)">
+                <label for="day-complete">Marcar día como completado</label>
+            </div>
+
+            <div class="flex gap-2">
+                <a href="dia-14.html" class="btn btn-ghost">
+                    ← Día 14
+                </a>
+                <a href="dia-16.html" class="btn btn-primary">
+                    Día 16: Mecánicas por Género →
+                </a>
+            </div>
+        </div>
+
+    </main>
+
+    <script src="../js/main.js"></script>
+    <script>
+        window.addEventListener('DOMContentLoaded', () => {
+            const checkbox = document.getElementById('day-complete');
+            const container = document.getElementById('completion-checkbox');
+
+            if (ProgressTracker.isDayCompleted(15)) {
+                checkbox.checked = true;
+                container.classList.add('checked');
+            }
+        });
+
+        function toggleDayCompletion(dayNumber) {
+            const checkbox = document.getElementById('day-complete');
+            const container = document.getElementById('completion-checkbox');
+
+            if (checkbox.checked) {
+                ProgressTracker.completeDay(dayNumber);
+                container.classList.add('checked');
+            } else {
+                ProgressTracker.uncompleteDay(dayNumber);
+                container.classList.remove('checked');
+            }
+
+            updateProgressDisplays();
+        }
+    </script>
+</body>
+
+</html>

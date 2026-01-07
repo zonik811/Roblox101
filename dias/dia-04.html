@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Día 4: Introducción a Roblox Studio - Curso Roblox Game Development">
+    <title>Día 4: Introducción a Roblox Studio | Curso Roblox</title>
+
+    <link rel="stylesheet" href="../css/main.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="../css/pages.css">
+
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔨</text></svg>">
+</head>
+
+<body>
+
+    <header class="main-header">
+        <div class="container nav-container">
+            <a href="../index.html" class="logo">
+                <div class="logo-icon">🎮</div>
+                <span>Roblox Dev</span>
+            </a>
+
+            <nav class="main-nav">
+                <ul class="nav-links">
+                    <li><a href="../index.html" class="nav-link">Inicio</a></li>
+                    <li><a href="../dashboard.html" class="nav-link">Dashboard</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <header class="day-header">
+        <div class="container">
+            <nav class="day-nav">
+                <a href="dia-03.html" class="btn btn-ghost" style="color: white;">
+                    ← Día 3
+                </a>
+                <a href="dia-05.html" class="btn btn-outline" style="color: white; border-color: white;">
+                    Día 5 →
+                </a>
+            </nav>
+
+            <h1 class="day-title">Día 4: Introducción a Roblox Studio</h1>
+
+            <div class="day-meta">
+                <span class="badge badge-primary" style="background: white; color: var(--primary);">Día 4/21</span>
+                <span class="phase-badge"
+                    style="background: rgba(255,255,255,0.2); color: white; border-color: white;">Fase 2: Roblox
+                    Studio</span>
+                <span style="color: rgba(255,255,255,0.9);">⏱️ 60-90 minutos</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="container" style="padding: var(--space-6) var(--space-2);">
+
+        <div class="alert alert-info" data-animate="fadeIn">
+            🎉 <strong>¡Bienvenido a la Fase 2!</strong> Hoy empiezas a trabajar con Roblox Studio, la herramienta que
+            usarás para crear tu juego.
+        </div>
+
+        <div class="day-objectives" data-animate="fadeIn">
+            <h3>🎯 Objetivos de Aprendizaje</h3>
+            <ul class="objectives-list">
+                <li>Descargar e instalar Roblox Studio</li>
+                <li>Familiarizarte con la interfaz de Roblox Studio</li>
+                <li>Aprender las herramientas básicas de construcción</li>
+                <li>Crear tus primeras estructuras y objetos</li>
+                <li>Entender el sistema de coordenadas 3D</li>
+            </ul>
+        </div>
+
+        <div class="day-content">
+
+            <section data-animate="fadeIn">
+                <h2>📥 Instalación de Roblox Studio</h2>
+
+                <div class="card">
+                    <h3>Paso 1: Descargar Roblox Studio</h3>
+                    <ol class="objectives-list">
+                        <li>Ve a <a href="https://www.roblox.com/create" target="_blank"
+                                style="color: var(--primary);">https://www.roblox.com/create</a></li>
+                        <li>Haz clic en "Start Creating"</li>
+                        <li>Descarga Roblox Studio (es gratis)</li>
+                        <li>Instala siguiendo las instrucciones del instalador</li>
+                    </ol>
+
+                    <div class="alert alert-warning mt-3">
+                        ⚠️ <strong>Importante:</strong> Necesitas una cuenta de Roblox para usar Roblox Studio. Si no
+                        tienes una, créala en <a href="https://www.roblox.com" target="_blank">roblox.com</a>
+                    </div>
+                </div>
+
+                <div class="card mt-3">
+                    <h3>Paso 2: Primer Proyecto</h3>
+                    <p>Una vez instalado:</p>
+                    <ol class="objectives-list">
+                        <li>Abre Roblox Studio</li>
+                        <li>En la pantalla de inicio, selecciona una plantilla <strong>"Baseplate"</strong> (plataforma
+                            base)</li>
+                        <li>¡Estás dentro! 🎉</li>
+                    </ol>
+                </div>
+            </section>
+
+            <section data-animate="fadeIn">
+                <h2>🖥️ Interfaz de Roblox Studio</h2>
+                <p>Roblox Studio tiene varias áreas importantes. Vamos a conocerlas:</p>
+
+                <div class="grid grid-2">
+                    <div class="card">
+                        <h4>1️⃣ Viewport (Vista 3D)</h4>
+                        <p class="text-secondary">Es el área central donde verás y editarás tu mundo en 3D.</p>
+                        <p><strong>Controles básicos:</strong></p>
+                        <ul class="text-secondary">
+                            <li><strong>Clic derecho + arrastrar:</strong> Rotar cámara</li>
+                            <li><strong>Rueda del mouse:</strong> Zoom in/out</li>
+                            <li><strong>WASD:</strong> Mover cámara</li>
+                            <li><strong>Q/E:</strong> Subir/bajar cámara</li>
+                        </ul>
+                    </div>
+
+                    <div class="card">
+                        <h4>2️⃣ Explorer (Explorador)</h4>
+                        <p class="text-secondary">Muestra todos los objetos de tu juego en una jerarquía tipo árbol.</p>
+                        <p><strong>Carpetas principales:</strong></p>
+                        <ul class="text-secondary">
+                            <li><strong>Workspace:</strong> Objetos visibles en el mundo</li>
+                            <li><strong>ReplicatedStorage:</strong> Recursos compartidos</li>
+                            <li><strong>ServerScriptService:</strong> Scripts del servidor</li>
+                            <li><strong>StarterPlayer:</strong> Configuración del jugador</li>
+                        </ul>
+                    </div>
+
+                    <div class="card">
+                        <h4>3️⃣ Properties (Propiedades)</h4>
+                        <p class="text-secondary">Muestra y edita las propiedades del objeto seleccionado.</p>
+                        <p class="text-secondary">Aquí cambiarás: color, tamaño, material, transparencia, etc.</p>
+                    </div>
+
+                    <div class="card">
+                        <h4>4️⃣ Toolbar (Barra de Herramientas)</h4>
+                        <p class="text-secondary">En la parte superior, contiene todas las herramientas de edición.</p>
+                        <p><strong>Tabs principales:</strong></p>
+                        <ul class="text-secondary">
+                            <li><strong>Home:</strong> Herramientas básicas</li>
+                            <li><strong>Model:</strong> Herramientas de modelado</li>
+                            <li><strong>Test:</strong> Probar el juego</li>
+                            <li><strong>View:</strong> Configuración de vista</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <section data-animate="fadeIn">
+                <h2>🔨 Herramientas Básicas de Construcción</h2>
+
+                <div class="accordion">
+                    <div class="accordion-item">
+                        <button class="accordion-header">
+                            <span>🖱️ Select Tool (Selección)</span>
+                            <span class="accordion-icon">▼</span>
+                        </button>
+                        <div class="accordion-content">
+                            <div class="accordion-body">
+                                <p><strong>Atajo:</strong> <code>Ctrl + 1</code></p>
+                                <p>Permite seleccionar objetos en el mundo. Haz clic en cualquier parte para
+                                    seleccionar.</p>
+                                <p><strong>Tips:</strong></p>
+                                <ul>
+                                    <li>Clic simple: Selecciona un objeto</li>
+                                    <li>Ctrl + clic: Selecciona múltiples objetos</li>
+                                    <li>Arrastra en el workspace: Crea un área de selección</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item">
+                        <button class="accordion-header">
+                            <span>↔️ Move Tool (Mover)</span>
+                            <span class="accordion-icon">▼</span>
+                        </button>
+                        <div class="accordion-content">
+                            <div class="accordion-body">
+                                <p><strong>Atajo:</strong> <code>Ctrl + 2</code></p>
+                                <p>Mueve objetos en el espacio 3D usando las flechas de colores (ejes X, Y, Z).</p>
+                                <p><strong>Ejes:</strong></p>
+                                <ul>
+                                    <li><strong style="color: #E63946;">Rojo (X):</strong> Izquierda/Derecha</li>
+                                    <li><strong style="color: #06FFA5;">Verde (Y):</strong> Arriba/Abajo</li>
+                                    <li><strong style="color: #457B9D;">Azul (Z):</strong> Adelante/Atrás</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item">
+                        <button class="accordion-header">
+                            <span>📐 Scale Tool (Escalar)</span>
+                            <span class="accordion-icon">▼</span>
+                        </button>
+                        <div class="accordion-content">
+                            <div class="accordion-body">
+                                <p><strong>Atajo:</strong> <code>Ctrl + 3</code></p>
+                                <p>Cambia el tamaño de los objetos. Arrastra las esferas en las esquinas.</p>
+                                <p><strong>Tips:</strong></p>
+                                <ul>
+                                    <li>Arrastra una esfera: Escala en esa dirección solamente</li>
+                                    <li>Arrastra desde el centro: Escala proporcionalmente en todas direcciones</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item">
+                        <button class="accordion-header">
+                            <span>🔄 Rotate Tool (Rotar)</span>
+                            <span class="accordion-icon">▼</span>
+                        </button>
+                        <div class="accordion-content">
+                            <div class="accordion-body">
+                                <p><strong>Atajo:</strong> <code>Ctrl + 4</code></p>
+                                <p>Rota objetos en los tres ejes. Aparecen círculos de colores alrededor del objeto.</p>
+                                <p><strong>Rotación exacta:</strong> Mantén Ctrl mientras rotas para rotaciones de 45°
+                                    exactos.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="alert alert-info mt-3">
+                    💡 <strong>Pro Tip:</strong> Usa <code>Ctrl + D</code> para duplicar objetos seleccionados
+                    rápidamente.
+                </div>
+            </section>
+
+            <section data-animate="fadeIn">
+                <h2>🧱 Creando tus Primeros Objetos</h2>
+
+                <div class="card">
+                    <h3>Insertar Partes Básicas</h3>
+                    <p>Las "Parts" son los bloques de construcción básicos en Roblox.</p>
+
+                    <p><strong>Para insertar una Part:</strong></p>
+                    <ol class="objectives-list">
+                        <li>En el tab <strong>Home</strong>, busca la sección <strong>Part</strong></li>
+                        <li>Haz clic en el botón <strong>Part</strong> (cubo verde)</li>
+                        <li>Se creará un cubo gris en el centro del mundo</li>
+                    </ol>
+
+                    <p class="mt-3"><strong>Tipos de Parts disponibles:</strong></p>
+                    <div class="grid grid-2">
+                        <div>
+                            <p>📦 <strong>Block</strong> - Cubo básico</p>
+                            <p>⚫ <strong>Sphere</strong> - Esfera</p>
+                            <p>🔵 <strong>Cylinder</strong> - Cilindro</p>
+                        </div>
+                        <div>
+                            <p>🔺 <strong>Wedge</strong> - Cuña/rampa</p>
+                            <p>🔻 <strong>Corner Wedge</strong> - Cuña esquina</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card mt-3">
+                    <h3>Modificar Propiedades</h3>
+                    <p>Con una Part seleccionada, ve al panel <strong>Properties</strong>:</p>
+
+                    <div class="accordion">
+                        <div class="accordion-item">
+                            <button class="accordion-header">
+                                <span>🎨 Color y Material</span>
+                                <span class="accordion-icon">▼</span>
+                            </button>
+                            <div class="accordion-content">
+                                <div class="accordion-body">
+                                    <p><strong>BrickColor:</strong> Cambia el color del objeto</p>
+                                    <p><strong>Material:</strong> Cambia la textura (Plastic, Wood, Metal, Grass, etc.)
+                                    </p>
+                                    <p><strong>Reflectance:</strong> Qué tan reflectante es (0-1)</p>
+                                    <p><strong>Transparency:</strong> Transparencia (0=sólido, 1=invisible)</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item">
+                            <button class="accordion-header">
+                                <span>📏 Tamaño y Posición</span>
+                                <span class="accordion-icon">▼</span>
+                            </button>
+                            <div class="accordion-content">
+                                <div class="accordion-body">
+                                    <p><strong>Size:</strong> Tamaño en studs (X, Y, Z)</p>
+                                    <p><strong>Position:</strong> Posición exacta en el mundo (X, Y, Z)</p>
+                                    <p><strong>Rotation:</strong> Rotación en grados (X, Y, Z)</p>
+                                    <p class="alert alert-info mt-2">
+                                        💡 <strong>Stud:</strong> La unidad de medida en Roblox. 1 stud ≈ 28cm en el
+                                        mundo real.
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item">
+                            <button class="accordion-header">
+                                <span>⚙️ Comportamiento Físico</span>
+                                <span class="accordion-icon">▼</span>
+                            </button>
+                            <div class="accordion-content">
+                                <div class="accordion-body">
+                                    <p><strong>Anchored:</strong> Si está marcado, el objeto no se mueve por física</p>
+                                    <p><strong>CanCollide:</strong> Si puede chocar con otros objetos</p>
+                                    <p><strong>Locked:</strong> Si está bloqueado para edición</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section data-animate="fadeIn">
+                <h2>🎮 Probando tu Juego</h2>
+
+                <div class="card">
+                    <p>Para ver cómo se ve tu creación en el juego:</p>
+                    <ol class="objectives-list">
+                        <li>En el tab <strong>Home</strong>, busca el botón <strong>Play</strong> (▶️)</li>
+                        <li>Haz clic en Play - tu personaje aparecerá en el mundo</li>
+                        <li>Usa <strong>WASD</strong> para moverte, <strong>Espacio</strong> para saltar</li>
+                        <li>Para salir del modo de prueba, haz clic en <strong>Stop</strong> (⏹️)</li>
+                    </ol>
+
+                    <div class="alert alert-info mt-3">
+                        💡 <strong>Tip:</strong> También puedes usar <strong>F5</strong> para iniciar y
+                        <strong>F5</strong> de nuevo para detener.
+                    </div>
+                </div>
+            </section>
+
+            <section data-animate="fadeIn">
+                <h2>📝 Ejercicio Práctico del Día</h2>
+
+                <div class="card"
+                    style="background: linear-gradient(135deg, rgba(230, 57, 70, 0.1), rgba(69, 123, 157, 0.1));">
+                    <div class="card-header">
+                        <h3 class="card-title">🏗️ Construye una Escena Simple</h3>
+                    </div>
+                    <div class="card-body">
+                        <p>Hoy crearás tu primera escena en Roblox Studio. Sigue estos pasos:</p>
+
+                        <h4>Proyecto: Construcción Básica</h4>
+                        <ol class="objectives-list">
+                            <li>
+                                <strong>Crear el suelo:</strong>
+                                <ul>
+                                    <li>Inserta una Part (Block)</li>
+                                    <li>Escálala para que sea plana y grande (ej: 50, 1, 50)</li>
+                                    <li>Cambia su material a "Grass" o "Ground"</li>
+                                    <li>Asegúrate de que esté <strong>Anchored</strong> (activado)</li>
+                                </ul>
+                            </li>
+
+                            <li>
+                                <strong>Construye una casa simple:</strong>
+                                <ul>
+                                    <li>Usa Parts para crear 4 paredes</li>
+                                    <li>Usa una Part plana para el techo</li>
+                                    <li>Deja un espacio para la puerta</li>
+                                    <li>Cambia los colores y materiales a tu gusto</li>
+                                </ul>
+                            </li>
+
+                            <li>
+                                <strong>Añade decoración:</strong>
+                                <ul>
+                                    <li>Crea una mesa con Parts (usa Cylinder para las patas)</li>
+                                    <li>Añade algunos cubos como sillas</li>
+                                    <li>Experimenta con diferentes formas y colores</li>
+                                </ul>
+                            </li>
+
+                            <li>
+                                <strong>Prueba tu escena:</strong>
+                                <ul>
+                                    <li>Presiona Play (F5)</li>
+                                    <li>Camina por tu creación</li>
+                                    <li>Verifica que puedas entrar a la casa</li>
+                                </ul>
+                            </li>
+
+                            <li>
+                                <strong>Guarda tu proyecto:</strong>
+                                <ul>
+                                    <li>File → Publish to Roblox (o Save to Roblox)</li>
+                                    <li>Dale un nombre: "Dia4_MiPrimeraEscena"</li>
+                                </ul>
+                            </li>
+                        </ol>
+
+                        <div class="alert alert-warning mt-3">
+                            ⏰ <strong>Tiempo estimado:</strong> 30-45 minutos. No te preocupes por la perfección, el
+                            objetivo es familiarizarte con las herramientas.
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section data-animate="fadeIn">
+                <h2>🎓 Puntos Clave para Recordar</h2>
+
+                <div class="grid grid-2">
+                    <div class="card">
+                        <h4>✅ Shortcuts Esenciales</h4>
+                        <ul class="text-secondary">
+                            <li><code>Ctrl + 1</code> - Select</li>
+                            <li><code>Ctrl + 2</code> - Move</li>
+                            <li><code>Ctrl + 3</code> - Scale</li>
+                            <li><code>Ctrl + 4</code> - Rotate</li>
+                            <li><code>Ctrl + D</code> - Duplicate</li>
+                            <li><code>F5</code> - Play/Stop</li>
+                            <li><code>Delete</code> - Borrar objeto</li>
+                        </ul>
+                    </div>
+
+                    <div class="card">
+                        <h4>✅ Siempre Recuerda</h4>
+                        <ul class="text-secondary">
+                            <li>Objetos en el suelo deben estar <strong>Anchored</strong></li>
+                            <li>Guarda frecuentemente (Ctrl + S)</li>
+                            <li>Usa nombres descriptivos para tus objetos</li>
+                            <li>Organiza todo en carpetas en el Explorer</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <section data-animate="fadeIn">
+                <h2>📚 Recursos Adicionales</h2>
+                <div class="grid grid-2">
+                    <a href="https://create.roblox.com/docs/studio/ui-overview" target="_blank" class="card"
+                        style="text-decoration: none;">
+                        <h4>📖 Interfaz de Studio</h4>
+                        <p class="text-secondary">Documentación oficial sobre la interfaz</p>
+                    </a>
+
+                    <a href="https://create.roblox.com/docs/building-and-visuals" target="_blank" class="card"
+                        style="text-decoration: none;">
+                        <h4>🔨 Building Basics</h4>
+                        <p class="text-secondary">Guía oficial de construcción</p>
+                    </a>
+                </div>
+            </section>
+
+        </div>
+
+        <div class="day-footer" data-animate="fadeIn">
+            <div class="completion-checkbox" id="completion-checkbox">
+                <input type="checkbox" id="day-complete" onchange="toggleDayCompletion(4)">
+                <label for="day-complete">Marcar día como completado</label>
+            </div>
+
+            <div class="flex gap-2">
+                <a href="dia-03.html" class="btn btn-ghost">
+                    ← Día 3
+                </a>
+                <a href="dia-05.html" class="btn btn-primary">
+                    Día 5: Objetos y Propiedades →
+                </a>
+            </div>
+        </div>
+
+    </main>
+
+    <script src="../js/main.js"></script>
+    <script>
+        window.addEventListener('DOMContentLoaded', () => {
+            const checkbox = document.getElementById('day-complete');
+            const container = document.getElementById('completion-checkbox');
+
+            if (ProgressTracker.isDayCompleted(4)) {
+                checkbox.checked = true;
+                container.classList.add('checked');
+            }
+        });
+
+        function toggleDayCompletion(dayNumber) {
+            const checkbox = document.getElementById('day-complete');
+            const container = document.getElementById('completion-checkbox');
+
+            if (checkbox.checked) {
+                ProgressTracker.completeDay(dayNumber);
+                container.classList.add('checked');
+            } else {
+                ProgressTracker.uncompleteDay(dayNumber);
+                container.classList.remove('checked');
+            }
+
+            updateProgressDisplays();
+        }
+    </script>
+</body>
+
+</html>

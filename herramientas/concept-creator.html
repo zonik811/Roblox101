@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Generador de conceptos de juego para Roblox. Crea y refina tus ideas con plantillas interactivas.">
+    <title>Generador de Conceptos | Curso Roblox</title>
+
+    <link rel="stylesheet" href="../css/main.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="../css/pages.css">
+
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💡</text></svg>">
+</head>
+
+<body>
+
+    <header class="main-header">
+        <div class="container nav-container">
+            <a href="../index.html" class="logo">
+                <div class="logo-icon">🎮</div>
+                <span>Roblox Dev</span>
+            </a>
+
+            <nav class="main-nav">
+                <ul class="nav-links">
+                    <li><a href="../index.html" class="nav-link">Inicio</a></li>
+                    <li><a href="../dashboard.html" class="nav-link">Mi Progreso</a></li>
+                </ul>
+
+                <div class="nav-actions">
+                    <button onclick="randomizeConcept()" class="btn btn-outline btn-sm">
+                        🎲 Generar aleatorio
+                    </button>
+                    <button onclick="saveConcept()" class="btn btn-success btn-sm">
+                        💾 Guardar
+                    </button>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container" style="padding: var(--space-6) var(--space-2); max-width: 900px;">
+
+        <div class="flex-between mb-4" data-animate="fadeIn">
+            <div>
+                <h1>💡 Generador de Conceptos de Juego</h1>
+                <p class="text-secondary">Crea tu one-page concept. Genera ideas aleatorias para inspirarte.</p>
+            </div>
+        </div>
+
+        <div class="alert alert-info mb-4" data-animate="fadeIn">
+            🎯 <strong>Ejercicio Día 2:</strong> Crea al menos 3 conceptos diferentes y elige el mejor para desarrollar.
+        </div>
+
+        <form id="concept-form" class="flex-col gap-4">
+
+            <div class="card" data-animate="fadeIn">
+                <div class="card-header">
+                    <h2 class="card-title">Concepto #<span id="concept-number">1</span></h2>
+                </div>
+                <div class="card-body">
+
+                    <div class="input-group">
+                        <label class="input-label">Título del Juego *</label>
+                        <input type="text" class="input-field" id="title" placeholder="Ej: Crystal Quest" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label class="input-label">Género *</label>
+                        <select class="select-field" id="genre" required>
+                            <option value="">Selecciona...</option>
+                            <option value="Obby">Obby</option>
+                            <option value="Tycoon">Tycoon</option>
+                            <option value="Simulator">Simulator</option>
+                            <option value="RPG">RPG</option>
+                            <option value="Adventure">Adventure</option>
+                            <option value="Horror">Horror</option>
+                            <option value="Fighting">Fighting</option>
+                            <option value="Racing">Racing</option>
+                            <option value="Puzzle">Puzzle</option>
+                            <option value="Survival">Survival</option>
+                        </select>
+                    </div>
+
+                    <div class="input-group">
+                        <label class="input-label">Público Objetivo *</label>
+                        <input type="text" class="input-field" id="audience" placeholder="Ej: Jugadores de 10-16 años"
+                            required>
+                    </div>
+
+                    <div class="input-group">
+                        <label class="input-label">Mecánica Principal (En 1 oración) *</label>
+                        <textarea class="textarea-field" id="mechanic" rows="2"
+                            placeholder="Ej: Los jugadores saltan entre plataformas flotantes mientras recolectan cristales mágicos"
+                            required></textarea>
+                    </div>
+
+                    <div class="input-group">
+                        <label class="input-label">Elevator Pitch (30 segundos) *</label>
+                        <textarea class="textarea-field" id="pitch" rows="4"
+                            placeholder="Vende tu juego en pocas palabras. ¿Por qué alguien querría jugarlo?"
+                            required></textarea>
+                    </div>
+
+                    <div class="input-group">
+                        <label class="input-label">Inspiración / Referencias</label>
+                        <input type="text" class="input-field" id="inspiration"
+                            placeholder="Ej: Inspirado por Jailbreak + Tower of Hell">
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="flex gap-3">
+                <button type="button" onclick="saveConcept()" class="btn btn-primary">
+                    💾 Guardar Concepto
+                </button>
+                <button type="button" onclick="randomizeConcept()" class="btn btn-secondary">
+                    🎲 Generar Aleatorio
+                </button>
+                <button type="button" onclick="newConcept()" class="btn btn-outline">
+                    ➕ Nuevo Concepto
+                </button>
+                <button type="button" onclick="viewSavedConcepts()" class="btn btn-ghost">
+                    📋 Ver Guardados
+                </button>
+            </div>
+
+        </form>
+
+        <!-- Saved Concepts List -->
+        <div id="saved-concepts-section" class="mt-6" style="display: none;">
+            <h2>📋 Conceptos Guardados</h2>
+            <div id="concepts-list" class="grid grid-2 mt-4"></div>
+        </div>
+
+    </main>
+
+    <!-- Modal for viewing concept -->
+    <div class="modal-overlay" id="concept-modal">
+        <div class="modal">
+            <div class="modal-header">
+                <h2 class="modal-title" id="modal-title">Concepto</h2>
+                <button class="modal-close">×</button>
+            </div>
+            <div class="modal-body" id="modal-body"></div>
+            <div class="modal-footer">
+                <button class="btn btn-outline" onclick="exportConceptPDF()">📄 Exportar</button>
+                <button class="btn btn-ghost" data-modal-close>Cerrar</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="../js/main.js"></script>
+    <script>
+        const CONCEPTS_KEY = 'roblox_concepts';
+        let currentConceptIndex = 0;
+        let concepts = [];
+
+        // Random generators
+        const randomTitles = [
+            'Crystal Quest', 'Shadow Realm', 'Sky Raiders', 'Neon Runner', 'Mystic Towers',
+            'Speed Legends', 'Zombie Survival', 'Magic Academy', 'Space Explorers', 'Dragon Riders'
+        ];
+
+        const randomMechanics = [
+            'Los jugadores saltan entre plataformas mientras evitan obstáculos peligrosos',
+            'Los jugadores construyen y administran su propio negocio para ganar dinero',
+            'Los jugadores recolectan recursos y los intercambian por mejoras',
+            'Los jugadores combaten enemigos usando habilidades mágicas',
+            'Los jugadores completan misiones para desbloquear nuevas áreas',
+            'Los jugadores compiten en carreras contra el tiempo',
+            'Los jugadores sobreviven oleadas de enemigos usando armas y trampas',
+            'Los jugadores resuelven acertijos para avanzar de nivel'
+        ];
+
+        const randomPitches = [
+            'Un juego emocionante donde cada segundo cuenta. Perfecto para quienes aman los desafíos.',
+            'Una experiencia relajante y adictiva que puedes jugar con amigos.',
+            'La mezcla perfecta entre acción y estrategia. ¡Nunca te aburrirás!',
+            'Un mundo lleno de secretos por descubrir y aventuras por vivir.',
+            'Fácil de aprender, difícil de dominar. ¿Llegarás a la cima?'
+        ];
+
+        // Load concepts on page load
+        window.addEventListener('DOMContentLoaded', () => {
+            concepts = StorageManager.get(CONCEPTS_KEY) || [];
+            updateConceptNumber();
+        });
+
+        // Save current concept
+        function saveConcept() {
+            const concept = {
+                id: Date.now(),
+                title: document.getElementById('title').value,
+                genre: document.getElementById('genre').value,
+                audience: document.getElementById('audience').value,
+                mechanic: document.getElementById('mechanic').value,
+                pitch: document.getElementById('pitch').value,
+                inspiration: document.getElementById('inspiration').value,
+                createdAt: new Date().toISOString()
+            };
+
+            if (!concept.title || !concept.genre || !concept.audience || !concept.mechanic || !concept.pitch) {
+                alert('Por favor, completa todos los campos obligatorios (*)');
+                return;
+            }
+
+            concepts.push(concept);
+            StorageManager.set(CONCEPTS_KEY, concepts);
+            ProgressTracker.showNotification('Concepto guardado exitosamente', 'success');
+
+            // Clear form for next concept
+            document.getElementById('concept-form').reset();
+            currentConceptIndex++;
+            updateConceptNumber();
+        }
+
+        // Generate random concept
+        function randomizeConcept() {
+            document.getElementById('title').value = randomTitles[Math.floor(Math.random() * randomTitles.length)];
+            document.getElementById('genre').value = document.getElementById('genre').options[Math.floor(Math.random() * 10) + 1].value;
+            document.getElementById('audience').value = 'Jugadores de 8-14 años';
+            document.getElementById('mechanic').value = randomMechanics[Math.floor(Math.random() * randomMechanics.length)];
+            document.getElementById('pitch').value = randomPitches[Math.floor(Math.random() * randomPitches.length)];
+
+            ProgressTracker.showNotification('💡 Concepto aleatorio generado', 'info');
+        }
+
+        // New concept
+        function newConcept() {
+            document.getElementById('concept-form').reset();
+            currentConceptIndex++;
+            updateConceptNumber();
+        }
+
+        // Update concept number
+        function updateConceptNumber() {
+            document.getElementById('concept-number').textContent = currentConceptIndex + 1;
+        }
+
+        // View saved concepts
+        function viewSavedConcepts() {
+            const section = document.getElementById('saved-concepts-section');
+            const list = document.getElementById('concepts-list');
+
+            if (concepts.length === 0) {
+                alert('No tienes conceptos guardados aún.');
+                return;
+            }
+
+            list.innerHTML = '';
+            concepts.forEach((concept, index) => {
+                const card = document.createElement('div');
+                card.className = 'card';
+                card.innerHTML = `
+          <div class="card-header">
+            <h3 class="card-title">${concept.title}</h3>
+            <span class="badge badge-primary">${concept.genre}</span>
+          </div>
+          <div class="card-body">
+            <p><strong>Público:</strong> ${concept.audience}</p>
+            <p class="text-secondary">${concept.mechanic.substring(0, 100)}...</p>
+          </div>
+          <div class="card-footer">
+            <button onclick="viewConcept(${index})" class="btn btn-sm btn-primary">Ver Completo</button>
+            <button onclick="deleteConcept(${index})" class="btn btn-sm btn-ghost">🗑️</button>
+          </div>
+        `;
+                list.appendChild(card);
+            });
+
+            section.style.display = 'block';
+            section.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // View individual concept
+        function viewConcept(index) {
+            const concept = concepts[index];
+            document.getElementById('modal-title').textContent = concept.title;
+            document.getElementById('modal-body').innerHTML = `
+        <div class="flex-col gap-3">
+          <div>
+            <strong>Género:</strong> <span class="badge badge-primary">${concept.genre}</span>
+          </div>
+          <div>
+            <strong>Público Objetivo:</strong><br>
+            ${concept.audience}
+          </div>
+          <div>
+            <strong>Mecánica Principal:</strong><br>
+            ${concept.mechanic}
+          </div>
+          <div>
+            <strong>Elevator Pitch:</strong><br>
+            ${concept.pitch}
+          </div>
+          ${concept.inspiration ? `<div><strong>Inspiración:</strong><br>${concept.inspiration}</div>` : ''}
+          <div class="text-tertiary" style="font-size: 0.875rem;">
+            Creado: ${new Date(concept.createdAt).toLocaleDateString()}
+          </div>
+        </div>
+      `;
+            ModalManager.open('concept-modal');
+        }
+
+        // Delete concept
+        function deleteConcept(index) {
+            if (confirm('¿Estás seguro de que quieres eliminar este concepto?')) {
+                concepts.splice(index, 1);
+                StorageManager.set(CONCEPTS_KEY, concepts);
+                viewSavedConcepts();
+                ProgressTracker.showNotification('Concepto eliminado', 'info');
+            }
+        }
+
+        // Export concept as PDF (placeholder)
+        function exportConceptPDF() {
+            ProgressTracker.showNotification('Función de exportar en desarrollo', 'info');
+        }
+    </script>
+</body>
+
+</html>

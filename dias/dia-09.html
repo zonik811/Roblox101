@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Día 9: Variables, Funciones y Condicionales - Curso Roblox Game Development">
+    <title>Día 9: Variables, Funciones y Condicionales | Curso Roblox</title>
+
+    <link rel="stylesheet" href="../css/main.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="../css/pages.css">
+
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📊</text></svg>">
+</head>
+
+<body>
+
+    <header class="main-header">
+        <div class="container nav-container">
+            <a href="../index.html" class="logo">
+                <div class="logo-icon">🎮</div>
+                <span>Roblox Dev</span>
+            </a>
+
+            <nav class="main-nav">
+                <ul class="nav-links">
+                    <li><a href="../index.html" class="nav-link">Inicio</a></li>
+                    <li><a href="../dashboard.html" class="nav-link">Dashboard</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <header class="day-header">
+        <div class="container">
+            <nav class="day-nav">
+                <a href="dia-08.html" class="btn btn-ghost" style="color: white;">
+                    ← Día 8
+                </a>
+                <a href="dia-10.html" class="btn btn-outline" style="color: white; border-color: white;">
+                    Día 10 →
+                </a>
+            </nav>
+
+            <h1 class="day-title">Día 9: Variables, Funciones y Condicionales</h1>
+
+            <div class="day-meta">
+                <span class="badge badge-primary" style="background: white; color: var(--primary);">Día 9/21</span>
+                <span class="phase-badge"
+                    style="background: rgba(255,255,255,0.2); color: white; border-color: white;">Fase 3: Programación
+                    Lua</span>
+                <span style="color: rgba(255,255,255,0.9);">⏱️ 90-120 minutos</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="container" style="padding: var(--space-6) var(--space-2);">
+
+        <div class="day-objectives" data-animate="fadeIn">
+            <h3>🎯 Objetivos de Aprendizaje</h3>
+            <ul class="objectives-list">
+                <li>Crear y usar variables para almacenar datos</li>
+                <li>Entender los tipos de datos en Lua</li>
+                <li>Crear funciones propias y reutilizar código</li>
+                <li>Usar condicionales (if/else) para tomar decisiones</li>
+                <li>Combinar todo en scripts funcionales</li>
+            </ul>
+        </div>
+
+        <div class="day-content">
+
+            <section data-animate="fadeIn">
+                <h2>📦 Variables: Almacenando Datos</h2>
+
+                <p>Una <strong>variable</strong> es como una caja con nombre donde guardas información para usarla
+                    después.</p>
+
+                <div class="card">
+                    <h3>Crear Variables</h3>
+                    <p>En Lua, usas la palabra <code>local</code> seguida del nombre de la variable:</p>
+
+                    <pre><code>local jugador = "Alex"
+local puntaje = 100
+local vidas = 3
+local tieneEscudo = true
+
+print(jugador)  -- Resultado: Alex
+print(puntaje)  -- Resultado: 100</code></pre>
+
+                    <div class="alert alert-info mt-3">
+                        💡 <strong>Siempre usa <code>local</code></strong> al crear variables. Es una buena práctica que
+                        evita problemas.
+                    </div>
+                </div>
+
+                <div class="card mt-3">
+                    <h3>Reglas para Nombres de Variables</h3>
+
+                    <div class="grid grid-2">
+                        <div>
+                            <p><strong>✅ Permitido:</strong></p>
+                            <ul class="text-secondary">
+                                <li>Letras, números, guion bajo</li>
+                                <li><code>jugador1</code></li>
+                                <li><code>nombre_completo</code></li>
+                                <li><code>velocidadMaxima</code></li>
+                                <li><code>_privado</code></li>
+                            </ul>
+                        </div>
+
+                        <div>
+                            <p><strong>❌ No permitido:</strong></p>
+                            <ul class="text-secondary">
+                                <li>Empezar con número: <code>1jugador</code></li>
+                                <li>Espacios: <code>mi variable</code></li>
+                                <li>Caracteres especiales: <code>jugador@1</code></li>
+                                <li>Palabras reservadas: <code>if</code>, <code>then</code>, <code>end</code></li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <p class="mt-3"><strong>Convenciones de Nombre:</strong></p>
+                    <pre><code>-- camelCase (recomendado)
+local miVariable = 10
+local velocidadJugador = 16
+
+-- snake_case (también válido)
+local mi_variable = 10
+local velocidad_jugador = 16</code></pre>
+                </div>
+            </section>
+
+            <section data-animate="fadeIn">
+                <h2>🏷️ Tipos de Datos en Lua</h2>
+
+                <div class="accordion">
+                    <div class="accordion-item">
+                        <button class="accordion-header">
+                            <span>🔢 Number (Números)</span>
+                            <span class="accordion-icon">▼</span>
+                        </button>
+                        <div class="accordion-content">
+                            <div class="accordion-body">
+                                <p>Números enteros o decimales:</p>
+                                <pre><code>local edad = 15
+local pi = 3.14159
+local temperatura = -10
+local grande = 1000000
+
+-- Operaciones
+local suma = 10 + 5        -- 15
+local resta = 10 - 3       -- 7
+local multiplicacion = 4 * 3  -- 12
+local division = 10 / 2    -- 5
+local potencia = 2 ^ 3     -- 8 (2 elevado a 3)
+local modulo = 10 % 3      -- 1 (resto de división)</code></pre>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item">
+                        <button class="accordion-header">
+                            <span>📝 String (Texto)</span>
+                            <span class="accordion-icon">▼</span>
+                        </button>
+                        <div class="accordion-content">
+                            <div class="accordion-body">
+                                <p>Texto entre comillas:</p>
+                                <pre><code>local nombre = "Alex"
+local saludo = 'Hola'  -- comillas simples también funcionan
+local frase = "¡Bienvenido al juego!"
+
+-- Concatenación (unir strings)
+local nombreCompleto = "Alex" .. " " .. "Pérez"
+print(nombreCompleto)  -- "Alex Pérez"
+
+-- Combinar con números
+local mensaje = "Puntaje: " .. 100
+print(mensaje)  -- "Puntaje: 100"
+
+-- String multilínea
+local descripcion = [[
+  Este es un texto
+  de múltiples líneas
+  muy útil.
+]]</code></pre>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item">
+                        <button class="accordion-header">
+                            <span>✅ Boolean (Verdadero/Falso)</span>
+                            <span class="accordion-icon">▼</span>
+                        </button>
+                        <div class="accordion-content">
+                            <div class="accordion-body">
+                                <p>Solo puede ser <code>true</code> o <code>false</code>:</p>
+                                <pre><code>local tieneEscudo = true
+local estaVivo = false
+local juegoTerminado = false
+
+-- Comparaciones devuelven booleans
+local esMayor = 10 > 5      -- true
+local esIgual = 5 == 5      -- true
+local esDiferente = 3 ~= 5  -- true (~= significa "no igual")
+local esMenor = 10 < 5      -- false</code></pre>
+
+                                <p class="mt-2"><strong>Operadores de comparación:</strong></p>
+                                <ul>
+                                    <li><code>==</code> igual a</li>
+                                    <li><code>~=</code> diferente de</li>
+                                    <li><code>&gt;</code> mayor que</li>
+                                    <li><code>&lt;</code> menor que</li>
+                                    <li><code>&gt;=</code> mayor o igual</li>
+                                    <li><code>&lt;=</code> menor o igual</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item">
+                        <button class="accordion-header">
+                            <span>❌ Nil (Nada/Vacío)</span>
+                            <span class="accordion-icon">▼</span>
+                        </button>
+                        <div class="accordion-content">
+                            <div class="accordion-body">
+                                <p><code>nil</code> representa la ausencia de valor:</p>
+                                <pre><code>local sinValor = nil
+local x  -- Si no asignas valor, es nil por defecto
+
+print(sinValor)  -- nil
+print(x)         -- nil</code></pre>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card mt-3">
+                    <h3>Función type() - Verificar Tipo</h3>
+                    <pre><code>print(type(100))       -- "number"
+print(type("Hola"))    -- "string"
+print(type(true))      -- "boolean"
+print(type(nil))       -- "nil"</code></pre>
+                </div>
+            </section>
+
+            <section data-animate="fadeIn">
+                <h2>⚙️ Funciones: Reutilizando Código</h2>
+
+                <p>Las <strong>funciones</strong> son bloques de código que puedes ejecutar las veces que quieras.</p>
+
+                <div class="card">
+                    <h3>Crear una Función</h3>
+                    <pre><code>-- Sintaxis básica
+local function nombreFuncion()
+    -- código aquí
+end
+
+-- Ejemplo
+local function saludar()
+    print("¡Hola! Bienvenido al juego")
+end
+
+-- Llamar (ejecutar) la función
+saludar()  -- Resultado: ¡Hola! Bienvenido al juego
+saludar()  -- Se puede llamar múltiples veces</code></pre>
+                </div>
+
+                <div class="card mt-3">
+                    <h3>Funciones con Parámetros</h3>
+                    <p>Los parámetros son valores que le pasas a la función:</p>
+
+                    <pre><code>local function saludarJugador(nombre)
+    print("Hola, " .. nombre .. "!")
+end
+
+saludarJugador("Alex")    -- Hola, Alex!
+saludarJugador("María")   -- Hola, María!
+
+-- Múltiples parámetros
+local function mostrarPuntaje(nombre, puntos)
+    print(nombre .. " tiene " .. puntos .. " puntos")
+end
+
+mostrarPuntaje("Alex", 100)   -- Alex tiene 100 puntos
+mostrarPuntaje("María", 250)  -- María tiene 250 puntos</code></pre>
+                </div>
+
+                <div class="card mt-3">
+                    <h3>Funciones que Devuelven Valores</h3>
+                    <p>Usa <code>return</code> para devolver un resultado:</p>
+
+                    <pre><code>local function sumar(a, b)
+    return a + b
+end
+
+local resultado = sumar(5, 3)
+print(resultado)  -- 8
+
+local total = sumar(10, 20) + sumar(5, 5)
+print(total)  -- 40
+
+-- Múltiples valores de retorno
+local function obtenerCoordenadas()
+    return 10, 20, 30  -- X, Y, Z
+end
+
+local x, y, z = obtenerCoordenadas()
+print(x, y, z)  -- 10 20 30</code></pre>
+                </div>
+
+                <div class="card mt-3">
+                    <h3>¿Por qué usar funciones?</h3>
+                    <div class="grid grid-2">
+                        <div>
+                            <p><strong>✅ Reutilización</strong></p>
+                            <p class="text-secondary">Escribe una vez, usa muchas veces</p>
+                        </div>
+                        <div>
+                            <p><strong>✅ Organización</strong></p>
+                            <p class="text-secondary">Código más limpio y fácil de leer</p>
+                        </div>
+                        <div>
+                            <p><strong>✅ Mantenimiento</strong></p>
+                            <p class="text-secondary">Cambia en un solo lugar</p>
+                        </div>
+                        <div>
+                            <p><strong>✅ Debugging</strong></p>
+                            <p class="text-secondary">Más fácil encontrar errores</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section data-animate="fadeIn">
+                <h2>🔀 Condicionales: Tomando Decisiones</h2>
+
+                <p>Los condicionales permiten que tu código tome decisiones basadas en condiciones.</p>
+
+                <div class="card">
+                    <h3>if - Condición Simple</h3>
+                    <pre><code>local puntaje = 100
+
+if puntaje > 50 then
+    print("¡Buen puntaje!")
+end
+
+-- Si puntaje es mayor a 50, imprime el mensaje
+-- Si no, no hace nada</code></pre>
+                </div>
+
+                <div class="card mt-3">
+                    <h3>if-else - Dos Opciones</h3>
+                    <pre><code>local edad = 15
+
+if edad >= 18 then
+    print("Eres mayor de edad")
+else
+    print("Eres menor de edad")
+end
+
+-- Otro ejemplo
+local vidas = 0
+
+if vidas > 0 then
+    print("Sigues vivo")
+else
+    print("Game Over")
+end</code></pre>
+                </div>
+
+                <div class="card mt-3">
+                    <h3>if-elseif-else - Múltiples Opciones</h3>
+                    <pre><code>local puntaje = 85
+
+if puntaje >= 90 then
+    print("Calificación: A")
+elseif puntaje >= 80 then
+    print("Calificación: B")
+elseif puntaje >= 70 then
+    print("Calificación: C")
+else
+    print("Necesitas mejorar")
+end
+
+-- Resultado: "Calificación: B"</code></pre>
+                </div>
+
+                <div class="card mt-3">
+                    <h3>Operadores Lógicos</h3>
+                    <p>Combina múltiples condiciones:</p>
+
+                    <pre><code>-- AND (y) - ambas deben ser true
+local edad = 20
+local tieneLicencia = true
+
+if edad >= 18 and tieneLicencia then
+    print("Puedes conducir")
+end
+
+-- OR (o) - al menos una debe ser true
+local esAdmin = false
+local esModerador = true
+
+if esAdmin or esModerador then
+    print("Tienes permisos especiales")
+end
+
+-- NOT (no) - invierte el valor
+local juegoTerminado = false
+
+if not juegoTerminado then
+    print("El juego continúa")
+end</code></pre>
+
+                    <div class="mt-2">
+                        <p><strong>Operadores lógicos:</strong></p>
+                        <ul>
+                            <li><code>and</code> - Y lógico (ambas condiciones deben ser verdaderas)</li>
+                            <li><code>or</code> - O lógico (al menos una debe ser verdadera)</li>
+                            <li><code>not</code> - Negación (invierte true/false)</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <section data-animate="fadeIn">
+                <h2>🔗 Combinando Todo</h2>
+
+                <div class="card">
+                    <h3>Ejemplo Completo: Sistema de Puntuación</h3>
+                    <pre><code>-- Variables
+local nombreJugador = "Alex"
+local puntaje = 0
+local vidas = 3
+local nivelActual = 1
+
+-- Funciones
+local function agregarPuntos(puntos)
+    puntaje = puntaje + puntos
+    print("+" .. puntos .. " puntos!")
+    print("Puntaje total: " .. puntaje)
+end
+
+local function perderVida()
+    vidas = vidas - 1
+    print("¡Perdiste una vida! Vidas restantes: " .. vidas)
+    
+    if vidas <= 0 then
+        print("GAME OVER")
+    end
+end
+
+local function verificarSubirNivel()
+    if puntaje >= 100 then
+        nivelActual = nivelActual + 1
+        puntaje = 0
+        print("¡Subiste al nivel " .. nivelActual .. "!")
+    end
+end
+
+-- Usar las funciones
+print("Jugador:", nombreJugador)
+print("Nivel inicial:", nivelActual)
+
+agregarPuntos(30)  -- +30 puntos! Puntaje total: 30
+agregarPuntos(50)  -- +50 puntos! Puntaje total: 80
+agregarPuntos(25)  -- +25 puntos! Puntaje total: 105
+verificarSubirNivel()  -- ¡Subiste al nivel 2!
+
+perderVida()  -- ¡Perdiste una vida! Vidas restantes: 2</code></pre>
+                </div>
+            </section>
+
+            <section data-animate="fadeIn">
+                <h2>📝 Ejercicio Práctico del Día</h2>
+
+                <div class="card"
+                    style="background: linear-gradient(135deg, rgba(230, 57, 70, 0.1), rgba(69, 123, 157, 0.1));">
+                    <div class="card-header">
+                        <h3 class="card-title">🎮 Sistema de RPG Básico</h3>
+                    </div>
+                    <div class="card-body">
+                        <p>Crea un Script llamado "SistemaRPG" que implemente un sistema básico de personaje.</p>
+
+                        <h4>Parte 1: Variables del Personaje (15 min)</h4>
+                        <p>Crea variables para:</p>
+                        <ul class="objectives-list">
+                            <li>Nombre del personaje</li>
+                            <li>Nivel (empieza en 1)</li>
+                            <li>Salud (HP) máxima y actual</li>
+                            <li>Experiencia (XP) actual</li>
+                            <li>XP necesaria para subir de nivel</li>
+                        </ul>
+
+                        <h4 class="mt-4">Parte 2: Funciones (30 min)</h4>
+                        <p>Crea estas funciones:</p>
+
+                        <ol class="objectives-list">
+                            <li><strong>mostrarEstado()</strong> - Imprime toda la información del personaje</li>
+                            <li><strong>recibirDano(cantidad)</strong> - Reduce la salud. Si llega a 0, imprime "Has
+                                muerto"</li>
+                            <li><strong>curar(cantidad)</strong> - Aumenta la salud (sin pasar del máximo)</li>
+                            <li><strong>ganarXP(cantidad)</strong> - Añade XP. Si llega al objetivo, sube de nivel</li>
+                            <li><strong>subirNivel()</strong> - Aumenta nivel, incrementa HP máximo, restaura HP</li>
+                        </ol>
+
+                        <h4 class="mt-4">Parte 3: Condicionales (20 min)</h4>
+                        <p>Añade lógica condicional:</p>
+                        <ul class="objectives-list">
+                            <li>En <code>curar()</code>: No permitir curar si ya estás a salud máxima</li>
+                            <li>En <code>recibirDano()</code>: Avisar si la salud está baja (&lt; 30%)</li>
+                            <li>En <code>subirNivel()</code>: Mostrar mensaje especial cada 5 niveles</li>
+                        </ul>
+
+                        <h4 class="mt-4">Parte 4: Prueba el Sistema (15 min)</h4>
+                        <p>Simula una secuencia de eventos:</p>
+                        <pre><code>-- Ejemplo de prueba
+mostrarEstado()
+recibirDano(20)
+ganarXP(50)
+curar(15)
+ganarXP(60)  -- Debería subir de nivel
+mostrarEstado()</code></pre>
+
+                        <div class="alert alert-info mt-3">
+                            💡 <strong>Bonus:</strong> Añade una función <code>atacar(danoCausado)</code> que calcule
+                            daño crítico (20% de probabilidad de hacer doble daño) usando <code>math.random()</code>.
+                        </div>
+
+                        <div class="alert alert-success mt-3">
+                            ✅ <strong>Al terminar</strong> deberías tener:
+                            <ul>
+                                <li>Un sistema funcional con al menos 5 funciones</li>
+                                <li>Uso correcto de variables locales</li>
+                                <li>Condicionales para todas las reglas del juego</li>
+                                <li>Output claro mostrando qué está pasando</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section data-animate="fadeIn">
+                <h2>💡 Tips y Mejores Prácticas</h2>
+
+                <div class="grid grid-2">
+                    <div class="card">
+                        <h4>Variables</h4>
+                        <ul class="text-secondary">
+                            <li>Siempre usa <code>local</code></li>
+                            <li>Nombres descriptivos</li>
+                            <li>Inicializa con un valor</li>
+                            <li>Agrupa variables relacionadas</li>
+                        </ul>
+                    </div>
+
+                    <div class="card">
+                        <h4>Funciones</h4>
+                        <ul class="text-secondary">
+                            <li>Una función = una tarea</li>
+                            <li>Nombres que indiquen acción (verbos)</li>
+                            <li>No muy largas (máx ~20 líneas)</li>
+                            <li>Return cuando necesites el resultado</li>
+                        </ul>
+                    </div>
+
+                    <div class="card">
+                        <h4>Condicionales</h4>
+                        <ul class="text-secondary">
+                            <li>Indenta código dentro de if/else</li>
+                            <li>Cierra siempre con <code>end</code></li>
+                            <li>Orden: más específico primero</li>
+                            <li>Evita anidar demasiado (&lt; 3 niveles)</li>
+                        </ul>
+                    </div>
+
+                    <div class="card">
+                        <h4>General</h4>
+                        <ul class="text-secondary">
+                            <li>Comenta código complejo</li>
+                            <li>Usa print() para debugging</li>
+                            <li>Prueba frecuentemente</li>
+                            <li>Un error a la vez</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <section data-animate="fadeIn">
+                <h2>🐛 Errores Comunes</h2>
+
+                <div class="accordion">
+                    <div class="accordion-item">
+                        <button class="accordion-header">
+                            <span>Error: "then expected near..."</span>
+                            <span class="accordion-icon">▼</span>
+                        </button>
+                        <div class="accordion-content">
+                            <div class="accordion-body">
+                                <p><strong>Problema:</strong> Olvidaste <code>then</code> después del if</p>
+
+                                <p class="mt-2"><strong>❌ Incorrecto:</strong></p>
+                                <pre><code>if x > 10
+    print("Mayor")
+end</code></pre>
+
+                                <p class="mt-2"><strong>✅ Correcto:</strong></p>
+                                <pre><code>if x > 10 then
+    print("Mayor")
+end</code></pre>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item">
+                        <button class="accordion-header">
+                            <span>Error: "attempt to perform arithmetic on..."</span>
+                            <span class="accordion-icon">▼</span>
+                        </button>
+                        <div class="accordion-content">
+                            <div class="accordion-body">
+                                <p><strong>Problema:</strong> Intentas hacer matemáticas con un string</p>
+
+                                <p class="mt-2"><strong>❌ Incorrecto:</strong></p>
+                                <pre><code>local edad = "15"  -- String, no número
+local proxAno = edad + 1  -- Error!</code></pre>
+
+                                <p class="mt-2"><strong>✅ Correcto:</strong></p>
+                                <pre><code>local edad = 15  -- Número
+local proxAno = edad + 1</code></pre>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section data-animate="fadeIn">
+                <h2>📚 Recursos Adicionales</h2>
+                <div class="grid grid-2">
+                    <a href="https://create.roblox.com/docs/scripting/luau/variables" target="_blank" class="card"
+                        style="text-decoration: none;">
+                        <h4>📦 Variables en Lua</h4>
+                        <p class="text-secondary">Documentación oficial sobre variables</p>
+                    </a>
+
+                    <a href="https://create.roblox.com/docs/scripting/luau/functions" target="_blank" class="card"
+                        style="text-decoration: none;">
+                        <h4>⚙️ Funciones en Lua</h4>
+                        <p class="text-secondary">Guía completa de funciones</p>
+                    </a>
+                </div>
+            </section>
+
+        </div>
+
+        <div class="day-footer" data-animate="fadeIn">
+            <div class="completion-checkbox" id="completion-checkbox">
+                <input type="checkbox" id="day-complete" onchange="toggleDayCompletion(9)">
+                <label for="day-complete">Marcar día como completado</label>
+            </div>
+
+            <div class="flex gap-2">
+                <a href="dia-08.html" class="btn btn-ghost">
+                    ← Día 8
+                </a>
+                <a href="dia-10.html" class="btn btn-primary">
+                    Día 10: Loops y Tables →
+                </a>
+            </div>
+        </div>
+
+    </main>
+
+    <script src="../js/main.js"></script>
+    <script>
+        window.addEventListener('DOMContentLoaded', () => {
+            const checkbox = document.getElementById('day-complete');
+            const container = document.getElementById('completion-checkbox');
+
+            if (ProgressTracker.isDayCompleted(9)) {
+                checkbox.checked = true;
+                container.classList.add('checked');
+            }
+        });
+
+        function toggleDayCompletion(dayNumber) {
+            const checkbox = document.getElementById('day-complete');
+            const container = document.getElementById('completion-checkbox');
+
+            if (checkbox.checked) {
+                ProgressTracker.completeDay(dayNumber);
+                container.classList.add('checked');
+            } else {
+                ProgressTracker.uncompleteDay(dayNumber);
+                container.classList.remove('checked');
+            }
+
+            updateProgressDisplays();
+        }
+    </script>
+</body>
+
+</html>

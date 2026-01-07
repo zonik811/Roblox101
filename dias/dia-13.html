@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Día 13: Tweening y Movimiento de Objetos - Curso Roblox Game Development">
+    <title>Día 13: Tweening y Movimiento | Curso Roblox</title>
+
+    <link rel="stylesheet" href="../css/main.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="../css/pages.css">
+
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✨</text></svg>">
+</head>
+
+<body>
+
+    <header class="main-header">
+        <div class="container nav-container">
+            <a href="../index.html" class="logo">
+                <div class="logo-icon">🎮</div>
+                <span>Roblox Dev</span>
+            </a>
+
+            <nav class="main-nav">
+                <ul class="nav-links">
+                    <li><a href="../index.html" class="nav-link">Inicio</a></li>
+                    <li><a href="../dashboard.html" class="nav-link">Dashboard</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <header class="day-header">
+        <div class="container">
+            <nav class="day-nav">
+                <a href="dia-12.html" class="btn btn-ghost" style="color: white;">
+                    ← Día 12
+                </a>
+                <a href="dia-14.html" class="btn btn-outline" style="color: white; border-color: white;">
+                    Día 14 →
+                </a>
+            </nav>
+
+            <h1 class="day-title">Día 13: Tweening y Movimiento de Objetos</h1>
+
+            <div class="day-meta">
+                <span class="badge badge-primary" style="background: white; color: var(--primary);">Día 13/21</span>
+                <span class="phase-badge"
+                    style="background: rgba(255,255,255,0.2); color: white; border-color: white;">Fase 4: Mecánicas
+                    Avanzadas</span>
+                <span style="color: rgba(255,255,255,0.9);">⏱️ 90-120 minutos</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="container" style="padding: var(--space-6) var(--space-2);">
+
+        <div class="alert alert-info" data-animate="fadeIn">
+            🎉 <strong>¡Bienvenido a la Fase 4!</strong> Ahora aprenderás mecánicas avanzadas que harán tu juego más
+            dinámico y profesional.
+        </div>
+
+        <div class="day-objectives" data-animate="fadeIn">
+            <h3>🎯 Objetivos de Aprendizaje</h3>
+            <ul class="objectives-list">
+                <li>Entender qué es el Tweening y por qué es esencial</li>
+                <li>Usar TweenService para animar objetos suavemente</li>
+                <li>Crear plataformas móviles y puertas automáticas</li>
+                <li>Implementar diferentes estilos de animación (EasingStyles)</li>
+                <li>Combinar tweens para animaciones complejas</li>
+            </ul>
+        </div>
+
+        <div class="day-content">
+
+            <section data-animate="fadeIn">
+                <h2>✨ ¿Qué es el Tweening?</h2>
+
+                <div class="card">
+                    <p><strong>Tweening</strong> (interpolación) es el proceso de animar un objeto de un estado a otro
+                        de forma suave y automática.</p>
+
+                    <div class="grid grid-2 mt-3">
+                        <div>
+                            <p><strong>❌ Sin Tweening:</strong></p>
+                            <pre><code>-- Cambio instantáneo
+parte.Position = Vector3.new(10, 5, 0)
+-- Aparece allí de golpe</code></pre>
+                            <p class="text-secondary">Cambio brusco, nada profesional</p>
+                        </div>
+
+                        <div>
+                            <p><strong>✅ Con Tweening:</strong></p>
+                            <pre><code>-- Movimiento suave
+TweenService:Create(parte, info, goal):Play()
+-- Se mueve suavemente en X segundos</code></pre>
+                            <p class="text-secondary">Movimiento fluido y profesional</p>
+                        </div>
+                    </div>
+
+                    <div class="alert alert-info mt-3">
+                        💡 Tweening hace que tu juego se vea 10 veces más profesional con poco esfuerzo.
+                    </div>
+                </div>
+            </section>
+
+            <section data-animate="fadeIn">
+                <h2>🎬 TweenService - El Servicio de Animación</h2>
+
+                <p>Roblox tiene un servicio especializado para crear animaciones: <strong>TweenService</strong></p>
+
+                <div class="card">
+                    <h3>Estructura Básica del Tween</h3>
+                    <pre><code>local TweenService = game:GetService("TweenService")
+
+-- 1. El objeto a animar
+local parte = workspace.MiParte
+
+-- 2. Información del tween (TweenInfo)
+local tweenInfo = TweenInfo.new(
+    2,  -- Duración en segundos
+    Enum.EasingStyle.Linear,  -- Estilo de animación
+    Enum.EasingDirection.Out  -- Dirección
+)
+
+-- 3. Objetivo (qué propiedades cambiar y a qué valores)
+local objetivo = {
+    Position = Vector3.new(10, 5, 0)
+}
+
+-- 4. Crear y reproducir el tween
+local tween = TweenService:Create(parte, tweenInfo, objetivo)
+tween:Play()</code></pre>
+                </div>
+
+                <div class="card mt-3">
+                    <h3>TweenInfo - Parámetros Explicados</h3>
+                    <pre><code>TweenInfo.new(
+    tiempo,           -- Duración en segundos
+    easingStyle,      -- Estilo de movimiento
+    easingDirection,  -- Dirección del easing
+    repeatCount,      -- Veces que se repite (opcional, default 0)
+    reverses,         -- Si regresa al inicio (opcional, default false)
+    delayTime         -- Delay antes de empezar (opcional, default 0)
+)</code></pre>
+
+                    <p class="mt-2"><strong>Ejemplo con todos los parámetros:</strong></p>
+                    <pre><code>local tweenInfo = TweenInfo.new(
+    3,                              -- 3 segundos
+    Enum.EasingStyle.Bounce,        -- Rebota al final
+    Enum.EasingDirection.Out,       -- Desacelera
+    -1,                             -- Infinitas repeticiones
+    true,                           -- Va y vuelve
+    1                               -- Espera 1 segundo antes de empezar
+)</code></pre>
+                </div>
+            </section>
+
+            <section data-animate="fadeIn">
+                <h2>🎨 Estilos de Animación (EasingStyles)</h2>
+
+                <p>Los <strong>EasingStyles</strong> controlan CÓMO se mueve el objeto.</p>
+
+                <div class="accordion">
+                    <div class="accordion-item">
+                        <button class="accordion-header">
+                            <span>📏 Linear - Movimiento Constante</span>
+                            <span class="accordion-icon">▼</span>
+                        </button>
+                        <div class="accordion-content">
+                            <div class="accordion-body">
+                                <pre><code>Enum.EasingStyle.Linear</code></pre>
+                                <p>Velocidad constante de inicio a fin. Útil para: ascensores, cintas transportadoras.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item">
+                        <button class="accordion-header">
+                            <span>🚀 Quad/Cubic/Quart - Aceleración Gradual</span>
+                            <span class="accordion-icon">▼</span>
+                        </button>
+                        <div class="accordion-content">
+                            <div class="accordion-body">
+                                <pre><code>Enum.EasingStyle.Quad    -- Suave
+Enum.EasingStyle.Cubic   -- Más pronunciado
+Enum.EasingStyle.Quart   -- Muy pronunciado</code></pre>
+                                <p>Aceleran o desaceleran gradualmente. Útil para: puertas, plataformas móviles.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item">
+                        <button class="accordion-header">
+                            <span>⚡ Sine - Movimiento Suave</span>
+                            <span class="accordion-icon">▼</span>
+                        </button>
+                        <div class="accordion-content">
+                            <div class="accordion-body">
+                                <pre><code>Enum.EasingStyle.Sine</code></pre>
+                                <p>Movimiento muy suave y natural. Útil para: objetos flotantes, UI.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item">
+                        <button class="accordion-header">
+                            <span>🎾 Bounce - Rebote</span>
+                            <span class="accordion-icon">▼</span>
+                        </button>
+                        <div class="accordion-content">
+                            <div class="accordion-body">
+                                <pre><code>Enum.EasingStyle.Bounce</code></pre>
+                                <p>Rebota al llegar al destino. Útil para: power-ups, objetos coleccionables.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item">
+                        <button class="accordion-header">
+                            <span>🎪 Elastic - Elástico</span>
+                            <span class="accordion-icon">▼</span>
+                        </button>
+                        <div class="accordion-content">
+                            <div class="accordion-body">
+                                <pre><code>Enum.EasingStyle.Elastic</code></pre>
+                                <p>Efecto de resorte/elástico. Útil para: efectos cómicos, UI llamativa.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item">
+                        <button class="accordion-header">
+                            <span>📈 Exponential - Aceleración Extrema</span>
+                            <span class="accordion-icon">▼</span>
+                        </button>
+                        <div class="accordion-content">
+                            <div class="accordion-body">
+                                <pre><code>Enum.EasingStyle.Exponential</code></pre>
+                                <p>Aceleración/desaceleración muy marcada. Útil para: efectos dramáticos.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card mt-3">
+                    <h3>EasingDirection - In vs Out vs InOut</h3>
+                    <ul>
+                        <li><strong>In:</strong> El efecto se aplica al INICIO del movimiento</li>
+                        <li><strong>Out:</strong> El efecto se aplica al FINAL del movimiento</li>
+                        <li><strong>InOut:</strong> El efecto se aplica al inicio Y al final</li>
+                    </ul>
+
+                    <pre class="mt-2"><code>-- Acelera al inicio
+Enum.EasingDirection.In
+
+-- Desacelera al final (más común)
+Enum.EasingDirection.Out
+
+-- Acelera al inicio y desacelera al final
+Enum.EasingDirection.InOut</code></pre>
+                </div>
+            </section>
+
+            <section data-animate="fadeIn">
+                <h2>🔧 Propiedades que Puedes Animar</h2>
+
+                <div class="grid grid-2">
+                    <div class="card">
+                        <h4>Posición y Tamaño</h4>
+                        <pre><code>{
+    Position = Vector3.new(x, y, z),
+    Size = Vector3.new(x, y, z),
+    Orientation = Vector3.new(x, y, z)
+}</code></pre>
+                    </div>
+
+                    <div class="card">
+                        <h4>Apariencia</h4>
+                        <pre><code>{
+    Color = Color3.fromRGB(r, g, b),
+    Transparency = 0.5,
+    Reflectance = 0.8
+}</code></pre>
+                    </div>
+
+                    <div class="card">
+                        <h4>CFrame (Posición + Rotación)</h4>
+                        <pre><code>{
+    CFrame = CFrame.new(x, y, z)
+             * CFrame.Angles(rx, ry, rz)
+}</code></pre>
+                    </div>
+
+                    <div class="card">
+                        <h4>Objetos de UI</h4>
+                        <pre><code>{
+    Position = UDim2.new(0.5, 0, 0.5, 0),
+    Size = UDim2.new(0.3, 0, 0.2, 0),
+    BackgroundTransparency = 0
+}</code></pre>
+                    </div>
+                </div>
+
+                <div class="alert alert-info mt-3">
+                    💡 Puedes animar múltiples propiedades en un solo tween.
+                </div>
+            </section>
+
+            <section data-animate="fadeIn">
+                <h2>🎮 Ejemplos Prácticos</h2>
+
+                <div class="accordion">
+                    <div class="accordion-item">
+                        <button class="accordion-header">
+                            <span>Plataforma Móvil (Ida y Vuelta)</span>
+                            <span class="accordion-icon">▼</span>
+                        </button>
+                        <div class="accordion-content">
+                            <div class="accordion-body">
+                                <pre><code>local TweenService = game:GetService("TweenService")
+local plataforma = workspace.PlataformaMovil
+
+-- Posición inicial y final
+local posInicial = plataforma.Position
+local posFinal = posInicial + Vector3.new(20, 0, 0)  -- 20 studs a la derecha
+
+-- Configurar tween
+local tweenInfo = TweenInfo.new(
+    4,                              -- 4 segundos
+    Enum.EasingStyle.Linear,        -- Velocidad constante
+    Enum.EasingDirection.InOut,
+    -1,                             -- Repetir infinitamente
+    true                            -- Reversa (va y vuelve)
+)
+
+local objetivoIda = {Position = posFinal}
+
+-- Crear y reproducir
+local tween = TweenService:Create(plataforma, tweenInfo, objetivoIda)
+tween:Play()</code></pre>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item">
+                        <button class="accordion-header">
+                            <span>Puerta Automática</span>
+                            <span class="accordion-icon">▼</span>
+                        </button>
+                        <div class="accordion-content">
+                            <div class="accordion-body">
+                                <pre><code>local TweenService = game:GetService("TweenService")
+local puerta = workspace.Puerta
+local sensor = workspace.SensorPuerta
+
+local puertaAbierta = false
+local debounce = false
+
+-- Función para abrir
+local function abrirPuerta()
+    if puertaAbierta or debounce then return end
+    debounce = true
+    puertaAbierta = true
+    
+    local tweenInfo = TweenInfo.new(1, Enum.EasingStyle.Quad, Enum.EasingDirection.Out)
+    local objetivo = {Position = puerta.Position + Vector3.new(0, 10, 0)}
+    
+    local tween = TweenService:Create(puerta, tweenInfo, objetivo)
+    tween:Play()
+    tween.Completed:Wait()
+    
+    debounce = false
+end
+
+-- Función para cerrar
+local function cerrarPuerta()
+    if not puertaAbierta or debounce then return end
+    debounce = true
+    puertaAbierta = false
+    
+    local tweenInfo = TweenInfo.new(1, Enum.EasingStyle.Quad, Enum.EasingDirection.In)
+    local objetivo = {Position = puerta.Position - Vector3.new(0, 10, 0)}
+    
+    local tween = TweenService:Create(puerta, tweenInfo, objetivo)
+    tween:Play()
+    tween.Completed:Wait()
+    
+    debounce = false
+end
+
+-- Detectar jugador
+sensor.Touched:Connect(function(otherPart)
+    local humanoid = otherPart.Parent:FindFirstChild("Humanoid")
+    if humanoid then
+        abrirPuerta()
+        wait(3)  -- Esperar 3 segundos
+        cerrarPuerta()
+    end
+end)</code></pre>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item">
+                        <button class="accordion-header">
+                            <span>Objeto Giratorio</span>
+                            <span class="accordion-icon">▼</span>
+                        </button>
+                        <div class="accordion-content">
+                            <div class="accordion-body">
+                                <pre><code>local TweenService = game:GetService("TweenService")
+local moneda = workspace.Moneda
+
+-- Guardar posición original
+local posOriginal = moneda.CFrame
+
+-- Tween de rotación continua
+local tweenInfo = TweenInfo.new(
+    2,  -- 2 segundos por rotación completa
+    Enum.EasingStyle.Linear,
+    Enum.EasingDirection.In,
+    -1,  -- Infinito
+    false
+)
+
+-- Rotar 360 grados en Y
+local objetivo = {
+    CFrame = posOriginal * CFrame.Angles(0, math.rad(360), 0)
+}
+
+local tween = TweenService:Create(moneda, tweenInfo, objetivo)
+tween:Play()
+
+-- Bonus: Hacer que suba y baje
+local tweenInfoFloat = TweenInfo.new(1, Enum.EasingStyle.Sine, Enum.EasingDirection.InOut, -1, true)
+local objetivoFloat = {
+    Position = moneda.Position + Vector3.new(0, 2, 0)
+}
+
+local tweenFloat = TweenService:Create(moneda, tweenInfoFloat, objetivoFloat)
+tweenFloat:Play()</code></pre>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item">
+                        <button class="accordion-header">
+                            <span>Objeto que Desaparece</span>
+                            <span class="accordion-icon">▼</span>
+                        </button>
+                        <div class="accordion-content">
+                            <div class="accordion-body">
+                                <pre><code>local TweenService = game:GetService("TweenService")
+local objeto = workspace.ObjetoTemporal
+
+local function desaparecer()
+    -- Fade out
+    local tweenInfo = TweenInfo.new(2, Enum.EasingStyle.Quad, Enum.EasingDirection.Out)
+    local objetivo = {
+        Transparency = 1,
+        Size = objeto.Size * 0.1  -- También se hace más pequeño
+    }
+    
+    local tween = TweenService:Create(objeto, tweenInfo, objetivo)
+    tween:Play()
+    
+    -- Esperar a que termine y eliminar
+    tween.Completed:Wait()
+    objeto:Destroy()
+end
+
+-- Llamar después de 5 segundos
+wait(5)
+desaparecer()</code></pre>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section data-animate="fadeIn">
+                <h2>⚡ Eventos del Tween</h2>
+
+                <div class="card">
+                    <p>Los tweens tienen eventos que puedes escuchar:</p>
+
+                    <pre><code>local tween = TweenService:Create(parte, info, objetivo)
+
+-- Cuando el tween termina
+tween.Completed:Connect(function(playbackState)
+    if playbackState == Enum.PlaybackState.Completed then
+        print("Tween completado exitosamente")
+    end
+end)
+
+tween:Play()
+
+-- O esperar de forma síncrona
+tween:Play()
+tween.Completed:Wait()
+print("El tween terminó")</code></pre>
+
+                    <p class="mt-3"><strong>Métodos del Tween:</strong></p>
+                    <ul>
+                        <li><code>:Play()</code> - Inicia el tween</li>
+                        <li><code>:Pause()</code> - Pausa el tween</li>
+                        <li><code>:Cancel()</code> - Cancela y resetea</li>
+                    </ul>
+                </div>
+            </section>
+
+            <section data-animate="fadeIn">
+                <h2>📝 Ejercicio Práctico del Día</h2>
+
+                <div class="card"
+                    style="background: linear-gradient(135deg, rgba(230, 57, 70, 0.1), rgba(69, 123, 157, 0.1));">
+                    <div class="card-header">
+                        <h3 class="card-title">🎪 Parque de Plataformas Animadas</h3>
+                    </div>
+                    <div class="card-body">
+                        <p>Crea un área con múltiples plataformas animadas y obstáculos móviles.</p>
+
+                        <h4>Parte 1: Plataformas Básicas (30 min)</h4>
+                        <p>Crea al menos 3 tipos diferentes:</p>
+                        <ol class="objectives-list">
+                            <li><strong>Plataforma Horizontal:</strong> Se mueve izquierda-derecha
+                                <ul>
+                                    <li>20 studs de recorrido</li>
+                                    <li>4 segundos de duración</li>
+                                    <li>Estilo Linear</li>
+                                    <li>Infinitas repeticiones con reversa</li>
+                                </ul>
+                            </li>
+                            <li><strong>Plataforma Vertical:</strong> Sube y baja
+                                <ul>
+                                    <li>15 studs de recorrido</li>
+                                    <li>3 segundos de duración</li>
+                                    <li>Estilo Sine para suavidad</li>
+                                </ul>
+                            </li>
+                            <li><strong>Plataforma en Rotación:</strong> Gira mientras se mueve
+                                <ul>
+                                    <li>Combina movimiento + rotación</li>
+                                    <li>Usa CFrame para la rotación</li>
+                                </ul>
+                            </li>
+                        </ol>
+
+                        <h4 class="mt-4">Parte 2: Obstáculos Móviles (25 min)</h4>
+                        <p>Añade obstáculos dinámicos:</p>
+                        <ol class="objectives-list">
+                            <li><strong>Péndulo:</strong> Part que se balancea
+                                <ul>
+                                    <li>Usa CFrame.Angles para rotar</li>
+                                    <li>Estilo Sine</li>
+                                    <li>Ponle CanCollide para que empuje jugadores</li>
+                                </ul>
+                            </li>
+                            <li><strong>Martillo Giratorio:</strong> Obstáculo que gira 360°
+                                <ul>
+                                    <li>Rotación continua</li>
+                                    <li>Si te toca, te hace daño</li>
+                                </ul>
+                            </li>
+                        </ol>
+
+                        <h4 class="mt-4">Parte 3: Elementos Interactivos (25 min)</h4>
+                        <ol class="objectives-list" start="3">
+                            <li><strong>Puerta Activada por Botón:</strong>
+                                <ul>
+                                    <li>ClickDetector en un botón</li>
+                                    <li>Al hacer clic, la puerta se abre con tween</li>
+                                    <li>Se cierra automáticamente después de 5 segundos</li>
+                                </ul>
+                            </li>
+                            <li><strong>Plataforma Temporal:</strong>
+                                <ul>
+                                    <li>Cuando la tocas, empieza a desaparecer</li>
+                                    <li>Tween de transparencia a 1</li>
+                                    <li>Reaparece después de 10 segundos</li>
+                                </ul>
+                            </li>
+                        </ol>
+
+                        <h4 class="mt-4">Parte 4: Power visual (20 min)</h4>
+                        <p>Añade efectos visuales a tus objetos:</p>
+                        <ul class="objectives-lists">
+                            <li>Cambia colores durante el movimiento</li>
+                            <li>Añade ParticleEmitters a objetos especiales</li>
+                            <li>Usa tweens de Size para efectos de "respiración"</li>
+                            <li>Combina múltiples tweens para animaciones complejas</li>
+                        </ul>
+
+                        <div class="alert alert-success mt-3">
+                            ✅ <strong>Al terminar</strong> deberías tener:
+                            <ul>
+                                <li>Al menos 5 objetos animados diferentes</li>
+                                <li>Uso de al menos 3 EasingStyles diferentes</li>
+                                <li>Al menos 1 puerta/elemento interactivo</li>
+                                <li>Código limpio y comentado</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section data-animate="fadeIn">
+                <h2>💡 Tips y Trucos</h2>
+
+                <div class="grid grid-2">
+                    <div class="card">
+                        <h4>Rendimiento</h4>
+                        <ul class="text-secondary">
+                            <li>No crees miles de tweens simultáneos</li>
+                            <li>Reutiliza tweens donde sea posible</li>
+                            <li>Anchora objetos que se mueven con tweens</li>
+                            <li>Evita animar objetos muy pequeños o lejanos</li>
+                        </ul>
+                    </div>
+
+                    <div class="card">
+                        <h4>Diseño</h4>
+                        <ul class="text-secondary">
+                            <li>Linear para movimientos mecánicos</li>
+                            <li>Sine para movimientos orgánicos</li>
+                            <li>Bounce para efectos cómicos</li>
+                            <li>Quad/Cubic para movimientos naturales</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <section data-animate="fadeIn">
+                <h2>📚 Recursos Adicionales</h2>
+                <div class="grid grid-2">
+                    <a href="https://create.roblox.com/docs/reference/engine/classes/TweenService" target="_blank"
+                        class="card" style="text-decoration: none;">
+                        <h4>🎬 TweenService API</h4>
+                        <p class="text-secondary">Documentación completa de TweenService</p>
+                    </a>
+
+                    <a href="https://create.roblox.com/docs/reference/engine/datatypes/TweenInfo" target="_blank"
+                        class="card" style="text-decoration: none;">
+                        <h4>📋 TweenInfo Reference</h4>
+                        <p class="text-secondary">Todos los parámetros de TweenInfo</p>
+                    </a>
+                </div>
+            </section>
+
+        </div>
+
+        <div class="day-footer" data-animate="fadeIn">
+            <div class="completion-checkbox" id="completion-checkbox">
+                <input type="checkbox" id="day-complete" onchange="toggleDayCompletion(13)">
+                <label for="day-complete">Marcar día como completado</label>
+            </div>
+
+            <div class="flex gap-2">
+                <a href="dia-12.html" class="btn btn-ghost">
+                    ← Día 12
+                </a>
+                <a href="dia-14.html" class="btn btn-primary">
+                    Día 14: Sistemas de UI Avanzados →
+                </a>
+            </div>
+        </div>
+
+    </main>
+
+    <script src="../js/main.js"></script>
+    <script>
+        window.addEventListener('DOMContentLoaded', () => {
+            const checkbox = document.getElementById('day-complete');
+            const container = document.getElementById('completion-checkbox');
+
+            if (ProgressTracker.isDayCompleted(13)) {
+                checkbox.checked = true;
+                container.classList.add('checked');
+            }
+        });
+
+        function toggleDayCompletion(dayNumber) {
+            const checkbox = document.getElementById('day-complete');
+            const container = document.getElementById('completion-checkbox');
+
+            if (checkbox.checked) {
+                ProgressTracker.completeDay(dayNumber);
+                container.classList.add('checked');
+            } else {
+                ProgressTracker.uncompleteDay(dayNumber);
+                container.classList.remove('checked');
+            }
+
+            updateProgressDisplays();
+        }
+    </script>
+</body>
+
+</html>

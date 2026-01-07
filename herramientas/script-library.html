@@ -1,0 +1,1077 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Biblioteca de Scripts Lua para Roblox - Curso Roblox Game Development">
+    <title>Biblioteca de Scripts | Curso Roblox</title>
+
+    <link rel="stylesheet" href="../css/main.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="../css/pages.css">
+
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📝</text></svg>">
+
+    <style>
+        .snippets-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 24px;
+            margin-top: 24px;
+        }
+
+        .snippet-card {
+            background: var(--surface);
+            border-radius: 12px;
+            padding: 20px;
+            border: 2px solid transparent;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .snippet-card:hover {
+            border-color: var(--primary);
+            transform: translateY(-4px);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+        }
+
+        .snippet-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 12px;
+        }
+
+        .snippet-title {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .snippet-description {
+            font-size: 14px;
+            color: var(--text-secondary);
+            margin-bottom: 16px;
+            line-height: 1.5;
+        }
+
+        .snippet-code {
+            background: var(--background);
+            border-radius: 8px;
+            padding: 16px;
+            margin-bottom: 12px;
+            max-height: 300px;
+            overflow-y: auto;
+            position: relative;
+        }
+
+        .snippet-code pre {
+            margin: 0;
+            font-family: 'Fira Code', monospace;
+            font-size: 13px;
+            line-height: 1.6;
+            color: var(--text-primary);
+        }
+
+        .snippet-meta {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 12px;
+        }
+
+        .difficulty-badge {
+            padding: 4px 12px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .difficulty-beginner {
+            background: var(--success);
+            color: var(--background);
+        }
+
+        .difficulty-intermediate {
+            background: var(--warning);
+            color: var(--background);
+        }
+
+        .difficulty-advanced {
+            background: var(--danger);
+            color: white;
+        }
+
+        .favorite-btn {
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .favorite-btn:hover {
+            transform: scale(1.2);
+        }
+
+        .favorite-btn.active {
+            filter: drop-shadow(0 0 4px gold);
+        }
+
+        .filter-bar {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .category-btn {
+            padding: 8px 16px;
+            border-radius: 8px;
+            border: 2px solid var(--surface);
+            background: var(--surface);
+            color: var(--text-primary);
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 600;
+        }
+
+        .category-btn:hover {
+            border-color: var(--primary);
+        }
+
+        .category-btn.active {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: white;
+        }
+
+        .stats-bar {
+            display: flex;
+            gap: 24px;
+            padding: 16px;
+            background: var(--surface);
+            border-radius: 12px;
+            margin-bottom: 24px;
+        }
+
+        .stat-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .stat-value {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--primary);
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="main-header">
+        <div class="container nav-container">
+            <a href="../index.html" class="logo">
+                <div class="logo-icon">🎮</div>
+                <span>Roblox Dev</span>
+            </a>
+
+            <nav class="main-nav">
+                <ul class="nav-links">
+                    <li><a href="../index.html" class="nav-link">Inicio</a></li>
+                    <li><a href="../dashboard.html" class="nav-link">Dashboard</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container" style="padding: var(--space-6) var(--space-2);">
+
+        <div class="text-center mb-6" data-animate="fadeIn">
+            <h1 style="font-size: 2.5rem; margin-bottom: 1rem;">📝 Biblioteca de Scripts</h1>
+            <p class="text-secondary" style="font-size: 1.2rem;">Código Lua listo para copiar y usar en Roblox</p>
+        </div>
+
+        <div class="alert alert-info mb-4" data-animate="fadeIn">
+            💡 <strong>Tip:</strong> Haz clic en "Copiar" para copiar el código al portapapeles. ⭐ Los snippets
+            favoritos para acceso rápido.
+        </div>
+
+        <!-- Stats -->
+        <div class="stats-bar" data-animate="fadeIn">
+            <div class="stat-item">
+                <span class="stat-value" id="total-snippets">30</span>
+                <span>Snippets</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-value" id="favorites-count">0</span>
+                <span>⭐ Favoritos</span>
+            </div>
+        </div>
+
+        <!-- Filters -->
+        <div class="card mb-4" data-animate="fadeIn">
+            <div class="card-body">
+                <div class="filter-bar">
+                    <button class="category-btn active" onclick="filterByCategory('all')">Todos</button>
+                    <button class="category-btn" onclick="filterByCategory('eventos')">⚡ Eventos</button>
+                    <button class="category-btn" onclick="filterByCategory('ui')">🎨 UI</button>
+                    <button class="category-btn" onclick="filterByCategory('movimiento')">🏃 Movimiento</button>
+                    <button class="category-btn" onclick="filterByCategory('combat')">⚔️ Combat</button>
+                    <button class="category-btn" onclick="filterByCategory('datastore')">💾 DataStore</button>
+                    <button class="category-btn" onclick="filterByCategory('utils')">🔧 Utils</button>
+
+                    <div style="flex: 1; min-width: 200px;">
+                        <input type="text" id="search-input" placeholder="🔍 Buscar snippets..."
+                            oninput="searchSnippets()"
+                            style="width: 100%; padding: 8px 12px; border-radius: 8px; border: 2px solid var(--surface); background: var(--surface); color: var(--text-primary);">
+                    </div>
+
+                    <label style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
+                        <input type="checkbox" id="show-favorites" onchange="filterByFavorites()"
+                            style="width: 20px; height: 20px; cursor: pointer;">
+                        <span>Solo Favoritos</span>
+                    </label>
+                </div>
+            </div>
+        </div>
+
+        <!-- Snippets Grid -->
+        <div class="snippets-grid" id="snippets-container">
+            <!-- Generated by JS -->
+        </div>
+
+    </main>
+
+    <script src="../js/main.js"></script>
+    <script>
+        const snippets = [
+            // EVENTOS
+            {
+                id: 1,
+                title: 'PlayerAdded',
+                description: 'Detectar cuando un jugador entra al juego',
+                category: 'eventos',
+                difficulty: 'beginner',
+                code: `game.Players.PlayerAdded:Connect(function(player)
+    print(player.Name .. " se unió al juego!")
+    
+    -- Crear leaderstats
+    local leaderstats = Instance.new("Folder")
+    leaderstats.Name = "leaderstats"
+    leaderstats.Parent = player
+    
+    local coins = Instance.new("IntValue")
+    coins.Name = "Coins"
+    coins.Value = 0
+    coins.Parent = leaderstats
+end)`
+            },
+            {
+                id: 2,
+                title: 'CharacterAdded',
+                description: 'Detectar cuando el personaje del jugador aparece',
+                category: 'eventos',
+                difficulty: 'beginner',
+                code: `local Players = game:GetService("Players")
+
+Players.PlayerAdded:Connect(function(player)
+    player.CharacterAdded:Connect(function(character)
+        print(player.Name .. " spawned!")
+        
+        -- Acceder al Humanoid
+        local humanoid = character:WaitForChild("Humanoid")
+        humanoid.Health = 100
+    end)
+end)`
+            },
+            {
+                id: 3,
+                title: 'Touched con Detección de Player',
+                description: 'Detectar cuando un jugador toca una parte',
+                category: 'eventos',
+                difficulty: 'beginner',
+                code: `local part = script.Parent
+local debounce = false
+
+part.Touched:Connect(function(hit)
+    if debounce then return end
+    
+    local humanoid = hit.Parent:FindFirstChild("Humanoid")
+    if humanoid then
+        debounce = true
+        print("Player tocó la parte!")
+        
+        wait(1)
+        debounce = false
+    end
+end)`
+            },
+            {
+                id: 4,
+                title: 'UserInputService - Teclas',
+                description: 'Detectar input de teclado del jugador',
+                category: 'eventos',
+                difficulty: 'intermediate',
+                code: `local UserInputService = game:GetService("UserInputService")
+
+UserInputService.InputBegan:Connect(function(input, gameProcessed)
+    if gameProcessed then return end
+    
+    if input.KeyCode == Enum.KeyCode.E then
+        print("Presionaste E!")
+    elseif input.KeyCode == Enum.KeyCode.Space then
+        print("Saltaste!")
+    end
+end)`
+            },
+            {
+                id: 5,
+                title: 'ClickDetector',
+                description: 'Hacer una parte clickeable',
+                category: 'eventos',
+                difficulty: 'beginner',
+                code: `local part = script.Parent
+local clickDetector = Instance.new("ClickDetector")
+clickDetector.Parent = part
+
+clickDetector.MouseClick:Connect(function(player)
+    print(player.Name .. " clickeó la parte!")
+    part.BrickColor = BrickColor.Random()
+end)`
+            },
+            {
+                id: 6,
+                title: 'RemoteEvent Cliente → Servidor',
+                description: 'Comunicación cliente-servidor',
+                category: 'eventos',
+                difficulty: 'advanced',
+                code: `-- ServerScript
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local event = ReplicatedStorage:WaitForChild("MyEvent")
+
+event.OnServerEvent:Connect(function(player, message)
+    print(player.Name .. " dijo: " .. message)
+end)
+
+-- LocalScript (Cliente)
+local event = game.ReplicatedStorage:WaitForChild("MyEvent")
+event:FireServer("¡Hola servidor!")`
+            },
+
+            // UI
+            {
+                id: 7,
+                title: 'Crear ScreenGui Básico',
+                description: 'Setup inicial de UI',
+                category: 'ui',
+                difficulty: 'beginner',
+                code: `local player = game.Players.LocalPlayer
+local playerGui = player:WaitForChild("PlayerGui")
+
+local screenGui = Instance.new("ScreenGui")
+screenGui.Name = "MyUI"
+screenGui.Parent = playerGui
+
+local frame = Instance.new("Frame")
+frame.Size = UDim2.new(0.3, 0, 0.4, 0)
+frame.Position = UDim2.new(0.35, 0, 0.3, 0)
+frame.BackgroundColor3 = Color3.fromRGB(50, 50, 50)
+frame.Parent = screenGui`
+            },
+            {
+                id: 8,
+                title: 'Botón con Función',
+                description: 'Crear botón interactivo',
+                category: 'ui',
+                difficulty: 'beginner',
+                code: `local button = script.Parent
+
+button.MouseButton1Click:Connect(function()
+    print("¡Botón clickeado!")
+    button.BackgroundColor3 = Color3.fromRGB(0, 255, 0)
+    button.Text = "¡Clickeado!"
+    
+    wait(1)
+    button.BackgroundColor3 = Color3.fromRGB(200, 200, 200)
+    button.Text = "Click Me"
+end)`
+            },
+            {
+                id: 9,
+                title: 'Tween de UI',
+                description: 'Animar elementos de UI',
+                category: 'ui',
+                difficulty: 'intermediate',
+                code: `local TweenService = game:GetService("TweenService")
+local frame = script.Parent
+
+local tweenInfo = TweenInfo.new(
+    1,  -- Tiempo
+    Enum.EasingStyle.Quad,
+    Enum.EasingDirection.Out
+)
+
+local goal = {
+    Size = UDim2.new(0.5, 0, 0.5, 0),
+    Position = UDim2.new(0.25, 0, 0.25, 0)
+}
+
+local tween = TweenService:Create(frame, tweenInfo, goal)
+tween:Play()`
+            },
+            {
+                id: 10,
+                title: 'HUD de HP',
+                description: 'Mostrar vida del jugador',
+                category: 'ui',
+                difficulty: 'intermediate',
+                code: `local player = game.Players.LocalPlayer
+local character = player.Character or player.CharacterAdded:Wait()
+local humanoid = character:WaitForChild("Humanoid")
+
+local healthBar = script.Parent
+
+humanoid.HealthChanged:Connect(function(health)
+    local maxHealth = humanoid.MaxHealth
+    local healthPercent = health / maxHealth
+    
+    healthBar.Size = UDim2.new(healthPercent, 0, 1, 0)
+    healthBar.Text = math.floor(health) .. "/" .. maxHealth
+end)`
+            },
+
+            // MOVIMIENTO
+            {
+                id: 11,
+                title: 'Teleport Simple',
+                description: 'Teletransportar jugador a una posición',
+                category: 'movimiento',
+                difficulty: 'beginner',
+                code: `local part = script.Parent
+local destination = Vector3.new(0, 10, 0)
+
+part.Touched:Connect(function(hit)
+    local humanoid = hit.Parent:FindFirstChild("Humanoid")
+    if humanoid then
+        local character = hit.Parent
+        character:MoveTo(destination)
+    end
+end)`
+            },
+            {
+                id: 12,
+                title: 'Speed Boost',
+                description: 'Aumentar velocidad temporalmente',
+                category: 'movimiento',
+                difficulty: 'beginner',
+                code: `local part = script.Parent
+local speedBoost = 50
+local duration = 5
+
+part.Touched:Connect(function(hit)
+    local humanoid = hit.Parent:FindFirstChild("Humanoid")
+    if humanoid then
+        local originalSpeed = humanoid.WalkSpeed
+        humanoid.WalkSpeed = speedBoost
+        
+        wait(duration)
+        humanoid.WalkSpeed = originalSpeed
+    end
+end)`
+            },
+            {
+                id: 13,
+                title: 'Jump Boost',
+                description: 'Aumentar altura de salto',
+                category: 'movimiento',
+                difficulty: 'beginner',
+                code: `local part = script.Parent
+
+part.Touched:Connect(function(hit)
+    local humanoid = hit.Parent:FindFirstChild("Humanoid")
+    if humanoid then
+        humanoid.JumpPower = 100
+        wait(0.1)
+        humanoid.JumpPower = 50
+    end
+end)`
+            },
+            {
+                id: 14,
+                title: 'Pathfinding Básico',
+                description: 'NPC que persigue al jugador',
+                category: 'movimiento',
+                difficulty: 'advanced',
+                code: `local PathfindingService = game:GetService("PathfindingService")
+local npc = script.Parent
+local humanoid = npc:WaitForChild("Humanoid")
+
+local function findNearestPlayer()
+    local nearestPlayer = nil
+    local shortestDistance = math.huge
+    
+    for _, player in pairs(game.Players:GetPlayers()) do
+        if player.Character then
+            local distance = (npc.HumanoidRootPart.Position - player.Character.HumanoidRootPart.Position).Magnitude
+            if distance < shortestDistance then
+                shortestDistance = distance
+                nearestPlayer = player
+            end
+        end
+    end
+    
+    return nearestPlayer
+end
+
+while wait(1) do
+    local target = findNearestPlayer()
+    if target and target.Character then
+        local path = PathfindingService:CreatePath()
+        path:ComputeAsync(npc.HumanoidRootPart.Position, target.Character.HumanoidRootPart.Position)
+        
+        if path.Status == Enum.PathStatus.Success then
+            humanoid:MoveTo(path:GetWaypoints()[2].Position)
+        end
+    end
+end`
+            },
+
+            // COMBAT
+            {
+                id: 15,
+                title: 'Sistema de Daño Simple',
+                description: 'Aplicar daño al tocar',
+                category: 'combat',
+                difficulty: 'beginner',
+                code: `local part = script.Parent
+local damage = 10
+local debounce = {}
+
+part.Touched:Connect(function(hit)
+    local humanoid = hit.Parent:FindFirstChild("Humanoid")
+    if humanoid and not debounce[humanoid] then
+        debounce[humanoid] = true
+        humanoid:TakeDamage(damage)
+        
+        wait(1)
+        debounce[humanoid] = nil
+    end
+end)`
+            },
+            {
+                id: 16,
+                title: 'Health Regeneration',
+                description: 'Regeneración automática de vida',
+                category: 'combat',
+                difficulty: 'intermediate',
+                code: `local Players = game:GetService("Players")
+
+Players.PlayerAdded:Connect(function(player)
+    player.CharacterAdded:Connect(function(character)
+        local humanoid = character:WaitForChild("Humanoid")
+        
+        while wait(1) do
+            if humanoid.Health < humanoid.MaxHealth then
+                humanoid.Health = humanoid.Health + 5
+            end
+        end
+    end)
+end)`
+            },
+            {
+                id: 17,
+                title: 'Weapon Tool Simple',
+                description: 'Arma básica que hace daño',
+                category: 'combat',
+                difficulty: 'advanced',
+                code: `local tool = script.Parent
+local damage = 20
+local cooldown = 1
+local canAttack = true
+
+tool.Activated:Connect(function()
+    if not canAttack then return end
+    canAttack = false
+    
+    local char = tool.Parent
+    local humanoid = char:FindFirstChild("Humanoid")
+    if humanoid then
+        local animation = Instance.new("Animation")
+        animation.AnimationId = "rbxassetid://YOUR_ANIMATION_ID"
+        local track = humanoid:LoadAnimation(animation)
+        track:Play()
+    end
+    
+    -- Detectar enemigos cercanos
+    local handle = tool:FindFirstChild("Handle")
+    if handle then
+        local touchingParts = handle:GetTouchingParts()
+        for _, part in pairs(touchingParts) do
+            local enemyHumanoid = part.Parent:FindFirstChild("Humanoid")
+            if enemyHumanoid and enemyHumanoid ~= humanoid then
+                enemyHumanoid:TakeDamage(damage)
+            end
+        end
+    end
+    
+    wait(cooldown)
+    canAttack = true
+end)`
+            },
+            {
+                id: 18,
+                title: 'Respawn al Morir',
+                description: 'Controlar respawn del jugador',
+                category: 'combat',
+                difficulty: 'intermediate',
+                code: `local Players = game:GetService("Players")
+local respawnTime = 5
+
+Players.PlayerAdded:Connect(function(player)
+    player.CharacterAdded:Connect(function(character)
+        local humanoid = character:WaitForChild("Humanoid")
+        
+        humanoid.Died:Connect(function()
+            print(player.Name .. " murió!")
+            wait(respawnTime)
+            player:LoadCharacter()
+        end)
+    end)
+end)`
+            },
+
+            // DATASTORE
+            {
+                id: 19,
+                title: 'Save Player Data',
+                description: 'Guardar datos del jugador',
+                category: 'datastore',
+                difficulty: 'intermediate',
+                code: `local DataStoreService = game:GetService("DataStoreService")
+local playerData = DataStoreService:GetDataStore("PlayerData")
+
+game.Players.PlayerRemoving:Connect(function(player)
+    local success, err = pcall(function()
+        local data = {
+            Coins = player.leaderstats.Coins.Value,
+            Level = player.leaderstats.Level.Value
+        }
+        playerData:SetAsync(player.UserId, data)
+    end)
+    
+    if success then
+        print("Datos guardados para " .. player.Name)
+    else
+        warn("Error al guardar: " .. err)
+    end
+end)`
+            },
+            {
+                id: 20,
+                title: 'Load Player Data',
+                description: 'Cargar datos guardados',
+                category: 'datastore',
+                difficulty: 'intermediate',
+                code: `local DataStoreService = game:GetService("DataStoreService")
+local playerData = DataStoreService:GetDataStore("PlayerData")
+
+game.Players.PlayerAdded:Connect(function(player)
+    local data
+    local success, err = pcall(function()
+        data = playerData:GetAsync(player.UserId)
+    end)
+    
+    if success and data then
+        player.leaderstats.Coins.Value = data.Coins or 0
+        player.leaderstats.Level.Value = data.Level or 1
+    else
+        print("Nuevo jugador o error: " .. tostring(err))
+    end
+end)`
+            },
+            {
+                id: 21,
+                title: 'UpdateAsync Seguro',
+                description: 'Actualizar datos de forma segura',
+                category: 'datastore',
+                difficulty: 'advanced',
+                code: `local DataStoreService = game:GetService("DataStoreService")
+local coinsStore = DataStoreService:GetDataStore("Coins")
+
+local function addCoins(player, amount)
+    local success, err = pcall(function()
+        coinsStore:UpdateAsync(player.UserId, function(oldValue)
+            local currentCoins = oldValue or 0
+            return currentCoins + amount
+        end)
+    end)
+    
+    if not success then
+        warn("Error al actualizar coins: " .. err)
+    end
+end`
+            },
+            {
+                id: 22,
+                title: 'Leaderstats Setup',
+                description: 'Crear stats visibles en leaderboard',
+                category: 'datastore',
+                difficulty: 'beginner',
+                code: `game.Players.PlayerAdded:Connect(function(player)
+    local leaderstats = Instance.new("Folder")
+    leaderstats.Name = "leaderstats"
+    leaderstats.Parent = player
+    
+    local coins = Instance.new("IntValue")
+    coins.Name = "Coins"
+    coins.Value = 0
+    coins.Parent = leaderstats
+    
+    local level = Instance.new("IntValue")
+    level.Name = "Level"
+    level.Value = 1
+    level.Parent = leaderstats
+end)`
+            },
+            {
+                id: 23,
+                title: 'Coins System',
+                description: 'Sistema completo de monedas',
+                category: 'datastore',
+                difficulty: 'intermediate',
+                code: `-- En un part que da monedas
+local part = script.Parent
+local coinsAmount = 10
+local cooldown = 60
+local lastPickup = {}
+
+part.Touched:Connect(function(hit)
+    local player = game.Players:GetPlayerFromCharacter(hit.Parent)
+    if player then
+        local userId = player.UserId
+        local currentTime = tick()
+        
+        if not lastPickup[userId] or (currentTime - lastPickup[userId]) >= cooldown then
+            lastPickup[userId] = currentTime
+            player.leaderstats.Coins.Value += coinsAmount
+            print(player.Name .. " ganó " .. coinsAmount .. " monedas!")
+        end
+    end
+end)`
+            },
+
+            // UTILS
+            {
+                id: 24,
+                title: 'Wait Alternative (Heartbeat)',
+                description: 'Alternativa más precisa a wait()',
+                category: 'utils',
+                difficulty: 'intermediate',
+                code: `local RunService = game:GetService("RunService")
+
+local function preciseWait(duration)
+    local startTime = tick()
+    repeat
+        RunService.Heartbeat:Wait()
+    until tick() - startTime >= duration
+end
+
+preciseWait(2)
+print("2 segundos después!")`
+            },
+            {
+                id: 25,
+                title: 'Debounce Pattern',
+                description: 'Patrón para evitar spam',
+                category: 'utils',
+                difficulty: 'beginner',
+                code: `local debounce = false
+
+function doSomething()
+    if debounce then return end
+    debounce = true
+    
+    print("¡Acción ejecutada!")
+    
+    wait(1)
+    debounce = false
+end
+
+-- Uso
+doSomething()  -- Se ejecuta
+doSomething()  -- Se ignora (debounce activo)`
+            },
+            {
+                id: 26,
+                title: 'Table Deep Copy',
+                description: 'Copiar tabla recursivamente',
+                category: 'utils',
+                difficulty: 'advanced',
+                code: `local function deepCopy(original)
+    local copy = {}
+    for k, v in pairs(original) do
+        if type(v) == "table" then
+            copy[k] = deepCopy(v)
+        else
+            copy[k] = v
+        end
+    end
+    return copy
+end
+
+local original = {a = 1, b = {c = 2}}
+local copy = deepCopy(original)`
+            },
+            {
+                id: 27,
+                title: 'Random Number Generator',
+                description: 'Números aleatorios',
+                category: 'utils',
+                difficulty: 'beginner',
+                code: `local Random = Random.new()
+
+-- Número aleatorio entre 1 y 10
+local randomNumber = Random:NextInteger(1, 10)
+
+-- Número decimal entre 0 y 1
+local randomDecimal = Random:NextNumber()
+
+-- Número decimal entre min y max
+local function randomBetween(min, max)
+    return Random:NextNumber() * (max - min) + min
+end
+
+local result = randomBetween(5.5, 10.5)`
+            },
+            {
+                id: 28,
+                title: 'Timer Countdown',
+                description: 'Contador regresivo',
+                category: 'utils',
+                difficulty: 'intermediate',
+                code: `local timeRemaining = 60
+
+local function startTimer()
+    while timeRemaining > 0 do
+        print("Tiempo restante: " .. timeRemaining)
+        wait(1)
+        timeRemaining -= 1
+    end
+    
+    print("¡Tiempo terminado!")
+end
+
+startTimer()`
+            },
+            {
+                id: 29,
+                title: 'Math Helpers',
+                description: 'Funciones matemáticas útiles',
+                category: 'utils',
+                difficulty: 'intermediate',
+                code: `-- Redondear a N decimales
+local function round(number, decimals)
+    local mult = 10 ^ decimals
+    return math.floor(number * mult + 0.5) / mult
+end
+
+-- Clamp (limitar entre min y max)
+local function clamp(value, min, max)
+    return math.min(math.max(value, min), max)
+end
+
+-- Lerp (interpolación lineal)
+local function lerp(start, finish, alpha)
+    return start + (finish - start) * alpha
+end
+
+print(round(3.14159, 2))  -- 3.14
+print(clamp(150, 0, 100))  -- 100
+print(lerp(0, 100, 0.5))  -- 50`
+            },
+            {
+                id: 30,
+                title: 'Format Number with Commas',
+                description: 'Formatear números grandes',
+                category: 'utils',
+                difficulty: 'intermediate',
+                code: `local function formatNumber(number)
+    local formatted = tostring(number)
+    local k
+    
+    while true do
+        formatted, k = string.gsub(formatted, "^(-?%d+)(%d%d%d)", '%1,%2')
+        if k == 0 then
+            break
+        end
+    end
+    
+    return formatted
+end
+
+print(formatNumber(1000000))  -- 1,000,000
+print(formatNumber(12345))    -- 12,345`
+            }
+        ];
+
+        let favorites = JSON.parse(localStorage.getItem('roblox_favorites')) || [];
+        let currentFilter = 'all';
+        let currentSearch = '';
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            renderSnippets();
+            updateStats();
+        });
+
+        // Render snippets
+        function renderSnippets() {
+            const container = document.getElementById('snippets-container');
+            const showFavoritesOnly = document.getElementById('show-favorites').checked;
+
+            let filtered = snippets.filter(snippet => {
+                const matchesCategory = currentFilter === 'all' || snippet.category === currentFilter;
+                const matchesSearch = currentSearch === '' ||
+                    snippet.title.toLowerCase().includes(currentSearch) ||
+                    snippet.description.toLowerCase().includes(currentSearch) ||
+                    snippet.code.toLowerCase().includes(currentSearch);
+                const matchesFavorites = !showFavoritesOnly || favorites.includes(snippet.id);
+
+                return matchesCategory && matchesSearch && matchesFavorites;
+            });
+
+            container.innerHTML = filtered.map(snippet => {
+                const isFavorite = favorites.includes(snippet.id);
+                const difficultyLabels = {
+                    beginner: 'Principiante',
+                    intermediate: 'Intermedio',
+                    advanced: 'Avanzado'
+                };
+
+                return `
+          <div class="snippet-card">
+            <div class="snippet-header">
+              <div>
+                <div class="snippet-title">${snippet.title}</div>
+              </div>
+              <button class="favorite-btn ${isFavorite ? 'active' : ''}" onclick="toggleFavorite(${snippet.id})">
+                ${isFavorite ? '⭐' : '☆'}
+              </button>
+            </div>
+            
+            <div class="snippet-description">${snippet.description}</div>
+            
+            <div class="snippet-meta">
+              <span class="difficulty-badge difficulty-${snippet.difficulty}">
+                ${difficultyLabels[snippet.difficulty]}
+              </span>
+              <span class="badge badge-primary">${snippet.category}</span>
+            </div>
+            
+            <div class="snippet-code">
+              <pre>${escapeHtml(snippet.code)}</pre>
+            </div>
+            
+            <button onclick="copyCode(${snippet.id})" class="btn btn-primary" style="width: 100%;">
+              📋 Copiar Código
+            </button>
+          </div>
+        `;
+            }).join('');
+
+            if (filtered.length === 0) {
+                container.innerHTML = '<p class="text-secondary text-center" style="grid-column: 1 / -1;">No se encontraron snippets</p>';
+            }
+        }
+
+        // Filter by category
+        function filterByCategory(category) {
+            currentFilter = category;
+
+            // Update active button
+            document.querySelectorAll('.category-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            event.target.classList.add('active');
+
+            renderSnippets();
+        }
+
+        // Search snippets
+        function searchSnippets() {
+            currentSearch = document.getElementById('search-input').value.toLowerCase();
+            renderSnippets();
+        }
+
+        // Filter by favorites
+        function filterByFavorites() {
+            renderSnippets();
+        }
+
+        // Toggle favorite
+        function toggleFavorite(id) {
+            if (favorites.includes(id)) {
+                favorites = favorites.filter(fav => fav !== id);
+            } else {
+                favorites.push(id);
+            }
+
+            localStorage.setItem('roblox_favorites', JSON.stringify(favorites));
+            renderSnippets();
+            updateStats();
+
+            // Check for badge
+            if (favorites.length >= 5) {
+                unlockCodeCollectorBadge();
+            }
+        }
+
+        // Copy code
+        async function copyCode(id) {
+            const snippet = snippets.find(s => s.id === id);
+            if (!snippet) return;
+
+            try {
+                await navigator.clipboard.writeText(snippet.code);
+                ProgressTracker.showNotification('Código copiado', 'success');
+            } catch (err) {
+                ProgressTracker.showNotification('Error al copiar', 'danger');
+            }
+        }
+
+        // Update stats
+        function updateStats() {
+            document.getElementById('total-snippets').textContent = snippets.length;
+            document.getElementById('favorites-count').textContent = favorites.length;
+        }
+
+        // Escape HTML
+        function escapeHtml(text) {
+            const map = {
+                '&': '&amp;',
+                '<': '&lt;',
+                '>': '&gt;',
+                '"': '&quot;',
+                "'": '&#039;'
+            };
+            return text.replace(/[&<>"']/g, m => map[m]);
+        }
+
+        // Unlock badge
+        function unlockCodeCollectorBadge() {
+            const progress = ProgressTracker.getProgress();
+            if (!progress.badges.includes('code_collector')) {
+                progress.badges.push('code_collector');
+                StorageManager.set(StorageManager.KEYS.PROGRESS, progress);
+                ProgressTracker.showBadgeNotification('Coleccionista de Código');
+            }
+        }
+    </script>
+</body>
+
+</html>

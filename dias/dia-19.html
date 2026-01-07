@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Día 19: Testing y Feedback - Curso Roblox Game Development">
+    <title>Día 19: Testing y Feedback | Curso Roblox</title>
+
+    <link rel="stylesheet" href="../css/main.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="../css/pages.css">
+
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧪</text></svg>">
+</head>
+
+<body>
+
+    <header class="main-header">
+        <div class="container nav-container">
+            <a href="../index.html" class="logo">
+                <div class="logo-icon">🎮</div>
+                <span>Roblox Dev</span>
+            </a>
+
+            <nav class="main-nav">
+                <ul class="nav-links">
+                    <li><a href="../index.html" class="nav-link">Inicio</a></li>
+                    <li><a href="../dashboard.html" class="nav-link">Dashboard</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <header class="day-header">
+        <div class="container">
+            <nav class="day-nav">
+                <a href="dia-18.html" class="btn btn-ghost" style="color: white;">
+                    ← Día 18
+                </a>
+                <a href="dia-20.html" class="btn btn-outline" style="color: white; border-color: white;">
+                    Día 20 →
+                </a>
+            </nav>
+
+            <h1 class="day-title">Día 19: Testing y Feedback de Jugadores</h1>
+
+            <div class="day-meta">
+                <span class="badge badge-primary" style="background: white; color: var(--primary);">Día 19/21</span>
+                <span class="phase-badge"
+                    style="background: rgba(255,255,255,0.2); color: white; border-color: white;">Fase 5: Pulido y
+                    Publicación</span>
+                <span style="color: rgba(255,255,255,0.9);">⏱️ 60-90 minutos</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="container" style="padding: var(--space-6) var(--space-2);">
+
+        <div class="day-objectives" data-animate="fadeIn">
+            <h3>🎯 Objetivos de Aprendizaje</h3>
+            <ul class="objectives-list">
+                <li>Realizar testing sistemático de tu juego</li>
+                <li>Obtener feedback valioso de jugadores</li>
+                <li>Identificar problemas de UX/UI</li>
+                <li>Iterar basado en feedback</li>
+                <li>Preparar el juego para lanzamiento público</li>
+            </ul>
+        </div>
+
+        <div class="day-content">
+
+            <section data-animate="fadeIn">
+                <h2>🧪 Tipos de Testing</h2>
+
+                <div class="grid grid-2">
+                    <div class="card">
+                        <h3>1. Testing Funcional</h3>
+                        <p>¿Todo funciona como debería?</p>
+                        <ul class="text-secondary mt-2">
+                            <li>Todas las mecánicas operan</li>
+                            <li>Botones responden</li>
+                            <li>DataStore guarda/carga</li>
+                            <li>No hay crashes</li>
+                        </ul>
+                    </div>
+
+                    <div class="card">
+                        <h3>2. Testing de UX</h3>
+                        <p>¿La experiencia es buena?</p>
+                        <ul class="text-secondary mt-2">
+                            <li>¿Es intuitivo?</li>
+                            <li>¿Las instrucciones son claras?</li>
+                            <li>¿Hay frustración innecesaria?</li>
+                            <li>¿El difficulty curve es apropiado?</li>
+                        </ul>
+                    </div>
+
+                    <div class="card">
+                        <h3>3. Testing de Balance</h3>
+                        <p>¿El juego está bien equilibrado?</p>
+                        <ul class="text-secondary mt-2">
+                            <li>Progresión a buen ritmo</li>
+                            <li>Recompensas justas</li>
+                            <li>Dificultad apropiada</li>
+                            <li>No demasiado fácil/difícil</li>
+                        </ul>
+                    </div>
+
+                    <div class="card">
+                        <h3>4. Testing Multiplayer</h3>
+                        <p>¿Funciona con múltiples jugadores?</p>
+                        <ul class="text-secondary mt-2">
+                            <li>Sin conflictos entre jugadores</li>
+                            <li>Servidor maneja carga</li>
+                            <li>Lag aceptable</li>
+                            <li>Datos se guardan correctamente</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <section data-animate="fadeIn">
+                <h2>📝 Plan de Testing Sistemático</h2>
+
+                <div class="card">
+                    <h3>Matriz de Test Cases</h3>
+                    <p>Crea una tabla y marca cada prueba:</p>
+
+                    <table class="mt-3" style="width: 100%; border-collapse: collapse;">
+                        <thead>
+                            <tr style="background: var(--accent); color: white;">
+                                <th style="padding: 10px; text-align: left;">Test Case</th>
+                                <th style="padding: 10px; text-align: center;">Estado</th>
+                                <th style="padding: 10px; text-align: left;">Notas</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr style="border-bottom: 1px solid #ddd;">
+                                <td style="padding: 10px;">Jugador nuevo completa tutorial</td>
+                                <td style="padding: 10px; text-align: center;">☑️</td>
+                                <td style="padding: 10px;">OK</td>
+                            </tr>
+                            <tr style="border-bottom: 1px solid #ddd;">
+                                <td style="padding: 10px;">Datos se guardan al salir</td>
+                                <td style="padding: 10px; text-align: center;">☑️</td>
+                                <td style="padding: 10px;">OK</td>
+                            </tr>
+                            <tr style="border-bottom: 1px solid #ddd;">
+                                <td style="padding: 10px;">UI funciona en móvil</td>
+                                <td style="padding: 10px; text-align: center;">❌</td>
+                                <td style="padding: 10px;">Botones muy pequeños</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section data-animate="fadeIn">
+                <h2>👥 Obteniendo Feedback de Jugadores</h2>
+
+                <div class="card">
+                    <h3>Método 1: Amigos y Familia</h3>
+                    <p>El primer grupo de testers:</p>
+                    <ol class="objectives-list">
+                        <li>Invita 2-5 personas a jugar</li>
+                        <li>NO les expliques nada antes</li>
+                        <li>Observa dónde se confunden</li>
+                        <li>Toma notas de sus comentarios</li>
+                        <li>Pregunta qué les gustó/no gustó</li>
+                    </ol>
+                </div>
+
+                <div class="card mt-3">
+                    <h3>Método 2: Testing Privado en Roblox</h3>
+                    <p>Publica como privado y da acceso:</p>
+                    <ol class="objectives-list">
+                        <li>Publica tu juego como "Private"</li>
+                        <li>En Configure → Access, añade testers</li>
+                        <li>Pide que jueguen y den feedback</li>
+                        <li>Usa Game Analytics para ver datos</li>
+                    </ol>
+                </div>
+
+                <div class="card mt-3">
+                    <h3>Preguntas Clave para Testers</h3>
+                    <ul class="objectives-list">
+                        <li>¿Entendiste qué hacer inmediatamente?</li>
+                        <li>¿Hubo algo confuso o frustrante?</li>
+                        <li>¿Qué fue lo más divertido?</li>
+                        <li>¿Qué mejorarías?</li>
+                        <li>¿Volverías a jugar? ¿Por qué sí/no?</li>
+                        <li>Del 1-10, ¿qué calificación le das?</li>
+                    </ul>
+                </div>
+            </section>
+
+            <section data-animate="fadeIn">
+                <h2>🔄 Iteración Basada en Feedback</h2>
+
+                <div class="card">
+                    <h3>Priorizar Cambios</h3>
+                    <p>No puedes arreglar todo. Usa esta matriz:</p>
+
+                    <div class="grid grid-2 mt-3">
+                        <div class="card" style="background: rgba(220, 53, 69, 0.1); border: 2px solid var(--danger);">
+                            <h4>🔴 Alta Prioridad</h4>
+                            <p><strong>Impacto Alto + Esfuerzo Bajo</strong></p>
+                            <p class="text-secondary">Bugs críticos, confusión mayor, crashes</p>
+                            <p class="mt-2"><strong>Acción:</strong> Arreglar INMEDIATAMENTE</p>
+                        </div>
+
+                        <div class="card" style="background: rgba(255, 193, 7, 0.1); border: 2px solid #ffc107;">
+                            <h4>🟡 Media Prioridad</h4>
+                            <p><strong>Impacto Alto + Esfuerzo Alto</strong></p>
+                            <p class="text-secondary">Features importantes, balance mayor</p>
+                            <p class="mt-2"><strong>Acción:</strong> Planear para v2.0</p>
+                        </div>
+
+                        <div class="card" style="background: rgba(40, 167, 69, 0.1); border: 2px solid #28a745;">
+                            <h4>🟢 Baja Prioridad</h4>
+                            <p><strong>Impacto Bajo + Esfuerzo Bajo</strong></p>
+                            <p class="text-secondary">Pulido menor, ajustes visuales</p>
+                            <p class="mt-2"><strong>Acción:</strong> Hacer si hay tiempo</p>
+                        </div>
+
+                        <div class="card" style="background: rgba(108, 117, 125, 0.1); border: 2px solid #6c757d;">
+                            <h4>⚪ Ignorar</h4>
+                            <p><strong>Impacto Bajo + Esfuerzo Alto</strong></p>
+                            <p class="text-secondary">Requests nice-to-have complejos</p>
+                            <p class="mt-2"><strong>Acción:</strong> Backlog o ignorar</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section data-animate="fadeIn">
+                <h2>📊 Métricas a Observar</h2>
+
+                <div class="grid grid-2">
+                    <div class="card">
+                        <h4>Session Length</h4>
+                        <p class="text-secondary">¿Cuánto tiempo juegan?</p>
+                        <p class="mt-2"><strong>Meta:</strong> &gt;5 minutos para juegos causales</p>
+                    </div>
+
+                    <div class="card">
+                        <h4>Retention</h4>
+                        <p class="text-secondary">¿Regresan los jugadores?</p>
+                        <p class="mt-2"><strong>Meta:</strong> &gt;20% al día siguiente</p>
+                    </div>
+
+                    <div class="card">
+                        <h4>Completion Rate</h4>
+                        <p class="text-secondary">¿Completan el objetivo?</p>
+                        <p class="mt-2"><strong>Meta:</strong> &gt;30% en primeras sesiones</p>
+                    </div>
+
+                    <div class="card">
+                        <h4>Crash/Error Rate</h4>
+                        <p class="text-secondary">¿Experiencia sin errores?</p>
+                        <p class="mt-2"><strong>Meta:</strong> &lt;1% de sesiones con crash</p>
+                    </div>
+                </div>
+            </section>
+
+            <section data-animate="fadeIn">
+                <h2>📝 Ejercicio del Día</h2>
+
+                <div class="card"
+                    style="background: linear-gradient(135deg, rgba(230, 57, 70, 0.1), rgba(69, 123, 157, 0.1));">
+                    <h3>🧪 Sesión completa de Testing</h3>
+
+                    <h4>Parte 1: Auto-Testing (30 min)</h4>
+                    <ol class="objectives-list">
+                        <li>Crea matriz de test cases (mínimo 10)</li>
+                        <li>Ejecuta cada test y documenta resultados</li>
+                        <li>Identifica al menos 3 problemas</li>
+                        <li>Arregla los problemas críticos</li>
+                    </ol>
+
+                    <h4 class="mt-3">Parte 2: User Testing (30 min)</h4>
+                    <ol class="objectives-list">
+                        <li>Consigue al menos 2 personas para probar</li>
+                        <li>Obsérvalos jugar SIN ayudar</li>
+                        <li>Toma notas de confusiones</li>
+                        <li>Hazles las 6 preguntas clave</li>
+                        <li>Documenta todo el feedback</li>
+                    </ol>
+
+                    <h4 class="mt-3">Parte 3: Priorización (15 min)</h4>
+                    <ol class="objectives-list">
+                        <li>Lista todos los problemas encontrados</li>
+                        <li>Clasifica por prioridad (Alta/Media/Baja)</li>
+                        <li>Arregla todos los de alta prioridad</li>
+                        <li>Planifica los de media prioridad</li>
+                    </ol>
+
+                    <div class="alert alert-success mt-3">
+                        ✅ <strong>Al completar:</strong> Tu juego debería estar MUCHO más pulido y listo para el
+                        público.
+                    </div>
+                </div>
+            </section>
+
+            <section data-animate="fadeIn">
+                <h2>💡 Tips de Testing</h2>
+
+                <div class="grid grid-2">
+                    <div class="card">
+                        <h4>Do's</h4>
+                        <ul class="text-secondary">
+                            <li>Testa en diferentes dispositivos</li>
+                            <li>Observa sin intervenir</li>
+                            <li>Acepta crítica constructiva</li>
+                            <li>Documenta todo</li>
+                            <li>Agradece el feedback</li>
+                        </ul>
+                    </div>
+
+                    <div class="card">
+                        <h4>Don'ts</h4>
+                        <ul class="text-secondary">
+                            <li>No defiendas tus decisiones</li>
+                            <li>No guíes al tester</li>
+                            <li>No ignores feedback recurrente</li>
+                            <li>No tomes críticas personalmente</li>
+                            <li>No cambies todo inmediatamente</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+
+        <div class="day-footer" data-animate="fadeIn">
+            <div class="completion-checkbox" id="completion-checkbox">
+                <input type="checkbox" id="day-complete" onchange="toggleDayCompletion(19)">
+                <label for="day-complete">Marcar día como completado</label>
+            </div>
+
+            <div class="flex gap-2">
+                <a href="dia-18.html" class="btn btn-ghost">
+                    ← Día 18
+                </a>
+                <a href="dia-20.html" class="btn btn-primary">
+                    Día 20: Publicación →
+                </a>
+            </div>
+        </div>
+
+    </main>
+
+    <script src="../js/main.js"></script>
+    <script>
+        window.addEventListener('DOMContentLoaded', () => {
+            const checkbox = document.getElementById('day-complete');
+            const container = document.getElementById('completion-checkbox');
+
+            if (ProgressTracker.isDayCompleted(19)) {
+                checkbox.checked = true;
+                container.classList.add('checked');
+            }
+        });
+
+        function toggleDayCompletion(dayNumber) {
+            const checkbox = document.getElementById('day-complete');
+            const container = document.getElementById('completion-checkbox');
+
+            if (checkbox.checked) {
+                ProgressTracker.completeDay(dayNumber);
+                container.classList.add('checked');
+            } else {
+                ProgressTracker.uncompleteDay(dayNumber);
+                container.classList.remove('checked');
+            }
+
+            updateProgressDisplays();
+        }
+    </script>
+</body>
+
+</html>

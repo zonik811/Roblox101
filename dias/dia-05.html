@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Día 5: Objetos, Propiedades y Jerarquía - Curso Roblox Game Development">
+    <title>Día 5: Objetos, Propiedades y Jerarquía | Curso Roblox</title>
+
+    <link rel="stylesheet" href="../css/main.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="../css/pages.css">
+
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🗂️</text></svg>">
+</head>
+
+<body>
+
+    <header class="main-header">
+        <div class="container nav-container">
+            <a href="../index.html" class="logo">
+                <div class="logo-icon">🎮</div>
+                <span>Roblox Dev</span>
+            </a>
+
+            <nav class="main-nav">
+                <ul class="nav-links">
+                    <li><a href="../index.html" class="nav-link">Inicio</a></li>
+                    <li><a href="../dashboard.html" class="nav-link">Dashboard</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <header class="day-header">
+        <div class="container">
+            <nav class="day-nav">
+                <a href="dia-04.html" class="btn btn-ghost" style="color: white;">
+                    ← Día 4
+                </a>
+                <a href="dia-06.html" class="btn btn-outline" style="color: white; border-color: white;">
+                    Día 6 →
+                </a>
+            </nav>
+
+            <h1 class="day-title">Día 5: Objetos, Propiedades y Jerarquía</h1>
+
+            <div class="day-meta">
+                <span class="badge badge-primary" style="background: white; color: var(--primary);">Día 5/21</span>
+                <span class="phase-badge"
+                    style="background: rgba(255,255,255,0.2); color: white; border-color: white;">Fase 2: Roblox
+                    Studio</span>
+                <span style="color: rgba(255,255,255,0.9);">⏱️ 60-75 minutos</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="container" style="padding: var(--space-6) var(--space-2);">
+
+        <div class="day-objectives" data-animate="fadeIn">
+            <h3>🎯 Objetivos de Aprendizaje</h3>
+            <ul class="objectives-list">
+                <li>Entender la jerarquía de objetos en el Explorer</li>
+                <li>Dominar el sistema de Parent-Child (Padre-Hijo)</li>
+                <li>Usar Models para agrupar objetos</li>
+                <li>Explorar propiedades avanzadas de los objetos</li>
+                <li>Organizar tu proyecto eficientemente</li>
+            </ul>
+        </div>
+
+        <div class="day-content">
+
+            <section data-animate="fadeIn">
+                <h2>🌳 La Jerarquía del Explorer</h2>
+                <p>
+                    El <strong>Explorer</strong> organiza todos los objetos de tu juego en una estructura de árbol.
+                    Entender esta jerarquía es fundamental para trabajar eficientemente en Roblox.
+                </p>
+
+                <div class="card">
+                    <h3>Estructura Básica</h3>
+                    <pre><code>📁 Workspace
+├── 📦 Baseplate
+├── 🏠 MiCasa
+│   ├── 📦 Pared1
+│   ├── 📦 Pared2
+│   ├── 📦 Techo
+│   └── 🚪 Puerta
+└── 🎮 SpawnLocation</code></pre>
+
+                    <p class="mt-3">En este ejemplo:</p>
+                    <ul class="objectives-list">
+                        <li><strong>Workspace</strong> es el contenedor principal de objetos visibles</li>
+                        <li><strong>MiCasa</strong> es un Model que agrupa las partes de la casa</li>
+                        <li><strong>Pared1, Pared2, etc.</strong> son Parts hijas de MiCasa</li>
+                    </ul>
+                </div>
+            </section>
+
+            <section data-animate="fadeIn">
+                <h2>👨‍👦 Sistema Parent-Child (Padre-Hijo)</h2>
+
+                <div class="grid grid-2">
+                    <div class="card">
+                        <h4>¿Qué es Parent-Child?</h4>
+                        <p class="text-secondary">
+                            En Roblox, los objetos pueden contener otros objetos. El contenedor se llama
+                            <strong>Parent</strong> (padre) y los contenidos se llaman <strong>Children</strong>
+                            (hijos).
+                        </p>
+                        <div class="alert alert-info mt-2">
+                            💡 Cuando mueves o eliminas un padre, todos sus hijos se mueven o eliminan también.
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <h4>¿Para qué sirve?</h4>
+                        <ul class="text-secondary">
+                            <li><strong>Organización:</strong> Agrupa objetos relacionados</li>
+                            <li><strong>Movimiento:</strong> Mueve grupos como una unidad</li>
+                            <li><strong>Scripting:</strong> Facilita encontrar objetos relacionados</li>
+                            <li><strong>Limpieza:</strong> Elimina grupos completos fácilmente</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="card mt-3">
+                    <h3>Cómo Crear Relaciones Parent-Child</h3>
+
+                    <div class="accordion">
+                        <div class="accordion-item">
+                            <button class="accordion-header">
+                                <span>Método 1: Arrastrar y Soltar</span>
+                                <span class="accordion-icon">▼</span>
+                            </button>
+                            <div class="accordion-content">
+                                <div class="accordion-body">
+                                    <ol class="objectives-list">
+                                        <li>En el Explorer, selecciona el objeto que quieres hacer hijo</li>
+                                        <li>Arrastra ese objeto sobre el que quieres que sea el padre</li>
+                                        <li>Suelta cuando veas la línea azul de inserción</li>
+                                    </ol>
+                                    <p class="text-secondary mt-2">✅ Es el método más rápido y visual</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item">
+                            <button class="accordion-header">
+                                <span>Método 2: Usando Properties</span>
+                                <span class="accordion-icon">▼</span>
+                            </button>
+                            <div class="accordion-content">
+                                <div class="accordion-body">
+                                    <ol class="objectives-list">
+                                        <li>Selecciona el objeto hijo</li>
+                                        <li>En Properties, busca la propiedad <strong>Parent</strong></li>
+                                        <li>Haz clic en el selector y elige el nuevo padre</li>
+                                    </ol>
+                                    <p class="text-secondary mt-2">✅ Útil cuando el padre está oculto o lejos en la
+                                        jerarquía</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section data-animate="fadeIn">
+                <h2>📦 Models: Agrupando Objetos</h2>
+
+                <div class="card">
+                    <p>Un <strong>Model</strong> es un contenedor especial para agrupar múltiples Parts relacionadas.
+                    </p>
+
+                    <h4 class="mt-3">Crear un Model</h4>
+                    <ol class="objectives-list">
+                        <li>Selecciona múltiples Parts que quieras agrupar (Ctrl + clic)</li>
+                        <li>Clic derecho en la selección</li>
+                        <li>Selecciona <strong>"Group as a Model"</strong> (Ctrl + G)</li>
+                        <li>Se creará un Model conteniendo todas las Parts</li>
+                    </ol>
+
+                    <div class="alert alert-info mt-3">
+                        💡 <strong>Tip:</strong> Renombra el Model con un nombre descriptivo (ej: "Casa", "Arbol",
+                        "Obstaculo1")
+                    </div>
+                </div>
+
+                <div class="card mt-3">
+                    <h3>Ventajas de usar Models</h3>
+                    <div class="grid grid-2">
+                        <div>
+                            <p><strong>✅ Organización</strong></p>
+                            <p class="text-secondary">Mantiene tu Explorer limpio y ordenado</p>
+                        </div>
+                        <div>
+                            <p><strong>✅ Movimiento grupal</strong></p>
+                            <p class="text-secondary">Mueve todo el grupo como una unidad</p>
+                        </div>
+                        <div>
+                            <p><strong>✅ Duplicación</strong></p>
+                            <p class="text-secondary">Duplica objetos complejos fácilmente</p>
+                        </div>
+                        <div>
+                            <p><strong>✅ Scripting</strong></p>
+                            <p class="text-secondary">Facilita el acceso por código</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card mt-3">
+                    <h3>PrimaryPart: El Ancla del Model</h3>
+                    <p>Todo Model debe tener una <strong>PrimaryPart</strong> - la Part principal que define su
+                        posición.</p>
+
+                    <p><strong>Para establecer PrimaryPart:</strong></p>
+                    <ol class="objectives-list">
+                        <li>Selecciona el Model</li>
+                        <li>En Properties, busca <strong>PrimaryPart</strong></li>
+                        <li>Haz clic y selecciona la Part que será el centro/base del Model</li>
+                    </ol>
+
+                    <div class="alert alert-warning mt-2">
+                        ⚠️ <strong>Importante:</strong> Sin una PrimaryPart definida, no podrás mover el Model por
+                        script fácilmente.
+                    </div>
+                </div>
+            </section>
+
+            <section data-animate="fadeIn">
+                <h2>⚙️ Propiedades Avanzadas de Objetos</h2>
+
+                <div class="accordion">
+                    <div class="accordion-item">
+                        <button class="accordion-header">
+                            <span>🎨 Apariencia Visual</span>
+                            <span class="accordion-icon">▼</span>
+                        </button>
+                        <div class="accordion-content">
+                            <div class="accordion-body">
+                                <p><strong>Color3</strong></p>
+                                <p class="text-secondary">Define color RGB preciso (0-255 en cada canal)</p>
+
+                                <p class="mt-2"><strong>Material</strong></p>
+                                <p class="text-secondary">Materiales disponibles:</p>
+                                <ul class="text-secondary">
+                                    <li>Plastic (default, suave)</li>
+                                    <li>Wood (madera con textura)</li>
+                                    <li>Metal (reflejante)</li>
+                                    <li>Concrete (concreto áspero)</li>
+                                    <li>Grass, Sand, Rock, etc.</li>
+                                </ul>
+
+                                <p class="mt-2"><strong>Reflectance</strong> (0-1)</p>
+                                <p class="text-secondary">Qué tan reflejante es la superficie</p>
+
+                                <p class="mt-2"><strong>Transparency</strong> (0-1)</p>
+                                <p class="text-secondary">0 = completamente sólido, 1 = invisible</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item">
+                        <button class="accordion-header">
+                            <span>🎯 Física y Colisiones</span>
+                            <span class="accordion-icon">▼</span>
+                        </button>
+                        <div class="accordion-content">
+                            <div class="accordion-body">
+                                <p><strong>Anchored</strong> (true/false)</p>
+                                <p class="text-secondary">Si está marcado, el objeto no se ve afectado por gravedad ni
+                                    colisiones</p>
+                                <p class="alert alert-info mt-2">💡 El suelo y paredes SIEMPRE deben estar Anchored</p>
+
+                                <p class="mt-3"><strong>CanCollide</strong> (true/false)</p>
+                                <p class="text-secondary">Si puede chocar físicamente con otros objetos. Útil para
+                                    objetos decorativos.</p>
+
+                                <p class="mt-3"><strong>Massless</strong> (true/false)</p>
+                                <p class="text-secondary">Si está marcado, el objeto no tiene masa (no afecta peso de
+                                    otros objetos)</p>
+
+                                <p class="mt-3"><strong>CustomPhysicalProperties</strong></p>
+                                <p class="text-secondary">Permite ajustar densidad, fricción, elasticidad</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item">
+                        <button class="accordion-header">
+                            <span>🔐 Control y Seguridad</span>
+                            <span class="accordion-icon">▼</span>
+                        </button>
+                        <div class="accordion-content">
+                            <div class="accordion-body">
+                                <p><strong>Locked</strong> (true/false)</p>
+                                <p class="text-secondary">Evita seleccionar/mover accidentalmente. Útil para el suelo
+                                    base.</p>
+
+                                <p class="mt-2"><strong>Archivable</strong> (true/false)</p>
+                                <p class="text-secondary">Si puede ser clonado/guardado</p>
+
+                                <p class="mt-2"><strong>Name</strong></p>
+                                <p class="text-secondary">Nombre del objeto. ¡Usa nombres descriptivos!</p>
+                                <div class="alert alert-info mt-2">
+                                    💡 Buenos nombres: "ParedNorte", "MesaComedor", "ObstaculoSpinning"<br>
+                                    ❌ Malos nombres: "Part", "Part1", "Part2"
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item">
+                        <button class="accordion-header">
+                            <span>📐 Transformación</span>
+                            <span class="accordion-icon">▼</span>
+                        </button>
+                        <div class="accordion-content">
+                            <div class="accordion-body">
+                                <p><strong>CFrame</strong></p>
+                                <p class="text-secondary">Posición y rotación combinadas. Más preciso que Position +
+                                    Rotation separados.</p>
+
+                                <p class="mt-2"><strong>Orientation</strong></p>
+                                <p class="text-secondary">Rotación en grados (X, Y, Z) - más fácil de entender que
+                                    Rotation</p>
+
+                                <p class="mt-2"><strong>Size</strong></p>
+                                <p class="text-secondary">Tamaño en studs (X, Y, Z)</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section data-animate="fadeIn">
+                <h2>🗂️ Organizando tu Proyecto</h2>
+
+                <div class="card">
+                    <h3>Mejores Prácticas de Organización</h3>
+
+                    <div class="grid grid-2 mt-3">
+                        <div>
+                            <h4>✅ Hacer</h4>
+                            <ul class="text-secondary">
+                                <li>Usa nombres descriptivos</li>
+                                <li>Agrupa objetos relacionados en Models</li>
+                                <li>Crea carpetas para categorías (Escenario, Obstaculos, Decoracion)</li>
+                                <li>Bloquea (Lock) objetos que no deben moverse</li>
+                                <li>Usa PrimaryPart en todos los Models</li>
+                            </ul>
+                        </div>
+
+                        <div>
+                            <h4>❌ Evitar</h4>
+                            <ul class="text-secundary">
+                                <li>Dejar nombres por defecto ("Part", "Part1")</li>
+                                <li>Tener todo suelto en Workspace</li>
+                                <li>Models sin PrimaryPart</li>
+                                <li>Objetos con propiedades incorrectas (suelo sin Anchor)</li>
+                                <li>Demasiados niveles de anidación</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card mt-3">
+                    <h3>Estructura Recomendada del Workspace</h3>
+                    <pre><code>📁 Workspace
+├── 📦 Baseplate (Locked, Anchored)
+├── 🗂️ Escenario
+│   ├── 🏠 EdificiosPrincipales
+│   │   ├── 🏠 Casa1
+│   │   └── 🏠 Casa2
+│   ├── 🌳 Vegetacion
+│   │   ├── 🌲 Arbol1
+│   │   └── 🌳 Arbusto1
+│   └── 🛣️ Caminos
+├── 🎯 Gameplay
+│   ├── 🎮 SpawnLocation
+│   ├── 🚧 Obstaculos
+│   └── ⭐ Coleccionables
+└── 💡 Iluminacion
+    ├── ☀️ SunLight
+    └── 💡 Lamps</code></pre>
+                </div>
+            </section>
+
+            <section data-animate="fadeIn">
+                <h2>📝 Ejercicio Práctico del Día</h2>
+
+                <div class="card"
+                    style="background: linear-gradient(135deg, rgba(230, 57, 70, 0.1), rgba(69, 123, 157, 0.1));">
+                    <div class="card-header">
+                        <h3 class="card-title">🏗️ Organiza y Mejora tu Escena</h3>
+                    </div>
+                    <div class="card-body">
+                        <p>Hoy mejorarás la escena que creaste en el Día 4, aplicando todo lo aprendido sobre jerarquía
+                            y organización.</p>
+
+                        <h4>Parte 1: Organización (20 min)</h4>
+                        <ol class="objectives-list">
+                            <li>Abre tu proyecto del Día 4</li>
+                            <li>Agrupa todas las Parts de tu casa en un Model llamado "MiCasa"</li>
+                            <li>Establece una PrimaryPart para el Model (usa la base o pared principal)</li>
+                            <li>Crea carpetas (Folders) para organizar:
+                                <ul>
+                                    <li>Escenario (suelo, casa)</li>
+                                    <li>Decoracion (muebles, objetos)</li>
+                                </ul>
+                            </li>
+                            <li>Renombra TODOS los objetos con nombres descriptivos</li>
+                        </ol>
+
+                        <h4 class="mt-4">Parte 2: Duplicación y Variación (15 min)</h4>
+                        <ol class="objectives-list" start="6">
+                            <li>Duplica (Ctrl + D) tu casa completa (como es un Model, se duplicará todo)</li>
+                            <li>Muévela a otro lugar</li>
+                            <li>Cambia los colores/materiales para que sea diferente</li>
+                            <li>Crea al menos 3 "casas" diferentes usando duplicación y modificación</li>
+                        </ol>
+
+                        <h4 class="mt-4">Parte 3: Propiedades Avanzadas (15 min)</h4>
+                        <ol class="objectives-list" start="10">
+                            <li>Crea una ventana usando:
+                                <ul>
+                                    <li>Part con Material = "Glass"</li>
+                                    <li>Transparency = 0.5</li>
+                                    <li>Reflectance = 0.3</li>
+                                </ul>
+                            </li>
+                            <li>Crea un objeto decorativo que NO tenga colisión (CanCollide = false)</li>
+                            <li>Bloquea (Locked = true) el suelo para no moverlo accidentalmente</li>
+                            <li>Experimenta con diferentes materiales en diferentes objetos</li>
+                        </ol>
+
+                        <h4 class="mt-4">Parte 4: Prueba y Ajusta (10 min)</h4>
+                        <ol class="objectives-list" start="14">
+                            <li>Presiona Play (F5)</li>
+                            <li>Camina por tu escena</li>
+                            <li>Verifica que puedas caminar por donde debe haber piso</li>
+                            <li>Verifica que las paredes bloqueen adecuadamente</li>
+                            <li>Guarda tu proyecto: "Dia5_EscenaOrganizada"</li>
+                        </ol>
+
+                        <div class="alert alert-info mt-3">
+                            ✅ <strong>Al terminar debes tener:</strong> Una escena con al menos 3 casas diferentes, todo
+                            bien organizado en Models y Folders, con nombres descriptivos, y propiedades correctamente
+                            configuradas.
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section data-animate="fadeIn">
+                <h2>💡 Tips y Trucos</h2>
+
+                <div class="grid grid-2">
+                    <div class="card">
+                        <h4>Organización Eficiente</h4>
+                        <ul class="text-secondary">
+                            <li>Usa <code>Ctrl + G</code> para agrupar rápidamente</li>
+                            <li>Usa <code>Ctrl + U</code> para desagrupar</li>
+                            <li>Clic en la flecha del Explorer para expandir/colapsar</li>
+                            <li>Usa Search en el Explorer para encontrar objetos por nombre</li>
+                        </ul>
+                    </div>
+
+                    <div class="card">
+                        <h4>Errores Comunes</h4>
+                        <ul class="text-secondary">
+                            <li>❌ Olvidar anclar el suelo → Cae infinitamente</li>
+                            <li>❌ No establecer PrimaryPart → Problemas al mover Models</li>
+                            <li>❌ Nombres genéricos → Difícil de encontrar objetos después</li>
+                            <li>❌ Todo en Workspace raíz → Desorganización total</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <section data-animate="fadeIn">
+                <h2>📚 Recursos Adicionales</h2>
+                <div class="grid grid-2">
+                    <a href="https://create.roblox.com/docs/workspace/models" target="_blank" class="card"
+                        style="text-decoration: none;">
+                        <h4>📦 Models en Roblox</h4>
+                        <p class="text-secondary">Documentación oficial sobre Models</p>
+                    </a>
+
+                    <a href="https://create.roblox.com/docs/parts/properties" target="_blank" class="card"
+                        style="text-decoration: none;">
+                        <h4>⚙️ Propiedades de Parts</h4>
+                        <p class="text-secondary">Lista completa de propiedades</p>
+                    </a>
+                </div>
+            </section>
+
+        </div>
+
+        <div class="day-footer" data-animate="fadeIn">
+            <div class="completion-checkbox" id="completion-checkbox">
+                <input type="checkbox" id="day-complete" onchange="toggleDayCompletion(5)">
+                <label for="day-complete">Marcar día como completado</label>
+            </div>
+
+            <div class="flex gap-2">
+                <a href="dia-04.html" class="btn btn-ghost">
+                    ← Día 4
+                </a>
+                <a href="dia-06.html" class="btn btn-primary">
+                    Día 6: Terrenos e Iluminación →
+                </a>
+            </div>
+        </div>
+
+    </main>
+
+    <script src="../js/main.js"></script>
+    <script>
+        window.addEventListener('DOMContentLoaded', () => {
+            const checkbox = document.getElementById('day-complete');
+            const container = document.getElementById('completion-checkbox');
+
+            if (ProgressTracker.isDayCompleted(5)) {
+                checkbox.checked = true;
+                container.classList.add('checked');
+            }
+        });
+
+        function toggleDayCompletion(dayNumber) {
+            const checkbox = document.getElementById('day-complete');
+            const container = document.getElementById('completion-checkbox');
+
+            if (checkbox.checked) {
+                ProgressTracker.completeDay(dayNumber);
+                container.classList.add('checked');
+            } else {
+                ProgressTracker.uncompleteDay(dayNumber);
+                container.classList.remove('checked');
+            }
+
+            updateProgressDisplays();
+        }
+    </script>
+</body>
+
+</html>

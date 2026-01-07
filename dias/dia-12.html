@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Día 12: Proyecto - Primera Mecánica Interactiva - Curso Roblox Game Development">
+    <title>Día 12: Proyecto - Primera Mecánica | Curso Roblox</title>
+
+    <link rel="stylesheet" href="../css/main.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="../css/pages.css">
+
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚀</text></svg>">
+</head>
+
+<body>
+
+    <header class="main-header">
+        <div class="container nav-container">
+            <a href="../index.html" class="logo">
+                <div class="logo-icon">🎮</div>
+                <span>Roblox Dev</span>
+            </a>
+
+            <nav class="main-nav">
+                <ul class="nav-links">
+                    <li><a href="../index.html" class="nav-link">Inicio</a></li>
+                    <li><a href="../dashboard.html" class="nav-link">Dashboard</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <header class="day-header">
+        <div class="container">
+            <nav class="day-nav">
+                <a href="dia-11.html" class="btn btn-ghost" style="color: white;">
+                    ← Día 11
+                </a>
+                <a href="dia-13.html" class="btn btn-outline" style="color: white; border-color: white;">
+                    Día 13 →
+                </a>
+            </nav>
+
+            <h1 class="day-title">Día 12: Proyecto - Primera Mecánica Interactiva</h1>
+
+            <div class="day-meta">
+                <span class="badge badge-primary" style="background: white; color: var(--primary);">Día 12/21</span>
+                <span class="phase-badge"
+                    style="background: rgba(255,255,255,0.2); color: white; border-color: white;">Fase 3: Programación
+                    Lua</span>
+                <span style="color: rgba(255,255,255,0.9);">⏱️ 2-4 horas</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="container" style="padding: var(--space-6) var(--space-2);">
+
+        <div class="alert alert-info" data-animate="fadeIn">
+            🎉 <strong>¡Proyecto Final de la Fase 3!</strong> Hoy aplicarás TODO lo aprendido en programación Lua para
+            crear una mecánica completa e interactiva basada en tu GDD.
+        </div>
+
+        <div class="day-objectives" data-animate="fadeIn">
+            <h3>🎯 Objetivos del Proyecto</h3>
+            <ul class="objectives-list">
+                <li>Implementar la primera mecánica interactiva de tu juego</li>
+                <li>Aplicar variables, funciones, condicionales, loops y eventos</li>
+                <li>Crear un sistema completo y funcional</li>
+                <li>Pulir y probar exhaustivamente</li>
+                <li>Documentar tu código con comentarios claros</li>
+            </ul>
+        </div>
+
+        <div class="day-content">
+
+            <section data-animate="fadeIn">
+                <h2>📋 Antes de Empezar: Planificación</h2>
+
+                <div class="card">
+                    <h3>Paso 1: Revisa tu GDD</h3>
+                    <p>Abre el GDD que creaste en el Día 3 y revisa la sección de <strong>Mecánicas
+                            Principales</strong>.</p>
+
+                    <div class="mt-3">
+                        <a href="../herramientas/gdd-editor.html" class="btn btn-primary">
+                            📝 Abrir mi GDD
+                        </a>
+                    </div>
+                </div>
+
+                <div class="card mt-3">
+                    <h3>Paso 2: Elige UNA Mecánica para Implementar</h3>
+                    <p>No intentes hacer todo hoy. Elige LA mecánica más esencial de tu juego:</p>
+
+                    <div class="grid grid-2 mt-3">
+                        <div>
+                            <p><strong>Para un Obby:</strong></p>
+                            <ul class="text-secondary">
+                                <li>Sistema de checkpoints</li>
+                                <li>Plataformas móviles</li>
+                                <li>Zonas de da ño/muerte</li>
+                                <li>Sistema de power-ups de salto</li>
+                            </ul>
+                        </div>
+
+                        <div>
+                            <p><strong>Para un Tycoon:</strong></p>
+                            <ul class="text-secondary">
+                                <li>Sistema de generación de dinero</li>
+                                <li>Compra de edificios/mejoras</li>
+                                <li>Recolección automática</li>
+                                <li>Sistema de desbloqueo progresivo</li>
+                            </ul>
+                        </div>
+
+                        <div>
+                            <p><strong>Para un RPG:</strong></p>
+                            <ul class="text-secondary">
+                                <li>Sistema de combate básico</li>
+                                <li>Recolección de items/loot</li>
+                                <li>NPCs con diálogos</li>
+                                <li>Sistema de misiones simple</li>
+                            </ul>
+                        </div>
+
+                        <div>
+                            <p><strong>Para un Simulator:</strong></p>
+                            <ul class="text-secondary">
+                                <li>Click para recursos</li>
+                                <li>Auto-generación de recursos</li>
+                                <li>Mejoras/upgrades</li>
+                                <li>Sistema de mascotas/pets</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="alert alert-warning mt-3">
+                        ⚠️ <strong>Regla de Oro:</strong> Es mejor tener UNA mecánica completa y pulida que 5 mecánicas
+                        a medias.
+                    </div>
+                </div>
+            </section>
+
+            <section data-animate="fadeIn">
+                <h2>🏗️ Estructura del Proyecto</h2>
+
+                <p>Tu implementación debe seguir esta estructura de 5 fases:</p>
+
+                <div class="accordion">
+                    <div class="accordion-item">
+                        <button class="accordion-header">
+                            <span>Fase 1: Setup y Variables (30-45 min)</span>
+                            <span class="accordion-icon">▼</span>
+                        </button>
+                        <div class="accordion-content">
+                            <div class="accordion-body">
+                                <h4>Construir elementos en el mundo</h4>
+                                <ul>
+                                    <li>Crea todas las Parts necesarias para tu mecánica</li>
+                                    <li>Organízalas en Models con nombres claros</li>
+                                    <li>Colócalas en posiciones funcionales</li>
+                                </ul>
+
+                                <h4 class="mt-3">Definir variables</h4>
+                                <pre><code>-- Configuración
+local VELOCIDAD_GENERACION = 5  -- segundos
+local DINERO_POR_CICLO = 10
+local MAX_ALMACENAMIENTO = 100
+
+-- Referencias a objetos
+local generador = workspace.Edificios.Generador
+local almacen = workspace.Edificios.Almacen
+
+-- Estado del juego
+local juegoActivo = true
+local recursosActuales = 0</code></pre>
+
+                                <p class="mt-2"><strong>Checklist:</strong></p>
+                                <ul>
+                                    <li>☑️ Todas las constantes definidas arriba</li>
+                                    <li>☑️ Referencias a objetos obtenidas</li>
+                                    <li>☑️ Variables de estado inicializadas</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item">
+                        <button class="accordion-header">
+                            <span>Fase 2: Funciones Principales (45-60 min)</span>
+                            <span class="accordion-icon">▼</span>
+                        </button>
+                        <div class="accordion-content">
+                            <div class="accordion-body">
+                                <p>Crea al menos 4-6 funciones que implementen tu mecánica:</p>
+
+                                <pre><code>-- Ejemplo para un sistema de generación
+local function generarRecursos()
+    if recursosActuales < MAX_ALMACENAMIENTO then
+        recursosActuales = recursosActuales + DINERO_POR_CICLO
+        actualizarUI()
+        print("Recursos generados:", recursosActuales)
+    else
+        print("Almacén lleno!")
+    end
+end
+
+local function recolectarRecursos(player)
+    -- Dar recursos al jugador
+    -- Resetear contador
+end
+
+local function actualizarUI()
+    -- Actualizar display visual
+end
+
+local function verificarMejora(nombreMejora)
+    -- Verificar si se puede comprar
+    -- Retornar true/false
+end</code></pre>
+
+                                <p class="mt-2"><strong>Checklist:</strong></p>
+                                <ul>
+                                    <li>☑️ Cada función tiene un propósito claro</li>
+                                    <li>☑️ Nombres descriptivos (verbos)</li>
+                                    <li>☑️ Parámetros necesarios definidos</li>
+                                    <li>☑️ Valores de retorno donde corresponde</li>
+                                    <li>☑️ Comentarios explicando qué hace cada una</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item">
+                        <button class="accordion-header">
+                            <span>Fase 3: Eventos e Interacción (45-60 min)</span>
+                            <span class="accordion-icon">▼</span>
+                        </button>
+                        <div class="accordion-content">
+                            <div class="accordion-body">
+                                <p>Conecta tus funciones a eventos para hacerlas interactivas:</p>
+
+                                <pre><code>-- Evento de toque
+local zonaRecoleccion = workspace.ZonaRecoleccion
+
+zonaRecoleccion.Touched:Connect(function(otherPart)
+    local humanoid = otherPart.Parent:FindFirstChild("Humanoid")
+    if humanoid then
+        local player = game.Players:GetPlayerFromCharacter(humanoid.Parent)
+        if player then
+            recolectarRecursos(player)
+        end
+    end
+end)
+
+-- Evento de clic
+local botonMejora = workspace.BotonMejora
+local clickDetector = botonMejora.ClickDetector
+
+clickDetector.MouseClick:Connect(function(player)
+    if verificarMejora("Velocidad") then
+        aplicarMejora(player, "Velocidad")
+    end
+end)
+
+-- Loop de generación
+while juegoActivo do
+    generarRecursos()
+    wait(VELOCIDAD_GENERACION)
+end</code></pre>
+
+                                <p class="mt-2"><strong>Checklist:</strong></p>
+                                <ul>
+                                    <li>☑️ Eventos .Touched con verificación de jugador</li>
+                                    <li>☑️ ClickDetectors donde sean necesarios</li>
+                                    <li>☑️ Loops para procesos continuos</li>
+                                    <li>☑️ Debounce donde sea necesario</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item">
+                        <button class="accordion-header">
+                            <span>Fase 4: Lógica y Reglas (30-45 min)</span>
+                            <span class="accordion-icon">▼</span>
+                        </button>
+                        <div class="accordion-content">
+                            <div class="accordion-body">
+                                <p>Implementa las reglas del juego con condicionales:</p>
+
+                                <pre><code>local function intentarComprar(player, item, costo)
+    local dineroJugador = obtenerDinero(player)
+    
+    if dineroJugador >= costo then
+        if not tieneItem(player, item) then
+            -- Compra exitosa
+            restarDinero(player, costo)
+            darItem(player, item)
+            print("Compra exitosa!")
+            return true
+        else
+            print("Ya tienes este item")
+            return false
+        end
+    else
+        local faltante = costo - dineroJugador
+        print("Te faltan " .. faltante .. " monedas")
+        return false
+    end
+end</code></pre>
+
+                                <p class="mt-2"><strong>Checklist:</strong></p>
+                                <ul>
+                                    <li>☑️ Validaciones para todas las acciones</li>
+                                    <li>☑️ Mensajes de feedback al jugador</li>
+                                    <li>☑️ Manejo de casos especiales</li>
+                                    <li>☑️ Prevención de exploits obvios</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item">
+                        <button class="accordion-header">
+                            <span>Fase 5: Pulido y Feedback (30-45 min)</span>
+                            <span class="accordion-icon">▼</span>
+                        </button>
+                        <div class="accordion-content">
+                            <div class="accordion-body">
+                                <p>Añade elementos que mejoren la experiencia:</p>
+
+                                <h4>Feedback Visual</h4>
+                                <pre><code>-- Cambiar color cuando se activa
+local function indicarActivacion(parte)
+    local colorOriginal = parte.Color
+    parte.Color = Color3.fromRGB(0, 255, 0)
+    wait(0.5)
+    parte.Color = colorOriginal
+end
+
+-- Partículas
+local function crearEfecto(posicion)
+    local particulas = Instance.new("ParticleEmitter")
+    particulas.Parent = posicion
+    particulas.Rate = 50
+    wait(1)
+    particulas:Destroy()
+end</code></pre>
+
+                                <h4 class="mt-3">Feedback Auditivo</h4>
+                                <pre><code>local function reproducirSonido(nombre)
+    local sonido = workspace.Sonidos:FindFirstChild(nombre)
+    if sonido then
+        sonido:Play()
+    end
+end</code></pre>
+
+                                <h4 class="mt-3">UI/Mensajes</h4>
+                                <pre><code>local function mostrarMensaje(player, texto)
+    -- Crear GUI temporal o usar sistema de chat
+    print("[" .. player.Name .. "] " .. texto)
+end</code></pre>
+
+                                <p class="mt-3"><strong>Checklist:</strong></p>
+                                <ul>
+                                    <li>☑️ Feedback visual para cada acción</li>
+                                    <li>☑️ Sonidos en momentos clave (opcional)</li>
+                                    <li>☑️ Mensajes claros al jugador</li>
+                                    <li>☑️ Animaciones o efectos (opcional)</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section data-animate="fadeIn">
+                <h2>✅ Checklist de Verificación Final</h2>
+
+                <div class="card">
+                    <h3>Antes de Marcar como Completado</h3>
+
+                    <div class="grid grid-2">
+                        <div>
+                            <h4>💻 Código</h4>
+                            <ul class="text-secondary">
+                                <li>☑️ Variables bien nombradas y organizadas</li>
+                                <li>☑️ Al menos 5 funciones operativas</li>
+                                <li>☑️ Uso de condicionales apropiado</li>
+                                <li>☑️ Eventos conectados correctamente</li>
+                                <li>☑️ Comentarios explicativos donde sea necesario</li>
+                                <li>☑️ Sin errores en Output</li>
+                            </ul>
+                        </div>
+
+                        <div>
+                            <h4>🎮 Funcionalidad</h4>
+                            <ul class="text-secondary">
+                                <li>☑️ La mecánica funciona como esperado</li>
+                                <li>☑️ Se puede usar repetidamente sin errores</li>
+                                <li>☑️ Feedback claro al jugador</li>
+                                <li>☑️ No hay bugs obvios</li>
+                                <li>☑️ Se probó con múltiples escenarios</li>
+                            </ul>
+                        </div>
+
+                        <div>
+                            <h4>🏗️ Organización</h4>
+                            <ul class="text-secondary">
+                                <li>☑️ Scripts en ubicaciones apropiadas</li>
+                                <li>☑️ Objetos organizados en Models</li>
+                                <li>☑️ Nombres descriptivos en todo</li>
+                                <li>☑️ Estructura lógica del código</li>
+                            </ul>
+                        </div>
+
+                        <div>
+                            <h4>📖 Documentación</h4>
+                            <ul class="text-secondary">
+                                <li>☑️ Comentario al inicio explicando el sistema</li>
+                                <li>☑️ Funciones importantes comentadas</li>
+                                <li>☑️ Constantes explicadas</li>
+                                <li>☑️ TODOs marcados si hay mejoras futuras</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section data-animate="fadeIn">
+                <h2>💡 Ejemplos de Referencia por Género</h2>
+
+                <div class="accordion">
+                    <div class="accordion-item">
+                        <button class="accordion-header">
+                            <span>Ejemplo: Obby Checkpoint System</span>
+                            <span class="accordion-icon">▼</span>
+                        </button>
+                        <div class="accordion-content">
+                            <div class="accordion-body">
+                                <pre><code>-- Sistema de Checkpoints para Obby
+local checkpoints = workspace.Checkpoints:GetChildren()
+local Players = game:GetService("Players")
+
+-- Configuración para cada jugador
+Players.PlayerAdded:Connect(function(player)
+    -- Crear valor para guardar checkpoint actual
+    local checkpointValue = Instance.new("IntValue")
+    checkpointValue.Name = "CurrentCheckpoint"
+    checkpointValue.Value = 1
+    checkpointValue.Parent = player
+    
+    player.CharacterAdded:Connect(function(character)
+        local humanoid = character:WaitForChild("Humanoid")
+        
+        -- Esperar un momento
+        wait(0.5)
+        
+        -- Teleportar al último checkpoint
+        local checkpointNum = player.CurrentCheckpoint.Value
+        if checkpoints[checkpointNum] then
+            character:MoveTo(checkpoints[checkpointNum].Position + Vector3.new(0, 3, 0))
+        end
+    end)
+end)
+
+-- Configurar cada checkpoint
+for i, checkpoint in ipairs(checkpoints) do
+    checkpoint.Touched:Connect(function(otherPart)
+        local humanoid = otherPart.Parent:FindFirstChild("Humanoid")
+        if humanoid then
+            local player = Players:GetPlayerFromCharacter(humanoid.Parent)
+            if player and player.CurrentCheckpoint.Value < i then
+                player.CurrentCheckpoint.Value = i
+                checkpoint.BrickColor = BrickColor.new("Bright green")
+                print(player.Name .. " alcanzó checkpoint " .. i)
+            end
+        end
+    end)
+end</code></pre>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item">
+                        <button class="accordion-header">
+                            <span>Ejemplo: Tycoon Money Generator</span>
+                            <span class="accordion-icon">▼</span>
+                        </button>
+                        <div class="accordion-content">
+                            <div class="accordion-body">
+                                <pre><code>-- Sistema de Generación de Dinero
+local Players = game:GetService("Players")
+
+-- Configuración
+local DINERO_POR_CICLO = 10
+local TIEMPO_GENERACION = 5
+
+-- Crear leaderstats para jugadores
+Players.PlayerAdded:Connect(function(player)
+    local leaderstats = Instance.new("Folder")
+    leaderstats.Name = "leaderstats"
+    leaderstats.Parent = player
+    
+    local dinero = Instance.new("IntValue")
+    dinero.Name = "Dinero"
+    dinero.Value = 0
+    dinero.Parent = leaderstats
+end)
+
+-- Generador de dinero
+local generador = workspace.Generador
+local zonaRecoleccion = workspace.ZonaRecoleccion
+local displayDinero = workspace.DisplayDinero.SurfaceGui.TextLabel
+
+local dineroGenerado = 0
+local generando = true
+
+-- Loop de generación
+spawn(function()
+    while generando do
+        wait(TIEMPO_GENERACION)
+        dineroGenerado = dineroGenerado + DINERO_POR_CICLO
+        displayDinero.Text = "$" .. dineroGenerado
+        generador.BrickColor = BrickColor.new("Bright green")
+        wait(0.3)
+        generador.BrickColor = BrickColor.new("Medium stone grey")
+    end
+end)
+
+-- Recolección
+zonaRecoleccion.Touched:Connect(function(otherPart)
+    local humanoid = otherPart.Parent:FindFirstChild("Humanoid")
+    if humanoid and dineroGenerado > 0 then
+        local player = Players:GetPlayerFromCharacter(humanoid.Parent)
+        if player then
+            player.leaderstats.Dinero.Value = player.leaderstats.Dinero.Value + dineroGenerado
+            print(player.Name .. " recolectó $" .. dineroGenerado)
+            dineroGenerado = 0
+            displayDinero.Text = "$0"
+        end
+    end
+end)</code></pre>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section data-animate="fadeIn">
+                <h2>🎓 Reflexión Final de la Fase 3</h2>
+
+                <div class="card"
+                    style="background: linear-gradient(135deg, rgba(230, 57, 70, 0.1), rgba(69, 123, 157, 0.1));">
+                    <h3>¿Qué has logrado en la Fase 3?</h3>
+
+                    <p>Si has completado este proyecto, ahora sabes:</p>
+                    <ul class="objectives-list">
+                        <li>✅ Programar en Lua desde cero</li>
+                        <li>✅ Usar variables, funciones y condicionales</li>
+                        <li>✅ Trabajar con loops y tables</li>
+                        <li>✅ Conectar eventos para interactividad</li>
+                        <li>✅ Crear mecánicas de juego funcionales</li>
+                        <li>✅ Integrar código con tu mundo 3D</li>
+                    </ul>
+
+                    <div class="alert alert-success mt-3">
+                        🏆 <strong>¡Milestone alcanzado!</strong> Al completar este día, desbloquearás el badge
+                        "Programador" por completar la Fase 3 entera.
+                    </div>
+
+                    <div class="alert alert-info mt-3">
+                        🚀 <strong>Próximos pasos:</strong> En la Fase 4 (Días 13-17) aprenderás mecánicas avanzadas
+                        específicas para diferentes géneros de juegos.
+                    </div>
+                </div>
+            </section>
+
+            <section data-animate="fadeIn">
+                <h2>💡 Tips para el Desarrollo</h2>
+
+                <div class="grid grid-2">
+                    <div class="card">
+                        <h4>Si te atascas</h4>
+                        <ul class="text-secondary">
+                            <li>Divide el problema en partes más pequeñas</li>
+                            <li>Usa print() para ver qué está pasando</li>
+                            <li>Lee los mensajes de error completos</li>
+                            <li>Prueba una función a la vez</li>
+                            <li>Busca en la documentación de Roblox</li>
+                        </ul>
+                    </div>
+
+                    <div class="card">
+                        <h4>Mejores Prácticas</h4>
+                        <ul class="text-secondary">
+                            <li>Guarda frecuentemente (Ctrl + S)</li>
+                            <li>Prueba después de cada cambio</li>
+                            <li>Comenta código complejo</li>
+                            <li>Usa nombres descriptivos</li>
+                            <li>Mantén funciones cortas y enfocadas</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <section data-animate="fadeIn">
+                <h2>📚 Recursos de Ayuda</h2>
+                <div class="grid grid-2">
+                    <a href="https://create.roblox.com/docs" target="_blank" class="card"
+                        style="text-decoration: none;">
+                        <h4>📖 Documentación Roblox</h4>
+                        <p class="text-secondary">Referencia completa de todo Roblox</p>
+                    </a>
+
+                    <a href="https://devforum.roblox.com/" target="_blank" class="card" style="text-decoration: none;">
+                        <h4>💬 DevForum</h4>
+                        <p class="text-secondary">Comunidad de desarrolladores de Roblox</p>
+                    </a>
+                </div>
+            </section>
+
+        </div>
+
+        <div class="day-footer" data-animate="fadeIn">
+            <div class="completion-checkbox" id="completion-checkbox">
+                <input type="checkbox" id="day-complete" onchange="toggleDayCompletion(12)">
+                <label for="day-complete">Marcar día como completado</label>
+            </div>
+
+            <div class="flex gap-2">
+                <a href="dia-11.html" class="btn btn-ghost">
+                    ← Día 11
+                </a>
+                <a href="dia-13.html" class="btn btn-primary">
+                    Día 13: Mecánicas Avanzadas →
+                </a>
+            </div>
+        </div>
+
+    </main>
+
+    <script src="../js/main.js"></script>
+    <script>
+        window.addEventListener('DOMContentLoaded', () => {
+            const checkbox = document.getElementById('day-complete');
+            const container = document.getElementById('completion-checkbox');
+
+            if (ProgressTracker.isDayCompleted(12)) {
+                checkbox.checked = true;
+                container.classList.add('checked');
+            }
+        });
+
+        function toggleDayCompletion(dayNumber) {
+            const checkbox = document.getElementById('day-complete');
+            const container = document.getElementById('completion-checkbox');
+
+            if (checkbox.checked) {
+                ProgressTracker.completeDay(dayNumber);
+                container.classList.add('checked');
+            } else {
+                ProgressTracker.uncompleteDay(dayNumber);
+                container.classList.remove('checked');
+            }
+
+            updateProgressDisplays();
+        }
+    </script>
+</body>
+
+</html>

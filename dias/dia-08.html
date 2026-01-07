@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Día 8: Introducción a Lua - Curso Roblox Game Development">
+    <title>Día 8: Introducción a Lua | Curso Roblox</title>
+
+    <link rel="stylesheet" href="../css/main.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="../css/pages.css">
+
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💻</text></svg>">
+</head>
+
+<body>
+
+    <header class="main-header">
+        <div class="container nav-container">
+            <a href="../index.html" class="logo">
+                <div class="logo-icon">🎮</div>
+                <span>Roblox Dev</span>
+            </a>
+
+            <nav class="main-nav">
+                <ul class="nav-links">
+                    <li><a href="../index.html" class="nav-link">Inicio</a></li>
+                    <li><a href="../dashboard.html" class="nav-link">Dashboard</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <header class="day-header">
+        <div class="container">
+            <nav class="day-nav">
+                <a href="dia-07.html" class="btn btn-ghost" style="color: white;">
+                    ← Día 7
+                </a>
+                <a href="dia-09.html" class="btn btn-outline" style="color: white; border-color: white;">
+                    Día 9 →
+                </a>
+            </nav>
+
+            <h1 class="day-title">Día 8: Introducción a Lua</h1>
+
+            <div class="day-meta">
+                <span class="badge badge-primary" style="background: white; color: var(--primary);">Día 8/21</span>
+                <span class="phase-badge"
+                    style="background: rgba(255,255,255,0.2); color: white; border-color: white;">Fase 3: Programación
+                    Lua</span>
+                <span style="color: rgba(255,255,255,0.9);">⏱️ 60-90 minutos</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="container" style="padding: var(--space-6) var(--space-2);">
+
+        <div class="alert alert-info" data-animate="fadeIn">
+            🎉 <strong>¡Bienvenido a la Fase 3!</strong> Ahora aprenderás programación para dar vida a tu mundo con
+            mecánicas interactivas.
+        </div>
+
+        <div class="day-objectives" data-animate="fadeIn">
+            <h3>🎯 Objetivos de Aprendizaje</h3>
+            <ul class="objectives-list">
+                <li>Entender qué es Lua y por qué se usa en Roblox</li>
+                <li>Crear y ejecutar tu primer Script</li>
+                <li>Comprender la estructura básica de un programa</li>
+                <li>Usar la función print() para mostrar mensajes</li>
+                <li>Comentar tu código apropiadamente</li>
+            </ul>
+        </div>
+
+        <div class="day-content">
+
+            <section data-animate="fadeIn">
+                <h2>💡 ¿Qué es Lua?</h2>
+
+                <div class="card">
+                    <p><strong>Lua</strong> es un lenguaje de programación ligero, rápido y fácil de aprender. Es el
+                        lenguaje que Roblox usa para programar comportamientos y mecánicas en los juegos.</p>
+
+                    <h4 class="mt-3">¿Por qué Lua?</h4>
+                    <div class="grid grid-2">
+                        <div>
+                            <p><strong>✅ Ventajas de Lua:</strong></p>
+                            <ul class="text-secondary">
+                                <li>Fácil de aprender (ideal para principiantes)</li>
+                                <li>Sintaxis simple y clara</li>
+                                <li>Rápido en ejecución</li>
+                                <li>Flexible y poderoso</li>
+                                <li>Integrado nativamente en Roblox</li>
+                            </ul>
+                        </div>
+
+                        <div>
+                            <p><strong>🎮 En Roblox, Lua te permite:</strong></p>
+                            <ul class="text-secondary">
+                                <li>Crear mecánicas de juego</li>
+                                <li>Responder a acciones del jugador</li>
+                                <li>Mover y animar objetos</li>
+                                <li>Crear UI interactivas</li>
+                                <li>Gestionar lógica y datos del juego</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="alert alert-info mt-3">
+                    💡 <strong>No necesitas experiencia previa en programación.</strong> Lua es uno de los mejores
+                    lenguajes para empezar a programar.
+                </div>
+            </section>
+
+            <section data-animate="fadeIn">
+                <h2>📝 Tu Primer Script</h2>
+
+                <div class="card">
+                    <h3>Paso 1: Crear un Script</h3>
+                    <ol class="objectives-list">
+                        <li>Abre tu proyecto de Roblox Studio</li>
+                        <li>En el <strong>Explorer</strong>, busca <strong>ServerScriptService</strong></li>
+                        <li>Haz clic derecho en ServerScriptService → <strong>Insert Object</strong> →
+                            <strong>Script</strong></li>
+                        <li>Se creará un Script con código de ejemplo</li>
+                        <li>Renombra el Script: "MiPrimerScript"</li>
+                    </ol>
+
+                    <div class="alert alert-warning mt-2">
+                        ⚠️ <strong>Importante:</strong> Los Scripts van en <strong>ServerScriptService</strong>, no en
+                        Workspace (por ahora).
+                    </div>
+                </div>
+
+                <div class="card mt-3">
+                    <h3>Paso 2: Borrar el Código de Ejemplo</h3>
+                    <p>Haz doble clic en tu Script para abrirlo. Verás código como:</p>
+                    <pre><code>-- Este es un comentario de ejemplo
+print("Hello world!")</code></pre>
+
+                    <p class="mt-2">Borra todo y empecemos desde cero.</p>
+                </div>
+
+                <div class="card mt-3">
+                    <h3>Paso 3: Escribir tu Primer Código</h3>
+                    <p>Escribe exactamente esto:</p>
+
+                    <pre><code>print("¡Hola, Roblox!")</code></pre>
+
+                    <p class="mt-3"><strong>¿Qué hace este código?</strong></p>
+                    <ul class="objectives-list">
+                        <li><code>print()</code> es una <strong>función</strong> que muestra mensajes</li>
+                        <li>Los mensajes van entre comillas: <code>"texto aquí"</code></li>
+                        <li>El mensaje aparecerá en la <strong>Output</strong> window</li>
+                    </ul>
+                </div>
+
+                <div class="card mt-3">
+                    <h3>Paso 4: Ejecutar el Script</h3>
+                    <ol class="objectives-list">
+                        <li>Guarda el Script (el código se guarda automáticamente)</li>
+                        <li>En Roblox Studio, presiona <strong>Play (F5)</strong></li>
+                        <li>Abre la ventana <strong>Output</strong> (View → Output, o Ctrl + Shift + O)</li>
+                        <li>Deberías ver: <code>¡Hola, Roblox!</code></li>
+                    </ol>
+
+                    <div class="alert alert-success mt-2">
+                        🎉 <strong>¡Felicidades!</strong> Acabas de ejecutar tu primer programa en Lua.
+                    </div>
+                </div>
+            </section>
+
+            <section data-animate="fadeIn">
+                <h2>📤 La Función print()</h2>
+
+                <p>La función <code>print()</code> es tu mejor amiga al programar. Te permite mostrar información para
+                    debugging y ver qué está pasando en tu código.</p>
+
+                <div class="card">
+                    <h3>Ejemplos de print()</h3>
+
+                    <div class="accordion">
+                        <div class="accordion-item">
+                            <button class="accordion-header">
+                                <span>Imprimir Texto</span>
+                                <span class="accordion-icon">▼</span>
+                            </button>
+                            <div class="accordion-content">
+                                <div class="accordion-body">
+                                    <pre><code>print("Hola mundo")
+print("Este es mi juego")
+print("¡Bienvenidos!")</code></pre>
+
+                                    <p class="mt-2"><strong>Output:</strong></p>
+                                    <pre><code>Hola mundo
+Este es mi juego
+¡Bienvenidos!</code></pre>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item">
+                            <button class="accordion-header">
+                                <span>Imprimir Números</span>
+                                <span class="accordion-icon">▼</span>
+                            </button>
+                            <div class="accordion-content">
+                                <div class="accordion-body">
+                                    <pre><code>print(100)
+print(3.14)
+print(-50)</code></pre>
+
+                                    <p class="mt-2">Los números NO van entre comillas.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item">
+                            <button class="accordion-header">
+                                <span>Imprimir Múltiples Valores</span>
+                                <span class="accordion-icon">▼</span>
+                            </button>
+                            <div class="accordion-content">
+                                <div class="accordion-body">
+                                    <pre><code>print("Jugador", 1)
+print("Puntaje:", 100)
+print("Salud", 50, "Velocidad", 16)</code></pre>
+
+                                    <p class="mt-2"><strong>Output:</strong></p>
+                                    <pre><code>Jugador 1
+Puntaje: 100
+Salud 50 Velocidad 16</code></pre>
+
+                                    <p class="mt-2 text-secondary">Separa valores con comas. Print añade espacios
+                                        automáticamente.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item">
+                            <button class="accordion-header">
+                                <span>Operaciones Matemáticas</span>
+                                <span class="accordion-icon">▼</span>
+                            </button>
+                            <div class="accordion-content">
+                                <div class="accordion-body">
+                                    <pre><code>print(10 + 5)    -- Resultado: 15
+print(20 - 8)    -- Resultado: 12
+print(4 * 3)     -- Resultado: 12
+print(10 / 2)    -- Resultado: 5</code></pre>
+
+                                    <p class="mt-2">Lua puede hacer matemáticas y mostrar el resultado directamente.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section data-animate="fadeIn">
+                <h2>💬 Comentarios: Documentando tu Código</h2>
+
+                <p>Los <strong>comentarios</strong> son notas en tu código que Lua ignora. Sirven para explicar qué hace
+                    tu código.</p>
+
+                <div class="card">
+                    <h3>Comentarios de Una Línea</h3>
+                    <p>Usa <code>--</code> para comentarios de una línea:</p>
+
+                    <pre><code>-- Este es un comentario
+print("Hola")  -- Esto imprime un saludo
+
+-- Los comentarios son ignorados por Lua
+-- Puedes escribir lo que quieras aquí</code></pre>
+                </div>
+
+                <div class="card mt-3">
+                    <h3>Comentarios Multilínea</h3>
+                    <p>Para comentarios largos, usa <code>--[[  ]]</code>:</p>
+
+                    <pre><code>--[[
+  Este es un comentario de múltiples líneas.
+  Puedo escribir varias líneas de explicación aquí.
+  Útil para documentar funciones complejas.
+]]
+
+print("Código después del comentario")</code></pre>
+                </div>
+
+                <div class="card mt-3">
+                    <h3>¿Cuándo Usar Comentarios?</h3>
+
+                    <div class="grid grid-2">
+                        <div>
+                            <p><strong>✅ Buenos usos:</strong></p>
+                            <ul class="text-secondary">
+                                <li>Explicar código complejo</li>
+                                <li>Describir para qué sirve una sección</li>
+                                <li>Notas para ti mismo</li>
+                                <li>Desactivar código temporalmente</li>
+                            </ul>
+                        </div>
+
+                        <div>
+                            <p><strong>❌ Evita:</strong></p>
+                            <ul class="text-secondary">
+                                <li>Comentar lo obvio</li>
+                                <li>Comentarios vagos o inútiles</li>
+                                <li>Demasiados comentarios</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="mt-3">
+                        <p><strong>Ejemplo malo:</strong></p>
+                        <pre><code>-- imprime hola
+print("Hola")  -- esto imprime</code></pre>
+
+                        <p class="mt-2"><strong>Ejemplo bueno:</strong></p>
+                        <pre><code>-- Mostrar mensaje de bienvenida al jugador
+print("¡Bienvenido a mi juego!")</code></pre>
+                    </div>
+                </div>
+            </section>
+
+            <section data-animate="fadeIn">
+                <h2>⚙️ Tipos de Scripts en Roblox</h2>
+
+                <p>Roblox tiene 3 tipos de scripts. Por ahora solo usaremos el primero:</p>
+
+                <div class="grid grid-2">
+                    <div class="card">
+                        <h4>📜 Script (Server Script)</h4>
+                        <p class="text-secondary">Corre en el <strong>servidor</strong>. Se ejecuta una vez y todos los
+                            jugadores ven sus efectos.</p>
+
+                        <p class="mt-2"><strong>Ubicación:</strong> ServerScriptService</p>
+                        <p><strong>Uso:</strong> Mecánicas de juego, lógica general</p>
+                        <p><strong>Color:</strong> Icono azul 📜</p>
+                    </div>
+
+                    <div class="card">
+                        <h4>💻 LocalScript</h4>
+                        <p class="text-secondary">Corre en el <strong>cliente</strong> (computadora del jugador). Solo
+                            ese jugador ve sus efectos.</p>
+
+                        <p class="mt-2"><strong>Ubicación:</strong> StarterPlayer, StarterGui</p>
+                        <p><strong>Uso:</strong> UI, efectos visuales locales</p>
+                        <p><strong>Color:</strong> Icono verde 💻</p>
+                    </div>
+
+                    <div class="card">
+                        <h4>⚡ ModuleScript</h4>
+                        <p class="text-secondary">Código reutilizable que otros scripts pueden importar.</p>
+
+                        <p class="mt-2"><strong>Ubicación:</strong> ReplicatedStorage</p>
+                        <p><strong>Uso:</strong> Funciones compartidas, librerías</p>
+                        <p><strong>Color:</strong> Icono morado ⚡</p>
+                    </div>
+
+                    <div class="card">
+                        <h4>📌 ¿Cuál usar?</h4>
+                        <p class="text-secondary">Por ahora, usa siempre <strong>Script</strong> normal.</p>
+
+                        <p class="mt-2">Aprenderás LocalScript y ModuleScript más adelante cuando sean necesarios.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section data-animate="fadeIn">
+                <h2>🔍 La Ventana Output</h2>
+
+                <div class="card">
+                    <p>La ventana <strong>Output</strong> es donde verás todos los mensajes de <code>print()</code> y
+                        errores de tu código.</p>
+
+                    <h4 class="mt-3">Abrir Output</h4>
+                    <ul class="objectives-list">
+                        <li>View menu → Output</li>
+                        <li>O presiona <strong>Ctrl + Shift + O</strong></li>
+                    </ul>
+
+                    <h4 class="mt-3">Tipos de Mensajes en Output</h4>
+                    <div class="grid grid-2">
+                        <div>
+                            <p><strong>Mensajes Normales (Blanco)</strong></p>
+                            <p class="text-secondary">Tus prints normales</p>
+                        </div>
+
+                        <div>
+                            <p><strong>Advertencias (Amarillo)</strong></p>
+                            <p class="text-secondary">Warnings - problemas menores</p>
+                        </div>
+
+                        <div>
+                            <p><strong>Errores (Rojo)</strong></p>
+                            <p class="text-secondary">Tu código tiene un error y no se ejecutó</p>
+                        </div>
+
+                        <div>
+                            <p><strong>Info del Sistema (Azul)</strong></p>
+                            <p class="text-secondary">Mensajes de Roblox Studio</p>
+                        </div>
+                    </div>
+
+                    <div class="alert alert-info mt-3">
+                        💡 <strong>Tip:</strong> Limpia el Output antes de cada prueba con el icono de la escoba 🧹 para
+                        ver solo los mensajes nuevos.
+                    </div>
+                </div>
+            </section>
+
+            <section data-animate="fadeIn">
+                <h2>📝 Ejercicio Práctico del Día</h2>
+
+                <div class="card"
+                    style="background: linear-gradient(135deg, rgba(230, 57, 70, 0.1), rgba(69, 123, 157, 0.1));">
+                    <div class="card-header">
+                        <h3 class="card-title">💻 Experimentos con print()</h3>
+                    </div>
+                    <div class="card-body">
+                        <p>Crea un nuevo Script llamado "ExperimentosLua" y completa estos ejercicios:</p>
+
+                        <h4>Ejercicio 1: Presentación (10 min)</h4>
+                        <p>Escribe código que imprima:</p>
+                        <ol class="objectives-list">
+                            <li>Un mensaje de bienvenida</li>
+                            <li>El nombre de tu juego</li>
+                            <li>Una descripción breve de tu juego</li>
+                            <li>Tu nombre como desarrollador</li>
+                        </ol>
+
+                        <p class="mt-2"><strong>Ejemplo de output esperado:</strong></p>
+                        <pre><code>¡Bienvenido!
+Nombre del juego: Crystal Quest
+Descripción: Un obby espacial con cristales mágicos
+Desarrollador: Tu Nombre</code></pre>
+
+                        <h4 class="mt-4">Ejercicio 2: Matemáticas Básicas (10 min)</h4>
+                        <p>Imprime los resultados de estas operaciones:</p>
+                        <ol class="objectives-list">
+                            <li>100 + 50</li>
+                            <li>200 - 75</li>
+                            <li>15 * 4</li>
+                            <li>100 / 5</li>
+                            <li>10 + 5 * 2 (¿qué resultado da? ¿por qué?)</li>
+                        </ol>
+
+                        <h4 class="mt-4">Ejercicio 3: Comentarios (10 min)</h4>
+                        <p>Añade comentarios a tu código anterior explicando:</p>
+                        <ul class="objectives-list">
+                            <li>Qué hace cada sección</li>
+                            <li>Para qué sirve cada print diferente</li>
+                            <li>Notas sobre por qué elegiste ciertos números</li>
+                        </ul>
+
+                        <h4 class="mt-4">Ejercicio 4: Experimentación Libre (15 min)</h4>
+                        <p>Experimenta e intenta:</p>
+                        <ul class="objectives-list">
+                            <li>Imprimir tu emoji favorito</li>
+                            <li>Hacer una "mini historia" con varios prints</li>
+                            <li>Crear un "ascii art" simple con prints
+                                <pre><code>print("  /\\_/\\  ")
+print(" ( o.o ) ")
+print("  > ^ <  ")</code></pre>
+                            </li>
+                            <li>Probar qué pasa si olvidas las comillas</li>
+                            <li>Probar qué pasa si olvidas el paréntesis de cierre</li>
+                        </ul>
+
+                        <div class="alert alert-warning mt-3">
+                            ⚠️ <strong>Importante:</strong> Es NORMAL que encuentres errores. Los errores son parte del
+                            aprendizaje. Lee los mensajes de error en Output - te dicen qué está mal.
+                        </div>
+
+                        <div class="alert alert-success mt-3">
+                            ✅ <strong>Al terminar</strong>, deberías poder:
+                            <ul>
+                                <li>Crear Scripts sin ayuda</li>
+                                <li>Usar print() con confianza</li>
+                                <li>Añadir comentarios útiles</li>
+                                <li>Leer y entender errores básicos</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section data-animate="fadeIn">
+                <h2>🐛 Errores Comunes y Cómo Solucionarlos</h2>
+
+                <div class="accordion">
+                    <div class="accordion-item">
+                        <button class="accordion-header">
+                            <span>Error: "expected ')' near ..."</span>
+                            <span class="accordion-icon">▼</span>
+                        </button>
+                        <div class="accordion-content">
+                            <div class="accordion-body">
+                                <p><strong>Problema:</strong> Olvidaste cerrar un paréntesis</p>
+
+                                <p class="mt-2"><strong>❌ Incorrecto:</strong></p>
+                                <pre><code>print("Hola"</code></pre>
+
+                                <p class="mt-2"><strong>✅ Correcto:</strong></p>
+                                <pre><code>print("Hola")</code></pre>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item">
+                        <button class="accordion-header">
+                            <span>Error: "unfinished string near ..."</span>
+                            <span class="accordion-icon">▼</span>
+                        </button>
+                        <div class="accordion-content">
+                            <div class="accordion-body">
+                                <p><strong>Problema:</strong> Olvidaste cerrar las comillas</p>
+
+                                <p class="mt-2"><strong>❌ Incorrecto:</strong></p>
+                                <pre><code>print("Hola)</code></pre>
+
+                                <p class="mt-2"><strong>✅ Correcto:</strong></p>
+                                <pre><code>print("Hola")</code></pre>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item">
+                        <button class="accordion-header">
+                            <span>Error: "attempt to call a nil value"</span>
+                            <span class="accordion-icon">▼</span>
+                        </button>
+                        <div class="accordion-content">
+                            <div class="accordion-body">
+                                <p><strong>Problema:</strong> Escribiste mal el nombre de la función</p>
+
+                                <p class="mt-2"><strong>❌ Incorrecto:</strong></p>
+                                <pre><code>prin("Hola")  -- 'prin' no existe</code></pre>
+
+                                <p class="mt-2"><strong>✅ Correcto:</strong></p>
+                                <pre><code>print("Hola")</code></pre>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="alert alert-info mt-3">
+                    💡 <strong>Tip de Debugging:</strong> Lee el mensaje de error completo. Usualmente te dice en qué
+                    línea está el problema y qué espera encontrar.
+                </div>
+            </section>
+
+            <section data-animate="fadeIn">
+                <h2>🎓 Resumen del Día</h2>
+
+                <div class="card">
+                    <h3>Hoy aprendiste:</h3>
+                    <ul class="objectives-list">
+                        <li>✅ Qué es Lua y por qué se usa en Roblox</li>
+                        <li>✅ Cómo crear un Script en ServerScriptService</li>
+                        <li>✅ La función <code>print()</code> para mostrar mensajes</li>
+                        <li>✅ Cómo añadir comentarios con <code>--</code></li>
+                        <li>✅ Los 3 tipos de scripts (Script, LocalScript, ModuleScript)</li>
+                        <li>✅ Cómo usar la ventana Output para ver resultados</li>
+                        <li>✅ Errores comunes y cómo solucionarlos</li>
+                    </ul>
+
+                    <div class="alert alert-success mt-3">
+                        🎉 <strong>¡Gran progreso!</strong> Ahora sabes los fundamentos básicos de Lua. En los próximos
+                        días aprenderás variables, funciones, y mucho más.
+                    </div>
+                </div>
+            </section>
+
+            <section data-animate="fadeIn">
+                <h2>📚 Recursos Adicionales</h2>
+                <div class="grid grid-2">
+                    <a href="https://create.roblox.com/docs/scripting/luau" target="_blank" class="card"
+                        style="text-decoration: none;">
+                        <h4>📖 Lua en Roblox</h4>
+                        <p class="text-secondary">Documentación oficial de Luau (Lua de Roblox)</p>
+                    </a>
+
+                    <a href="https://create.roblox.com/docs/tutorials/scripting/basic-scripting/intro-to-scripting"
+                        target="_blank" class="card" style="text-decoration: none;">
+                        <h4>🎓 Intro to Scripting</h4>
+                        <p class="text-secondary">Tutorial oficial de programación</p>
+                    </a>
+                </div>
+            </section>
+
+        </div>
+
+        <div class="day-footer" data-animate="fadeIn">
+            <div class="completion-checkbox" id="completion-checkbox">
+                <input type="checkbox" id="day-complete" onchange="toggleDayCompletion(8)">
+                <label for="day-complete">Marcar día como completado</label>
+            </div>
+
+            <div class="flex gap-2">
+                <a href="dia-07.html" class="btn btn-ghost">
+                    ← Día 7
+                </a>
+                <a href="dia-09.html" class="btn btn-primary">
+                    Día 9: Variables y Funciones →
+                </a>
+            </div>
+        </div>
+
+    </main>
+
+    <script src="../js/main.js"></script>
+    <script>
+        window.addEventListener('DOMContentLoaded', () => {
+            const checkbox = document.getElementById('day-complete');
+            const container = document.getElementById('completion-checkbox');
+
+            if (ProgressTracker.isDayCompleted(8)) {
+                checkbox.checked = true;
+                container.classList.add('checked');
+            }
+        });
+
+        function toggleDayCompletion(dayNumber) {
+            const checkbox = document.getElementById('day-complete');
+            const container = document.getElementById('completion-checkbox');
+
+            if (checkbox.checked) {
+                ProgressTracker.completeDay(dayNumber);
+                container.classList.add('checked');
+            } else {
+                ProgressTracker.uncompleteDay(dayNumber);
+                container.classList.remove('checked');
+            }
+
+            updateProgressDisplays();
+        }
+    </script>
+</body>
+
+</html>

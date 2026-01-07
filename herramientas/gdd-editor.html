@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Editor interactivo de Game Design Document para tu juego de Roblox. Guarda tu progreso automáticamente.">
+    <title>Editor GDD | Curso Roblox</title>
+
+    <link rel="stylesheet" href="../css/main.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="../css/pages.css">
+
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📝</text></svg>">
+</head>
+
+<body>
+
+    <header class="main-header">
+        <div class="container nav-container">
+            <a href="../index.html" class="logo">
+                <div class="logo-icon">🎮</div>
+                <span>Roblox Dev</span>
+            </a>
+
+            <nav class="main-nav">
+                <ul class="nav-links">
+                    <li><a href="../index.html" class="nav-link">Inicio</a></li>
+                    <li><a href="../dashboard.html" class="nav-link">Mi Progreso</a></li>
+                </ul>
+
+                <div class="nav-actions">
+                    <button onclick="exportGDD('markdown')" class="btn btn-outline btn-sm">
+                        📄 Exportar MD
+                    </button>
+                    <button onclick="saveGDD()" class="btn btn-success btn-sm">
+                        💾 Guardar
+                    </button>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container" style="padding: var(--space-6) var(--space-2); max-width: 1000px;">
+
+        <div class="flex-between mb-4" data-animate="fadeIn">
+            <div>
+                <h1>📝 Editor de Game Design Document</h1>
+                <p class="text-secondary">Crea y edita el documento de diseño de tu juego. Todo se guarda
+                    automáticamente.</p>
+            </div>
+        </div>
+
+        <div class="alert alert-info mb-4" data-animate="fadeIn">
+            💡 <strong>Tip:</strong> Este documento será la guía completa para desarrollo de tu juego. Sé lo más
+            específico posible.
+        </div>
+
+        <!-- Auto-save indicator -->
+        <div id="save-status" style="position: fixed; bottom: 20px; right: 20px; z-index: 1000;"></div>
+
+        <form id="gdd-form" class="flex-col gap-4">
+
+            <!-- Información Básica -->
+            <div class="card" data-animate="fadeIn">
+                <div class="card-header">
+                    <h2 class="card-title">📋 Información Básica</h2>
+                </div>
+                <div class="card-body">
+                    <div class="input-group">
+                        <label class="input-label">Título del Juego *</label>
+                        <input type="text" class="input-field" id="game-title" placeholder="Ej: Adventure Quest"
+                            required>
+                    </div>
+
+                    <div class="input-group">
+                        <label class="input-label">Género *</label>
+                        <select class="select-field" id="game-genre" required>
+                            <option value="">Selecciona un género...</option>
+                            <option value="Obby">Obby</option>
+                            <option value="Tycoon">Tycoon</option>
+                            <option value="Simulator">Simulator</option>
+                            <option value="RPG">RPG</option>
+                            <option value="Adventure">Adventure</option>
+                            <option value="Horror">Horror</option>
+                            <option value="Fighting">Fighting</option>
+                            <option value="Racing">Racing</option>
+                            <option value="Puzzle">Puzzle</option>
+                            <option value="Social">Social</option>
+                            <option value="Otro">Otro</option>
+                        </select>
+                    </div>
+
+                    <div class="input-group">
+                        <label class="input-label">Público Objetivo *</label>
+                        <input type="text" class="input-field" id="target-audience"
+                            placeholder="Ej: Niños de 8-14 años que disfrutan aventuras" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label class="input-label">Elevator Pitch (1-2 oraciones) *</label>
+                        <textarea class="textarea-field" id="elevator-pitch" rows="3"
+                            placeholder="Describe tu juego en pocas palabras..." required></textarea>
+                        <span class="input-helper">Resume tu juego como si tuvieras 30 segundos para venderlo</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Concepto Core -->
+            <div class="card" data-animate="fadeIn">
+                <div class="card-header">
+                    <h2 class="card-title">💡 Concepto Core</h2>
+                </div>
+                <div class="card-body">
+                    <div class="input-group">
+                        <label class="input-label">Mecánica Principal *</label>
+                        <textarea class="textarea-field" id="core-mechanic" rows="4"
+                            placeholder="¿Cuál es la actividad principal que hará el jugador?" required></textarea>
+                        <span class="input-helper">Ej: Saltar entre plataformas, recolectar recursos, combatir
+                            enemigos</span>
+                    </div>
+
+                    <div class="input-group">
+                        <label class="input-label">Loop de Juego *</label>
+                        <textarea class="textarea-field" id="game-loop" rows="4"
+                            placeholder="Describe el ciclo que el jugador repetirá una y otra vez" required></textarea>
+                        <span class="input-helper">Ej: Explorar → Recolectar → Mejorar → Explorar nuevas áreas</span>
+                    </div>
+
+                    <div class="input-group">
+                        <label class="input-label">Qué hace único a tu juego</label>
+                        <textarea class="textarea-field" id="unique-selling-point" rows="3"
+                            placeholder="¿Qué diferencia tu juego de otros similares?"></textarea>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Worldbuilding & Ambientación -->
+            <div class="card" data-animate="fadeIn">
+                <div class="card-header">
+                    <h2 class="card-title">🌍 Worldbuilding & Ambientación</h2>
+                </div>
+                <div class="card-body">
+                    <div class="input-group">
+                        <label class="input-label">Setting / Ambientación *</label>
+                        <textarea class="textarea-field" id="setting" rows="4"
+                            placeholder="¿Dónde se desarrolla tu juego? Describe el mundo/entorno" required></textarea>
+                    </div>
+
+                    <div class="input-group">
+                        <label class="input-label">Historia / Lore (Opcional)</label>
+                        <textarea class="textarea-field" id="story-lore" rows="5"
+                            placeholder="¿Hay alguna historia de fondo? ¿Qué eventos llevaron a este mundo?"></textarea>
+                    </div>
+
+                    <div class="input-group">
+                        <label class="input-label">Estética Visual</label>
+                        <textarea class="textarea-field" id="visual-aesthetic" rows="3"
+                            placeholder="¿Cómo se ve tu juego? (colorido, oscuro, minimalista, realista, etc.)"></textarea>
+                    </div>
+
+                    <div class="input-group">
+                        <label class="input-label">Atmósfera / Tono</label>
+                        <input type="text" class="input-field" id="tone"
+                            placeholder="Ej: Alegre y aventurero, misterioso y tenso">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mecánicas de Juego -->
+            <div class="card" data-animate="fadeIn">
+                <div class="card-header">
+                    <h2 class="card-title">⚙️ Mecánicas de Juego</h2>
+                </div>
+                <div class="card-body">
+                    <div class="input-group">
+                        <label class="input-label">Mecánicas Principales</label>
+                        <textarea class="textarea-field" id="main-mechanics" rows="6"
+                            placeholder="Lista las mecánicas principales:&#10;- Saltar&#10;- Recolectar monedas&#10;- Desbloquear áreas&#10;etc."></textarea>
+                    </div>
+
+                    <div class="input-group">
+                        <label class="input-label">Mecánicas Secundarias</label>
+                        <textarea class="textarea-field" id="secondary-mechanics" rows="4"
+                            placeholder="Mecánicas adicionales o complementarias"></textarea>
+                    </div>
+
+                    <div class="input-group">
+                        <label class="input-label">Controles / Inputs</label>
+                        <textarea class="textarea-field" id="controls" rows="4"
+                            placeholder="¿Cómo controlará el jugador al personaje?&#10;Ej: WASD para moverse, Espacio para saltar, Click para interactuar"></textarea>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Progresión del Jugador -->
+            <div class="card" data-animate="fadeIn">
+                <div class="card-header">
+                    <h2 class="card-title">📈 Progresión del Jugador</h2>
+                </div>
+                <div class="card-body">
+                    <div class="input-group">
+                        <label class="input-label">Sistema de Progresión *</label>
+                        <textarea class="textarea-field" id="progression-system" rows="5"
+                            placeholder="¿Cómo progresa el jugador?&#10;- Niveles&#10;- Experiencia&#10;- Monedas&#10;- Desbloqueos"
+                            required></textarea>
+                    </div>
+
+                    <div class="input-group">
+                        <label class="input-label">Recompensas</label>
+                        <textarea class="textarea-field" id="rewards" rows="4"
+                            placeholder="¿Qué gana el jugador por progresar?"></textarea>
+                    </div>
+
+                    <div class="input-group">
+                        <label class="input-label">Desafío / Dificultad</label>
+                        <textarea class="textarea-field" id="difficulty" rows="3"
+                            placeholder="¿Cómo aumenta la dificultad? ¿Qué hace que sea desafiante?"></textarea>
+                    </div>
+                </div>
+            </div>
+
+            <!-- UI/UX -->
+            <div class="card" data-animate="fadeIn">
+                <div class="card-header">
+                    <h2 class="card-title">🎨 UI/UX</h2>
+                </div>
+                <div class="card-body">
+                    <div class="input-group">
+                        <label class="input-label">Interfaces Necesarias</label>
+                        <textarea class="textarea-field" id="ui-screens" rows="5"
+                            placeholder="Lista las pantallas/interfaces que necesitarás:&#10;- Menú principal&#10;- HUD (vida, monedas, etc.)&#10;- Inventario&#10;- Tienda"></textarea>
+                    </div>
+
+                    <div class="input-group">
+                        <label class="input-label">Información en Pantalla (HUD)</label>
+                        <textarea class="textarea-field" id="hud-info" rows="3"
+                            placeholder="¿Qué información debe ver el jugador constantemente?"></textarea>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Monetización (Roblox) -->
+            <div class="card" data-animate="fadeIn">
+                <div class="card-header">
+                    <h2 class="card-title">💰 Monetización (Roblox)</h2>
+                </div>
+                <div class="card-body">
+                    <div class="input-group">
+                        <label class="input-label">Game Passes</label>
+                        <textarea class="textarea-field" id="game-passes" rows="4"
+                            placeholder="¿Qué game passes ofrecerás?&#10;Ej: Doble velocidad, VIP, Acceso a área exclusiva"></textarea>
+                    </div>
+
+                    <div class="input-group">
+                        <label class="input-label">Developer Products</label>
+                        <textarea class="textarea-field" id="dev-products" rows="4"
+                            placeholder="¿Qué productos consumibles venderás?&#10;Ej: Paquetes de monedas, boosts temporales"></textarea>
+                    </div>
+
+                    <div class="input-group">
+                        <label class="input-label">Estrategia de Monetización</label>
+                        <textarea class="textarea-field" id="monetization-strategy" rows="3"
+                            placeholder="¿Será F2P amigable? ¿Pay to win? Explica tu enfoque"></textarea>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Hoja de Ruta -->
+            <div class="card" data-animate="fadeIn">
+                <div class="card-header">
+                    <h2 class="card-title">🗺️ Hoja de Ruta</h2>
+                </div>
+                <div class="card-body">
+                    <div class="input-group">
+                        <label class="input-label">Versión Mínima Viable (MVP)</label>
+                        <textarea class="textarea-field" id="mvp-features" rows="5"
+                            placeholder="¿Qué features DEBEN estar en la primera versión jugable?"></textarea>
+                    </div>
+
+                    <div class="input-group">
+                        <label class="input-label">Features Futuras</label>
+                        <textarea class="textarea-field" id="future-features" rows="4"
+                            placeholder="¿Qué agregarás después del lanzamiento?"></textarea>
+                    </div>
+
+                    <div class="input-group">
+                        <label class="input-label">Riesgos / Desafíos Técnicos</label>
+                        <textarea class="textarea-field" id="technical-challenges" rows="3"
+                            placeholder="¿Qué podría ser difícil de implementar?"></textarea>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Notas Adicionales -->
+            <div class="card" data-animate="fadeIn">
+                <div class="card-header">
+                    <h2 class="card-title">📌 Notas Adicionales</h2>
+                </div>
+                <div class="card-body">
+                    <div class="input-group">
+                        <label class="input-label">Inspiraciones / Referencias</label>
+                        <textarea class="textarea-field" id="references" rows="3"
+                            placeholder="¿Qué juegos te inspiran? ¿Qué elementos quieres tomar de ellos?"></textarea>
+                    </div>
+
+                    <div class="input-group">
+                        <label class="input-label">Notas Generales</label>
+                        <textarea class="textarea-field" id="general-notes" rows="4"
+                            placeholder="Cualquier otra información relevante..."></textarea>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Actions -->
+            <div class="flex gap-3 mt-4">
+                <button type="button" onclick="saveGDD()" class="btn btn-primary btn-lg">
+                    💾 Guardar GDD
+                </button>
+                <button type="button" onclick="exportGDD('markdown')" class="btn btn-outline btn-lg">
+                    📄 Exportar como Markdown
+                </button>
+                <button type="button" onclick="clearGDD()" class="btn btn-ghost btn-lg">
+                    🗑️ Limpiar Formulario
+                </button>
+            </div>
+
+        </form>
+
+    </main>
+
+    <script src="../js/main.js"></script>
+    <script>
+        const GDD_STORAGE_KEY = 'roblox_gdd_data';
+        let autoSaveTimeout;
+
+        // Load saved GDD on page load
+        window.addEventListener('DOMContentLoaded', () => {
+            loadGDD();
+
+            // Auto-save on input
+            document.getElementById('gdd-form').addEventListener('input', () => {
+                clearTimeout(autoSaveTimeout);
+                showSaveStatus('Guardando...', 'info');
+                autoSaveTimeout = setTimeout(() => {
+                    autoSaveGDD();
+                }, 1000);
+            });
+        });
+
+        // Load GDD from localStorage
+        function loadGDD() {
+            const savedData = StorageManager.get(GDD_STORAGE_KEY);
+            if (savedData) {
+                Object.entries(savedData).forEach(([key, value]) => {
+                    const input = document.getElementById(key);
+                    if (input) {
+                        input.value = value;
+                    }
+                });
+                showSaveStatus('Datos cargados', 'success', 2000);
+            }
+        }
+
+        // Auto-save GDD
+        function autoSaveGDD() {
+            const formData = collectFormData();
+            StorageManager.set(GDD_STORAGE_KEY, formData);
+            showSaveStatus('✓ Guardado', 'success', 2000);
+        }
+
+        // Manual save
+        function saveGDD() {
+            const formData = collectFormData();
+            StorageManager.set(GDD_STORAGE_KEY, formData);
+            ProgressTracker.showNotification('GDD guardado exitosamente', 'success');
+        }
+
+        // Collect all form data
+        function collectFormData() {
+            const form = document.getElementById('gdd-form');
+            const inputs = form.querySelectorAll('input, textarea, select');
+            const data = {};
+
+            inputs.forEach(input => {
+                if (input.id) {
+                    data[input.id] = input.value;
+                }
+            });
+
+            return data;
+        }
+
+        // Export as Markdown
+        function exportGDD(format) {
+            const data = collectFormData();
+
+            if (!data['game-title']) {
+                alert('Por favor, ingresa al menos el título del juego antes de exportar.');
+                return;
+            }
+
+            const markdown = generateMarkdown(data);
+
+            const blob = new Blob([markdown], { type: 'text/markdown' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `GDD-${data['game-title'].replace(/\s+/g, '-')}.md`;
+            a.click();
+            URL.revokeObjectURL(url);
+
+            ProgressTracker.showNotification('GDD exportado exitosamente', 'success');
+        }
+
+        // Generate Markdown from data
+        function generateMarkdown(data) {
+            return `# Game Design Document: ${data['game-title'] || 'Sin título'}
+
+## 📋 Información Básica
+
+- **Título:** ${data['game-title'] || 'N/A'}
+- **Género:** ${data['game-genre'] || 'N/A'}
+- **Público Objetivo:** ${data['target-audience'] || 'N/A'}
+
+### Elevator Pitch
+${data['elevator-pitch'] || 'N/A'}
+
+---
+
+## 💡 Concepto Core
+
+### Mecánica Principal
+${data['core-mechanic'] || 'N/A'}
+
+### Loop de Juego
+${data['game-loop'] || 'N/A'}
+
+### Propuesta Única de Valor
+${data['unique-selling-point'] || 'N/A'}
+
+---
+
+## 🌍 Worldbuilding & Ambientación
+
+### Setting
+${data['setting'] || 'N/A'}
+
+### Historia / Lore
+${data['story-lore'] || 'N/A'}
+
+### Estética Visual
+${data['visual-aesthetic'] || 'N/A'}
+
+### Atmósfera / Tono
+${data['tone'] || 'N/A'}
+
+---
+
+## ⚙️ Mecánicas de Juego
+
+### Mecánicas Principales
+${data['main-mechanics'] || 'N/A'}
+
+### Mecánicas Secundarias
+${data['secondary-mechanics'] || 'N/A'}
+
+### Controles / Inputs
+${data['controls'] || 'N/A'}
+
+---
+
+## 📈 Progresión del Jugador
+
+### Sistema de Progresión
+${data['progression-system'] || 'N/A'}
+
+### Recompensas
+${data['rewards'] || 'N/A'}
+
+### Desafío / Dificultad
+${data['difficulty'] || 'N/A'}
+
+---
+
+## 🎨 UI/UX
+
+### Interfaces Necesarias
+${data['ui-screens'] || 'N/A'}
+
+### HUD (Información en Pantalla)
+${data['hud-info'] || 'N/A'}
+
+---
+
+## 💰 Monetización
+
+### Game Passes
+${data['game-passes'] || 'N/A'}
+
+### Developer Products
+${data['dev-products'] || 'N/A'}
+
+### Estrategia
+${data['monetization-strategy'] || 'N/A'}
+
+---
+
+## 🗺️ Hoja de Ruta
+
+### MVP (Versión Mínima Viable)
+${data['mvp-features'] || 'N/A'}
+
+### Features Futuras
+${data['future-features'] || 'N/A'}
+
+### Riesgos / Desafíos Técnicos
+${data['technical-challenges'] || 'N/A'}
+
+---
+
+## 📌 Notas Adicionales
+
+### Inspiraciones / Referencias
+${data['references'] || 'N/A'}
+
+### Notas Generales
+${data['general-notes'] || 'N/A'}
+
+---
+
+*Documento generado por Curso Roblox Game Development - ${new Date().toLocaleDateString()}*
+`;
+        }
+
+        // Clear form
+        function clearGDD() {
+            if (confirm('¿Estás seguro de que quieres limpiar el formulario? Esta acción no borrará los datos guardados en localStorage.')) {
+                document.getElementById('gdd-form').reset();
+            }
+        }
+
+        // Show save status
+        function showSaveStatus(message, type, duration = null) {
+            const statusEl = document.getElementById('save-status');
+            statusEl.className = `badge badge-${type}`;
+            statusEl.textContent = message;
+            statusEl.style.display = 'block';
+
+            if (duration) {
+                setTimeout(() => {
+                    statusEl.style.display = 'none';
+                }, duration);
+            }
+        }
+    </script>
+</body>
+
+</html>

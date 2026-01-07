@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Día 11: Eventos y Conexiones - Curso Roblox Game Development">
+    <title>Día 11: Eventos y Conexiones | Curso Roblox</title>
+
+    <link rel="stylesheet" href="../css/main.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="../css/pages.css">
+
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
+</head>
+
+<body>
+
+    <header class="main-header">
+        <div class="container nav-container">
+            <a href="../index.html" class="logo">
+                <div class="logo-icon">🎮</div>
+                <span>Roblox Dev</span>
+            </a>
+
+            <nav class="main-nav">
+                <ul class="nav-links">
+                    <li><a href="../index.html" class="nav-link">Inicio</a></li>
+                    <li><a href="../dashboard.html" class="nav-link">Dashboard</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <header class="day-header">
+        <div class="container">
+            <nav class="day-nav">
+                <a href="dia-10.html" class="btn btn-ghost" style="color: white;">
+                    ← Día 10
+                </a>
+                <a href="dia-12.html" class="btn btn-outline" style="color: white; border-color: white;">
+                    Día 12 →
+                </a>
+            </nav>
+
+            <h1 class="day-title">Día 11: Eventos y Conexiones</h1>
+
+            <div class="day-meta">
+                <span class="badge badge-primary" style="background: white; color: var(--primary);">Día 11/21</span>
+                <span class="phase-badge"
+                    style="background: rgba(255,255,255,0.2); color: white; border-color: white;">Fase 3: Programación
+                    Lua</span>
+                <span style="color: rgba(255,255,255,0.9);">⏱️ 90-120 minutos</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="container" style="padding: var(--space-6) var(--space-2);">
+
+        <div class="alert alert-info" data-animate="fadeIn">
+            🎉 <strong>¡Concepto clave!</strong> Los eventos son lo que hace que tu juego sea interactivo. Hoy
+            aprenderás a responder a acciones del jugador y del mundo.
+        </div>
+
+        <div class="day-objectives" data-animate="fadeIn">
+            <h3>🎯 Objetivos de Aprendizaje</h3>
+            <ul class="objectives-list">
+                <li>Entender qué son los eventos y por qué son esenciales</li>
+                <li>Conectar funciones a eventos con :Connect()</li>
+                <li>Responder a toques y colisiones (.Touched)</li>
+                <li>Detectar input del jugador (teclas, clics)</li>
+                <li>Acceder a servicios de Roblox (Players, UserInputService)</li>
+                <li>Crear mecánicas interactivas completas</li>
+            </ul>
+        </div>
+
+        <div class="day-content">
+
+            <section data-animate="fadeIn">
+                <h2>⚡ ¿Qué son los Eventos?</h2>
+
+                <div class="card">
+                    <p>Un <strong>evento</strong> es algo que <strong>sucede</strong> en tu juego. Cuando un evento
+                        ocurre, puedes ejecutar código automáticamente.</p>
+
+                    <div class="grid grid-2 mt-3">
+                        <div>
+                            <p><strong>Ejemplos de Eventos:</strong></p>
+                            <ul class="text-secondary">
+                                <li>Un jugador toca una parte</li>
+                                <li>El jugador presiona una tecla</li>
+                                <li>Un jugador se une al juego</li>
+                                <li>La salud de un jugador cambia</li>
+                                <li>Algo es destruido</li>
+                            </ul>
+                        </div>
+
+                        <div>
+                            <p><strong>Sin Eventos:</strong></p>
+                            <p class="text-secondary">Tu código solo se ejecuta una vez al inicio.</p>
+
+                            <p class="mt-2"><strong>Con Eventos:</strong></p>
+                            <p class="text-secondary">Tu código responde a acciones en tiempo real.</p>
+                        </div>
+                    </div>
+
+                    <div class="alert alert-info mt-3">
+                        💡 Los eventos son la diferencia entre un mundo estático y un juego interactivo.
+                    </div>
+                </div>
+            </section>
+
+            <section data-animate="fadeIn">
+                <h2>🔗 Conectando a Eventos: :Connect()</h2>
+
+                <p>Para ejecutar código cuando ocurre un evento, usas <code>:Connect()</code> con una función.</p>
+
+                <div class="card">
+                    <h3>Sintaxis Básica</h3>
+                    <pre><code>objeto.Evento:Connect(function()
+    -- código que se ejecuta cuando ocurre el evento
+end)</code></pre>
+
+                    <h4 class="mt-3">Ejemplo Simple</h4>
+                    <pre><code>-- Obtener una parte del Workspace
+local miParte = workspace.MiParte
+
+-- Conectar al evento Touched
+miParte.Touched:Connect(function()
+    print("¡Alguien tocó la parte!")
+end)
+
+-- Ahora cada vez que algo toque la parte, imprimirá el mensaje</code></pre>
+                </div>
+            </section>
+
+            <section data-animate="fadeIn">
+                <h2>👆 Evento Touched - Detectar Colisiones</h2>
+
+                <p>El evento <strong>.Touched</strong> se activa cuando algo toca una Part. Es uno de los eventos más
+                    usados.</p>
+
+                <div class="card">
+                    <h3>Tocado Básico</h3>
+                    <pre><code>local parte = workspace.Parte
+
+parte.Touched:Connect(function(otherPart)
+    print("Algo tocó la parte:", ot herPart.Name)
+end)</code></pre>
+
+                    <div class="alert alert-info mt-2">
+                        💡 El evento pasa automáticamente el objeto que tocó como parámetro <code>otherPart</code>.
+                    </div>
+                </div>
+
+                <div class="card mt-3">
+                    <h3>Detectar si es un Jugador</h3>
+                    <p>Muchas veces solo quieres que ocurra algo si un JUGADOR toca:</p>
+
+                    <pre><code>local parte = workspace.Plataforma
+
+parte.Touched:Connect(function(touchedPart)
+    -- Verificar si el objeto que tocó es parte de un personaje
+    local humanoid = touchedPart.Parent:FindFirstChild("Humanoid")
+    
+    if humanoid then
+        -- Es un jugador!
+        print("Un jugador tocó la plataforma")
+        
+        -- Obtener el jugador
+        local character = humanoid.Parent
+        local player = game.Players:GetPlayerFromCharacter(character)
+        
+        if player then
+            print("Nombre del jugador:", player.Name)
+        end
+    end
+end)</code></pre>
+                </div>
+
+                <div class="card mt-3">
+                    <h3>Ejemplos Prácticos con Touched</h3>
+
+                    <div class="accordion">
+                        <div class="accordion-item">
+                            <button class="accordion-header">
+                                <span>Plataforma que da Daño</span>
+                                <span class="accordion-icon">▼</span>
+                            </button>
+                            <div class="accordion-content">
+                                <div class="accordion-body">
+                                    <pre><code>local parteVeneno = workspace.ParteVeneno
+
+parteVeneno.Touched:Connect(function(touchedPart)
+    local humanoid = touchedPart.Parent:FindFirstChild("Humanoid")
+    
+    if humanoid then
+        humanoid.Health = humanoid.Health - 10
+        print("¡Daño recibido! Salud:", humanoid.Health)
+    end
+end)</code></pre>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item">
+                            <button class="accordion-header">
+                                <span>Recolectar Monedas</span>
+                                <span class="accordion-icon">▼</span>
+                            </button>
+                            <div class="accordion-content">
+                                <div class="accordion-body">
+                                    <pre><code>local moneda = workspace.Moneda
+
+moneda.Touched:Connect(function(touchedPart)
+    local humanoid = touchedPart.Parent:FindFirstChild("Humanoid")
+    
+    if humanoid then
+        local player = game.Players:GetPlayerFromCharacter(humanoid.Parent)
+        
+        if player then
+            print(player.Name .. " recogió una moneda!")
+            moneda:Destroy()  -- Eliminar la moneda
+        end
+    end
+end)</code></pre>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item">
+                            <button class="accordion-header">
+                                <span>Checkpoint (Punto de Control)</span>
+                                <span class="accordion-icon">▼</span>
+                            </button>
+                            <div class="accordion-content">
+                                <div class="accordion-body">
+                                    <pre><code>local checkpoint = workspace.Checkpoint
+
+checkpoint.Touched:Connect(function(touchedPart)
+    local humanoid = touchedPart.Parent:FindFirstChild("Humanoid")
+    
+    if humanoid then
+        local player = game.Players:GetPlayerFromCharacter(humanoid.Parent)
+        
+        if player then
+            -- Cambiar el spawn del jugador
+            player.RespawnLocation = checkpoint
+            print("Checkpoint guardado para", player.Name)
+        end
+    end
+end)</code></pre>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section data-animate="fadeIn">
+                <h2>⌨️ Detectar Input del Jugador</h2>
+
+                <p>Para detectar teclas presionadas, usamos <strong>UserInputService</strong>.</p>
+
+                <div class="card">
+                    <h3>Detectar Teclas con UserInputService</h3>
+                    <pre><code>-- Primero obtener el servicio
+local UserInputService = game:GetService("UserInputService")
+
+-- Detectar cuando se presiona una tecla
+UserInputService.InputBegan:Connect(function(input, gameProcessed)
+    -- gameProcessed = true si el input fue usado por UI
+    if gameProcessed then return end
+    
+    if input.KeyCode == Enum.KeyCode.E then
+        print("Presionaste la tecla E")
+    elseif input.KeyCode == Enum.KeyCode.Space then
+        print("Presionaste Espacio")
+    elseif input.KeyCode == Enum.KeyCode.F then
+        print("Presionaste F")
+    end
+end)</code></pre>
+                </div>
+
+                <div class="card mt-3">
+                    <h3>InputEnded - Cuando sueltas una tecla</h3>
+                    <pre><code>UserInputService.InputEnded:Connect(function(input, gameProcessed)
+    if gameProcessed then return end
+    
+    if input.KeyCode == Enum.KeyCode.W then
+        print("Dejaste de presionar W")
+    end
+end)</code></pre>
+                </div>
+
+                <div class="card mt-3">
+                    <h3>Códigos de Teclas Comunes</h3>
+                    <div class="grid grid-2">
+                        <div>
+                            <pre><code>Enum.KeyCode.W
+Enum.KeyCode.A
+Enum.KeyCode.S
+Enum.KeyCode.D
+Enum.KeyCode.Space
+Enum.KeyCode.LeftShift
+Enum.KeyCode.E
+Enum.KeyCode.Q</code></pre>
+                        </div>
+                        <div>
+                            <pre><code>Enum.KeyCode.One
+Enum.KeyCode.Two
+Enum.KeyCode.Return  -- Enter
+Enum.KeyCode.Tab
+Enum.KeyCode.LeftControl
+Enum.KeyCode.F
+Enum.KeyCode.R</code></pre>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card mt-3">
+                    <h3>Ejemplo: Sistema de Sprint</h3>
+                    <pre><code>local Players = game:GetService("Players")
+local UserInputService = game:GetService("UserInputService")
+
+local player = Players.LocalPlayer
+local character = player.Character or player.CharacterAdded:Wait()
+local humanoid = character:WaitForChild("Humanoid")
+
+local velocidadNormal = 16
+local velocidadSprint = 24
+local corriendo = false
+
+UserInputService.InputBegan:Connect(function(input, gameProcessed)
+    if gameProcessed then return end
+    
+    if input.KeyCode == Enum.KeyCode.LeftShift then
+        corriendo = true
+        humanoid.WalkSpeed = velocidadSprint
+        print("¡Sprint activado!")
+    end
+end)
+
+UserInputService.InputEnded:Connect(function(input, gameProcessed)
+    if gameProcessed then return end
+    
+    if input.KeyCode == Enum.KeyCode.LeftShift then
+        corriendo = false
+        humanoid.WalkSpeed = velocidadNormal
+        print("Sprint desactivado")
+    end
+end)</code></pre>
+
+                    <div class="alert alert-warning mt-2">
+                        ⚠️ <strong>Nota:</strong> Este código usa LocalScript. Debes ponerlo en <strong>StarterPlayer →
+                            StarterCharacterScripts</strong>, NO en ServerScriptService.
+                    </div>
+                </div>
+            </section>
+
+            <section data-animate="fadeIn">
+                <h2>👥 Evento PlayerAdded - Detectar Jugadores</h2>
+
+                <p>El servicio <strong>Players</strong> tiene eventos para cuando jugadores se unen o salen.</p>
+
+                <div class="card">
+                    <h3>Detectar cuando se une un jugador</h3>
+                    <pre><code>local Players = game:GetService("Players")
+
+Players.PlayerAdded:Connect(function(player)
+    print(player.Name .. " se unió al juego!")
+    
+    -- Puedes acceder a propiedades del jugador
+    print("UserId:", player.UserId)
+    
+    -- Esperar a que cargue su personaje
+    player.CharacterAdded:Connect(function(character)
+        print("El personaje de " .. player.Name .. " ha spawneado")
+        
+        local humanoid = character:WaitForChild("Humanoid")
+        print("Salud inicial:", humanoid.Health)
+    end)
+end)</code></pre>
+                </div>
+
+                <div class="card mt-3">
+                    <h3>Detectar cuando sale un jugador</h3>
+                    <pre><code>Players.PlayerRemoving:Connect(function(player)
+    print(player.Name .. " salió del juego")
+    -- Aquí puedes guardar datos del jugador
+end)</code></pre>
+                </div>
+
+                <div class="card mt-3">
+                    <h3>Ejemplo: Dar Herramienta al Unirse</h3>
+                    <pre><code>local Players = game:GetService("Players")
+local ServerStorage = game:GetService("ServerStorage")
+
+Players.PlayerAdded:Connect(function(player)
+    player.CharacterAdded:Connect(function(character)
+        -- Esperar a que el personaje esté completo
+        wait(0.1)
+        
+        -- Clonar herramienta y darla al jugador
+        local herramienta = ServerStorage.Espada:Clone()
+        herramienta.Parent = player.Backpack
+        
+        print("Herramienta dada a", player.Name)
+    end)
+end)</code></pre>
+                </div>
+            </section>
+
+            <section data-animate="fadeIn">
+                <h2>🎯 ClickDetector - Hacer Objetos Clicables</h2>
+
+                <p>El <strong>ClickDetector</strong> permite que los jugadores hagan clic en objetos.</p>
+
+                <div class="card">
+                    <h3>Crear un ClickDetector</h3>
+                    <ol class="objectives-list">
+                        <li>Crea una Part en Workspace</li>
+                        <li>Añádele un ClickDetector (Insert Object → ClickDetector)</li>
+                        <li>Crea un Script y usa el evento MouseClick</li>
+                    </ol>
+
+                    <pre class="mt-2"><code>local parte = workspace.ParteCilcable
+local clickDetector = parte.ClickDetector
+
+clickDetector.MouseClick:Connect(function(player)
+    print(player.Name .. " hizo clic!")
+end)</code></pre>
+                </div>
+
+                <div class="card mt-3">
+                    <h3>Ejemplos con ClickDetector</h3>
+
+                    <div class="accordion">
+                        <div class="accordion-item">
+                            <button class="accordion-header">
+                                <span>Botón que Abre Puerta</span>
+                                <span class="accordion-icon">▼</span>
+                            </button>
+                            <div class="accordion-content">
+                                <div class="accordion-body">
+                                    <pre><code>local boton = workspace.Boton
+local puerta = workspace.Puerta
+local clickDetector = boton.ClickDetector
+
+local puertaAbierta = false
+
+clickDetector.MouseClick:Connect(function(player)
+    if puertaAbierta then
+        -- Cerrar puerta
+        puerta.Position = puerta.Position + Vector3.new(0, -10, 0)
+        puertaAbierta = false
+        print("Puerta cerrada")
+    else
+        -- Abrir puerta
+        puerta.Position = puerta.Position + Vector3.new(0, 10, 0)
+        puertaAbierta = true
+        print("Puerta abierta")
+    end
+end)</code></pre>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item">
+                            <button class="accordion-header">
+                                <span>Sistema de Curación</span>
+                                <span class="accordion-icon">▼</span>
+                            </button>
+                            <div class="accordion-content">
+                                <div class="accordion-body">
+                                    <pre><code>local botonCurar = workspace.BotonCurar
+local clickDetector = botonCurar.ClickDetector
+
+clickDetector.MouseClick:Connect(function(player)
+    local character = player.Character
+    if character then
+        local humanoid = character:FindFirstChild("Humanoid")
+        if humanoid and humanoid.Health < humanoid.MaxHealth then
+            humanoid.Health = humanoid.MaxHealth
+            print(player.Name .. " ha sido curado!")
+        else
+            print(player.Name .. " ya tiene salud completa")
+        end
+    end
+end)</code></pre>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section data-animate="fadeIn">
+                <h2>🎮 Servicios Importantes de Roblox</h2>
+
+                <div class="grid grid-2">
+                    <div class="card">
+                        <h4>Players</h4>
+                        <pre><code>local Players = game:GetService("Players")</code></pre>
+                        <p class="text-secondary">Gestionar jugadores, detectar cuando se unen/salen</p>
+                    </div>
+
+                    <div class="card">
+                        <h4>UserInputService</h4>
+                        <pre><code>local UIS = game:GetService("UserInputService")</code></pre>
+                        <p class="text-secondary">Detectar input de teclado, mouse</p>
+                    </div>
+
+                    <div class="card">
+                        <h4>ReplicatedStorage</h4>
+                        <pre><code>local RS = game:GetService("ReplicatedStorage")</code></pre>
+                        <p class="text-secondary">Almacenar assets compartidos</p>
+                    </div>
+
+                    <div class="card">
+                        <h4>ServerStorage</h4>
+                        <pre><code>local SS = game:GetService("ServerStorage")</code></pre>
+                        <p class="text-secondary">Almacenar assets solo del servidor</p>
+                    </div>
+                </div>
+            </section>
+
+            <section data-animate="fadeIn">
+                <h2>📝 Ejercicio Práctico del Día</h2>
+
+                <div class="card"
+                    style="background: linear-gradient(135deg, rgba(230, 57, 70, 0.1), rgba(69, 123, 157, 0.1));">
+                    <div class="card-header">
+                        <h3 class="card-title">🎮 Minijuego de Recolección</h3>
+                    </div>
+                    <div class="card-body">
+                        <p>Crea un juego donde los jugadores recolectan monedas y pueden usar power-ups.</p>
+
+                        <h4>Parte 1: Setup Inicial (15 min)</h4>
+                        <ul class="objectives-list">
+                            <li>Crea al menos 10 monedas (Parts) en tu mundo</li>
+                            <li>Crea 2 power-ups diferentes (ej: velocidad, salud)</li>
+                            <li>Añade un botón "Reset Monedas" con ClickDetector</li>
+                        </ul>
+
+                        <h4 class="mt-4">Parte 2: Sistema de Monedas (30 min)</h4>
+                        <p>Crea un Script que:</p>
+                        <ol class="objectives-list">
+                            <li>Detecte cuando un jugador toca una moneda</li>
+                            <li>Incremente un contador (usa leaderstats)</li>
+                            <li>Destruya la moneda al recogerla</li>
+                            <li>Reproduzca un sonido (opcional)</li>
+                        </ol>
+
+                        <pre><code>-- Template de leaderstats
+Players.PlayerAdded:Connect(function(player)
+    local leaderstats = Instance.new("Folder")
+    leaderstats.Name = "leaderstats"
+    leaderstats.Parent = player
+    
+    local monedas = Instance.new("IntValue")
+    monedas.Name = "Monedas"
+    monedas.Value = 0
+    monedas.Parent = leaderstats
+end)</code></pre>
+
+                        <h4 class="mt-4">Parte 3: Power-Ups (30 min)</h4>
+                        <p>Crea power-ups que:</p>
+                        <ul class="objectives-list">
+                            <li><strong>Velocidad:</strong> Aumenta WalkSpeed por 10 segundos</li>
+                            <li><strong>Salud Extra:</strong> Aumenta MaxHealth temporalmente</li>
+                            <li>Se destruyen al ser recogidos</li>
+                            <li>Reaparecen después de 30 segundos</li>
+                        </ul>
+
+                        <h4 class="mt-4">Parte 4: Botón Reset (20 min)</h4>
+                        <p>El botón debe:</p>
+                        <ul class="objectives-list">
+                            <li>Solo funcione si el jugador tiene 10+ monedas</li>
+                            <li>Cueste 10 monedas usarlo</li>
+                            <li>Regenere todas las monedas del mapa</li>
+                            <li>Muestre un mensaje de confirmación</li>
+                        </ul>
+
+                        <h4 class="mt-4">Bonus (15 min)</h4>
+                        <ul class="objectives-list">
+                            <li>Añade una "moneda dorada" que valga 5 monedas normales</li>
+                            <li>Crea un sistema de "combo" (recoger múltiples monedas rápido)</li>
+                            <li>Añade partículas a los power-ups</li>
+                        </ul>
+
+                        <div class="alert alert-success mt-3">
+                            ✅ <strong>Al terminar</strong> deberías tener:
+                            <ul>
+                                <li>Sistema de recolección funcional</li>
+                                <li>Al menos 2 power-ups diferentes</li>
+                                <li>Leaderstats mostrando monedas</li>
+                                <li>Botón interactivo con costo</li>
+                                <li>Todo usando eventos correctamente</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section data-animate="fadeIn">
+                <h2>💡 Tips Importantes</h2>
+
+                <div class="grid grid-2">
+                    <div class="card">
+                        <h4>Eventos</h4>
+                        <ul class="text-secondary">
+                            <li>Usa <code>:Connect()</code> para conectar</li>
+                            <li>Siempre verifica que humanoid existe</li>
+                            <li>Los eventos pueden pasar parámetros</li>
+                            <li>Usa <code>:Disconnect()</code> si necesitas detener un evento</li>
+                        </ul>
+                    </div>
+
+                    <div class="card">
+                        <h4>Input</h4>
+                        <ul class="text-secondary">
+                            <li>UserInputService va en LocalScript</li>
+                            <li>Verifica <code>gameProcessed</code> para evitar conflictos con UI</li>
+                            <li>Usa Enum.KeyCode para teclas</li>
+                            <li>InputBegan = presionar, InputEnded = soltar</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <section data-animate="fadeIn">
+                <h2>🐛 Errores Comunes</h2>
+
+                <div class="accordion">
+                    <div class="accordion-item">
+                        <button class="accordion-header">
+                            <span>Error: "Touched fired multiple times"</span>
+                            <span class="accordion-icon">▼</span>
+                        </button>
+                        <div class="accordion-content">
+                            <div class="accordion-body">
+                                <p><strong>Problema:</strong> Touched se activa muchas veces porque el jugador tiene
+                                    múltiples parts</p>
+
+                                <p class="mt-2"><strong>Solución:</strong> Usa debounce (cooldown)</p>
+                                <pre><code>local debounce = false
+
+parte.Touched:Connect(function(otherPart)
+    if debounce then return end
+    debounce = true
+    
+    -- Tu código aquí
+    
+    wait(1)  -- Cooldown de 1 segundo
+    debounce = false
+end)</code></pre>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section data-animate="fadeIn">
+                <h2>📚 Recursos Adicionales</h2>
+                <div class="grid grid-2">
+                    <a href="https://create.roblox.com/docs/scripting/events" target="_blank" class="card"
+                        style="text-decoration: none;">
+                        <h4>⚡ Eventos en Roblox</h4>
+                        <p class="text-secondary">Documentación oficial sobre eventos</p>
+                    </a>
+
+                    <a href="https://create.roblox.com/docs/reference/engine/classes/UserInputService" target="_blank"
+                        class="card" style="text-decoration: none;">
+                        <h4>⌨️ UserInputService</h4>
+                        <p class="text-secondary">Referencia completa de input</p>
+                    </a>
+                </div>
+            </section>
+
+        </div>
+
+        <div class="day-footer" data-animate="fadeIn">
+            <div class="completion-checkbox" id="completion-checkbox">
+                <input type="checkbox" id="day-complete" onchange="toggleDayCompletion(11)">
+                <label for="day-complete">Marcar día como completado</label>
+            </div>
+
+            <div class="flex gap-2">
+                <a href="dia-10.html" class="btn btn-ghost">
+                    ← Día 10
+                </a>
+                <a href="dia-12.html" class="btn btn-primary">
+                    Día 12: Proyecto Final Fase 3 →
+                </a>
+            </div>
+        </div>
+
+    </main>
+
+    <script src="../js/main.js"></script>
+    <script>
+        window.addEventListener('DOMContentLoaded', () => {
+            const checkbox = document.getElementById('day-complete');
+            const container = document.getElementById('completion-checkbox');
+
+            if (ProgressTracker.isDayCompleted(11)) {
+                checkbox.checked = true;
+                container.classList.add('checked');
+            }
+        });
+
+        function toggleDayCompletion(dayNumber) {
+            const checkbox = document.getElementById('day-complete');
+            const container = document.getElementById('completion-checkbox');
+
+            if (checkbox.checked) {
+                ProgressTracker.completeDay(dayNumber);
+                container.classList.add('checked');
+            } else {
+                ProgressTracker.uncompleteDay(dayNumber);
+                container.classList.remove('checked');
+            }
+
+            updateProgressDisplays();
+        }
+    </script>
+</body>
+
+</html>

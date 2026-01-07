@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Día 3: Game Design Document (GDD) Completo - Curso Roblox Game Development">
+    <title>Día 3: Game Design Document | Curso Roblox</title>
+
+    <link rel="stylesheet" href="../css/main.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="../css/pages.css">
+
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📝</text></svg>">
+</head>
+
+<body>
+
+    <header class="main-header">
+        <div class="container nav-container">
+            <a href="../index.html" class="logo">
+                <div class="logo-icon">🎮</div>
+                <span>Roblox Dev</span>
+            </a>
+
+            <nav class="main-nav">
+                <ul class="nav-links">
+                    <li><a href="../index.html" class="nav-link">Inicio</a></li>
+                    <li><a href="../dashboard.html" class="nav-link">Dashboard</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <header class="day-header">
+        <div class="container">
+            <nav class="day-nav">
+                <a href="dia-02.html" class="btn btn-ghost" style="color: white;">
+                    ← Día 2
+                </a>
+                <a href="../dashboard.html" class="btn btn-outline" style="color: white; border-color: white;">
+                    Dashboard →
+                </a>
+            </nav>
+
+            <h1 class="day-title">Día 3: Game Design Document (GDD) Completo</h1>
+
+            <div class="day-meta">
+                <span class="badge badge-primary" style="background: white; color: var(--primary);">Día 3/21</span>
+                <span class="phase-badge"
+                    style="background: rgba(255,255,255,0.2); color: white; border-color: white;">Fase 1:
+                    Fundamentos</span>
+                <span style="color: rgba(255,255,255,0.9);">⏱️ 90-120 minutos</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="container" style="padding: var(--space-6) var(--space-2);">
+
+        <div class="day-objectives" data-animate="fadeIn">
+            <h3>🎯 Objetivos de Aprendizaje</h3>
+            <ul class="objectives-list">
+                <li>Comprender la estructura y propósito de un Game Design Document</li>
+                <li>Documentar mecánicas core y sistemas de juego</li>
+                <li>Desarrollar worldbuilding y narrativa</li>
+                <li>Planificar progresión y monetización</li>
+                <li>Crear un GDD completo para tu concepto elegido</li>
+            </ul>
+        </div>
+
+        <div class="day-content">
+
+            <section data-animate="fadeIn">
+                <h2>📋 ¿Qué es un Game Design Document?</h2>
+                <p>
+                    Un <strong>Game Design Document (GDD)</strong> es un documento vivo que describe todos los aspectos
+                    de tu juego. Es la <strong>biblia de tu proyecto</strong> - tu guía de referencia durante todo el
+                    desarrollo.
+                </p>
+
+                <div class="alert alert-info">
+                    💡 <strong>Un GDD no se escribe una vez y se olvida.</strong> Se actualiza constantemente a medida
+                    que el juego evoluciona.
+                </div>
+
+                <h3>¿Por qué necesitas un GDD?</h3>
+                <div class="grid grid-2">
+                    <div class="card">
+                        <h4>📌 Claridad</h4>
+                        <p class="text-secondary">Tienes una visión clara de qué construir y por qué</p>
+                    </div>
+
+                    <div class="card">
+                        <h4>🎯 Enfoque</h4>
+                        <p class="text-secondary">Evita "feature creep" (agregar features sin control)</p>
+                    </div>
+
+                    <div class="card">
+                        <h4>📝 Documentación</h4>
+                        <p class="text-secondary">Si trabajas en equipo, todos están alineados</p>
+                    </div>
+
+                    <div class="card">
+                        <h4>🗺️ Hoja de Ruta</h4>
+                        <p class="text-secondary">Sabes qué implementar primero y qué después</p>
+                    </div>
+                </div>
+            </section>
+
+            <section data-animate="fadeIn">
+                <h2>📚 Estructura de un GDD</h2>
+                <p>Un GDD completo incluye las siguientes secciones:</p>
+
+                <div class="accordion">
+                    <div class="accordion-item">
+                        <button class="accordion-header">
+                            <span>1️⃣ Información Básica</span>
+                            <span class="accordion-icon">▼</span>
+                        </button>
+                        <div class="accordion-content">
+                            <div class="accordion-body">
+                                <ul>
+                                    <li>Título del juego</li>
+                                    <li>Género</li>
+                                    <li>Público objetivo</li>
+                                    <li>Elevator pitch (resumen ejecutivo)</li>
+                                    <li>Plataforma (Roblox)</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item">
+                        <button class="accordion-header">
+                            <span>2️⃣ Concepto Core</span>
+                            <span class="accordion-icon">▼</span>
+                        </button>
+                        <div class="accordion-content">
+                            <div class="accordion-body">
+                                <ul>
+                                    <li>Mecánica principal</li>
+                                    <li>Loop de juego (qué hace el jugador repetidamente)</li>
+                                    <li>Propuesta única de valor (qué lo hace diferente)</li>
+                                </ul>
+                                <div class="alert alert-info mt-2">
+                                    Ejemplo: "El jugador salta entre plataformas (mecánica) para recolectar cristales
+                                    (loop), con gravedad cambiante cada nivel (único)"
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item">
+                        <button class="accordion-header">
+                            <span>3️⃣ Worldbuilding & Ambientación</span>
+                            <span class="accordion-icon">▼</span>
+                        </button>
+                        <div class="accordion-content">
+                            <div class="accordion-body">
+                                <ul>
+                                    <li>Setting / Dónde ocurre el juego</li>
+                                    <li>Historia / Lore (opcional pero recomendado)</li>
+                                    <li>Estética visual (colorido, oscuro, realista, cartoon)</li>
+                                    <li>Atmósfera / Tono (alegre, tenso, misterioso)</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item">
+                        <button class="accordion-header">
+                            <span>4️⃣ Mecánicas de Juego</span>
+                            <span class="accordion-icon">▼</span>
+                        </button>
+                        <div class="accordion-content">
+                            <div class="accordion-body">
+                                <ul>
+                                    <li><strong>Mecánicas principales:</strong> Las actividades core</li>
+                                    <li><strong>Mecánicas secundarias:</strong> Features adicionales</li>
+                                    <li><strong>Controles:</strong> Cómo el jugador interactúa</li>
+                                    <li><strong>Reglas:</strong> Qué puede y no puede hacer</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item">
+                        <button class="accordion-header">
+                            <span>5️⃣ Progresión del Jugador</span>
+                            <span class="accordion-icon">▼</span>
+                        </button>
+                        <div class="accordion-content">
+                            <div class="accordion-body">
+                                <ul>
+                                    <li>Sistema de progresión (niveles, XP, monedas)</li>
+                                    <li>Recompensas</li>
+                                    <li>Curva de dificultad</li>
+                                    <li>Motivadores (¿Por qué el jugador sigue jugando?)</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item">
+                        <button class="accordion-header">
+                            <span>6️⃣ UI/UX</span>
+                            <span class="accordion-icon">▼</span>
+                        </button>
+                        <div class="accordion-content">
+                            <div class="accordion-body">
+                                <ul>
+                                    <li>Interfaces necesarias (menú, HUD, inventario, tienda)</li>
+                                    <li>Información en pantalla (vida, monedas, tiempo)</li>
+                                    <li>Flujo de navegación</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item">
+                        <button class="accordion-header">
+                            <span>7️⃣ Monetización (Roblox)</span>
+                            <span class="accordion-icon">▼</span>
+                        </button>
+                        <div class="accordion-content">
+                            <div class="accordion-body">
+                                <ul>
+                                    <li><strong>Game Passes:</strong> Compras permanentes (VIP, doble velocidad)</li>
+                                    <li><strong>Developer Products:</strong> Consumibles (paquetes de monedas, boosts)
+                                    </li>
+                                    <li><strong>Estrategia:</strong> ¿Será F2P amigable? ¿Cómo balanceas monetización
+                                        con diversión?</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item">
+                        <button class="accordion-header">
+                            <span>8️⃣ Hoja de Ruta</span>
+                            <span class="accordion-icon">▼</span>
+                        </button>
+                        <div class="accordion-content">
+                            <div class="accordion-body">
+                                <ul>
+                                    <li><strong>MVP (Minimum Viable Product):</strong> Features mínimas para lanzar</li>
+                                    <li><strong>Features Futuras:</strong> Qué agregarás post-lanzamiento</li>
+                                    <li><strong>Riesgos Técnicos:</strong> Qué podría ser difícil de implementar</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section data-animate="fadeIn">
+                <h2>💡 Tips para Escribir un Buen GDD</h2>
+
+                <div class="grid grid-2">
+                    <div class="card">
+                        <h4>✅ SÉ ESPECÍFICO</h4>
+                        <p class="text-secondary"><strong>Malo:</strong> "El jugador puede saltar"</p>
+                        <p class="text-secondary"><strong>Bueno:</strong> "El jugador salta presionando Espacio. La
+                            altura del salto es 10 studs, con gravedad de 196.0"</p>
+                    </div>
+
+                    <div class="card">
+                        <h4>✅ USA EJEMPLOS</h4>
+                        <p class="text-secondary">No solo digas "sistema de niveles", describe cómo funciona</p>
+                        <p class="text-secondary">"Nivel 1: 10 plataformas, Nivel 2: 15 plataformas + obstáculos
+                            móviles"</p>
+                    </div>
+
+                    <div class="card">
+                        <h4>✅ PRIORIZA</h4>
+                        <p class="text-secondary">Marca features como:</p>
+                        <ul class="text-secondary">
+                            <li>🔴 Crítico (MVP)</li>
+                            <li>🟡 Importante</li>
+                            <li>🟢 Nice-to-have</li>
+                        </ul>
+                    </div>
+
+                    <div class="card">
+                        <h4>✅ MANTÉN ACTUALIZADO</h4>
+                        <p class="text-secondary">El GDD evoluciona con tu juego. No es estático.</p>
+                        <p class="text-secondary">Actualízalo cuando cambies algo significativo</p>
+                    </div>
+                </div>
+            </section>
+
+            <section data-animate="fadeIn">
+                <h2>📝 Ejercicio del Día</h2>
+
+                <div class="card"
+                    style="background: linear-gradient(135deg, rgba(230, 57, 70, 0.1), rgba(69, 123, 157, 0.1));">
+                    <div class="card-header">
+                        <h3 class="card-title">📋 Completa tu GDD</h3>
+                    </div>
+                    <div class="card-body">
+                        <p>
+                            Hoy crearás el <strong>Game Design Document completo</strong> para el concepto que elegiste
+                            en el Día 2.
+                        </p>
+
+                        <h4>Instrucciones:</h4>
+                        <ol class="objectives-list">
+                            <li>Abre el <strong>Editor GDD</strong></li>
+                            <li>Completa TODAS las secciones del formulario</li>
+                            <li>Sé lo más específico posible - no dejes campos vacíos</li>
+                            <li>El GDD se guarda automáticamente</li>
+                            <li>Al terminar, exporta tu GDD como Markdown</li>
+                        </ol>
+
+                        <div class="alert alert-warning mt-3">
+                            ⏰ <strong>Este ejercicio toma tiempo:</strong> Dedica al menos 90 minutos. No te apresures -
+                            un buen GDD es la base de todo tu proyecto.
+                        </div>
+
+                        <div class="mt-4">
+                            <a href="../herramientas/gdd-editor.html" class="btn btn-primary btn-lg">
+                                📝 Abrir Editor GDD
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section data-animate="fadeIn">
+                <h2>🎓 Checklist de Completitud</h2>
+                <p>Antes de marcar este día como completado, asegúrate de haber:</p>
+
+                <div class="card">
+                    <div class="flex-col gap-2">
+                        <label class="flex gap-2" style="align-items: center;">
+                            <input type="checkbox" id="check1">
+                            <span>Completado la sección de Información Básica</span>
+                        </label>
+                        <label class="flex gap-2" style="align-items: center;">
+                            <input type="checkbox" id="check2">
+                            <span>Definido claramente el Concepto Core</span>
+                        </label>
+                        <label class="flex gap-2" style="align-items: center;">
+                            <input type="checkbox" id="check3">
+                            <span>Descrito el Worldbuilding y Ambientación</span>
+                        </label>
+                        <label class="flex gap-2" style="align-items: center;">
+                            <input type="checkbox" id="check4">
+                            <span>Documentado todas las Mecánicas (principales y secundarias)</span>
+                        </label>
+                        <label class="flex gap-2" style="align-items: center;">
+                            <input type="checkbox" id="check5">
+                            <span>Planificado la Progresión del Jugador</span>
+                        </label>
+                        <label class="flex gap-2" style="align-items: center;">
+                            <input type="checkbox" id="check6">
+                            <span>Delineado las interfaces UI/UX necesarias</span>
+                        </label>
+                        <label class="flex gap-2" style="align-items: center;">
+                            <input type="checkbox" id="check7">
+                            <span>Definido estrategia de Monetización</span>
+                        </label>
+                        <label class="flex gap-2" style="align-items: center;">
+                            <input type="checkbox" id="check8">
+                            <span>Creado Hoja de Ruta (MVP + Features Futuras)</span>
+                        </label>
+                        <label class="flex gap-2" style="align-items: center;">
+                            <input type="checkbox" id="check9">
+                            <span>Exportado el GDD como Markdown</span>
+                        </label>
+                    </div>
+                </div>
+            </section>
+
+            <section data-animate="fadeIn">
+                <h2>🎉 ¡Felicidades por completar la Fase 1!</h2>
+                <p>
+                    Con tu GDD completo, has terminado la <strong>Fase 1: Fundamentos Teóricos</strong>.
+                    Ahora tienes una base sólida para comenzar a construir tu juego en Roblox Studio.
+                </p>
+
+                <div class="alert alert-info">
+                    📌 <strong>Próximos pasos:</strong> En la Fase 2 aprenderás a usar Roblox Studio y comenzarás a
+                    construir el mundo de tu juego basado en tu GDD.
+                </div>
+            </section>
+
+        </div>
+
+        <div class="day-footer" data-animate="fadeIn">
+            <div class="completion-checkbox" id="completion-checkbox">
+                <input type="checkbox" id="day-complete" onchange="toggleDayCompletion(3)">
+                <label for="day-complete">Marcar día como completado</label>
+            </div>
+
+            <div class="flex gap-2">
+                <a href="dia-02.html" class="btn btn-ghost">
+                    ← Día 2
+                </a>
+                <a href="../dashboard.html" class="btn btn-primary">
+                    Volver al Dashboard →
+                </a>
+            </div>
+        </div>
+
+    </main>
+
+    <script src="../js/main.js"></script>
+    <script>
+        window.addEventListener('DOMContentLoaded', () => {
+            const checkbox = document.getElementById('day-complete');
+            const container = document.getElementById('completion-checkbox');
+
+            if (ProgressTracker.isDayCompleted(3)) {
+                checkbox.checked = true;
+                container.classList.add('checked');
+            }
+        });
+
+        function toggleDayCompletion(dayNumber) {
+            const checkbox = document.getElementById('day-complete');
+            const container = document.getElementById('completion-checkbox');
+
+            if (checkbox.checked) {
+                ProgressTracker.completeDay(dayNumber);
+                container.classList.add('checked');
+            } else {
+                ProgressTracker.uncompleteDay(dayNumber);
+                container.classList.remove('checked');
+            }
+
+            updateProgressDisplays();
+        }
+    </script>
+</body>
+
+</html>

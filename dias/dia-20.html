@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Día 20: Publicación en Roblox - Curso Roblox Game Development">
+    <title>Día 20: Publicación en Roblox | Curso Roblox</title>
+
+    <link rel="stylesheet" href="../css/main.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="../css/pages.css">
+
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌐</text></svg>">
+</head>
+
+<body>
+
+    <header class="main-header">
+        <div class="container nav-container">
+            <a href="../index.html" class="logo">
+                <div class="logo-icon">🎮</div>
+                <span>Roblox Dev</span>
+            </a>
+
+            <nav class="main-nav">
+                <ul class="nav-links">
+                    <li><a href="../index.html" class="nav-link">Inicio</a></li>
+                    <li><a href="../dashboard.html" class="nav-link">Dashboard</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <header class="day-header">
+        <div class="container">
+            <nav class="day-nav">
+                <a href="dia-19.html" class="btn btn-ghost" style="color: white;">
+                    ← Día 19
+                </a>
+                <a href="dia-21.html" class="btn btn-outline" style="color: white; border-color: white;">
+                    Día 21 →
+                </a>
+            </nav>
+
+            <h1 class="day-title">Día 20: Publicación en Roblox</h1>
+
+            <div class="day-meta">
+                <span class="badge badge-primary" style="background: white; color: var(--primary);">Día 20/21</span>
+                <span class="phase-badge"
+                    style="background: rgba(255,255,255,0.2); color: white; border-color: white;">Fase 5: Pulido y
+                    Publicación</span>
+                <span style="color: rgba(255,255,255,0.9);">⏱️ 45-60 minutos</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="container" style="padding: var(--space-6) var(--space-2);">
+
+        <div class="alert alert-info" data-animate="fadeIn">
+            🌐 <strong>¡El momento ha llegado!</strong> Hoy publicarás tu juego para que el mundo entero pueda jugarlo.
+        </div>
+
+        <div class="day-objectives" data-animate="fadeIn">
+            <h3>🎯 Objetivos de Aprendizaje</h3>
+            <ul class="objectives-list">
+                <li>Publicar tu juego en la plataforma Roblox</li>
+                <li>Configurar descripción, iconos y thumbnails</li>
+                <li>Establecer configuración de acceso y monetización</li>
+                <li>Promocionar tu juego efectivamente</li>
+                <li>Entender analytics y métricas</li>
+            </ul>
+        </div>
+
+        <div class="day-content">
+
+            <section data-animate="fadeIn">
+                <h2>📤 Proceso de Publicación</h2>
+
+                <div class="card">
+                    <h3>Paso 1: Publicar a Roblox</h3>
+                    <ol class="objectives-list">
+                        <li>En Roblox Studio, ve a <strong>File → Publish to Roblox</strong></li>
+                        <li>Dale un nombre descriptivo a tu juego</li>
+                        <li>Elige "Create new game" (o actualiza si ya existe)</li>
+                        <li>Selecciona el género apropiado</li>
+                        <li>Haz clic en <strong>Create/Update</strong></li>
+                    </ol>
+
+                    <div class="alert alert-success mt-3">
+                        ✅ ¡Tu juego ya está en Roblox! Ahora vamos a configurarlo.
+                    </div>
+                </div>
+            </section>
+
+            <section data-animate="fadeIn">
+                <h2>⚙️ Configuración del Juego</h2>
+
+                <div class="accordion">
+                    <div class="accordion-item">
+                        <button class="accordion-header">
+                            <span>1. Información Básica</span>
+                            <span class="accordion-icon">▼</span>
+                        </button>
+                        <div class="accordion-content">
+                            <div class="accordion-body">
+                                <p>En <strong>Create → Games → Configure</strong>:</p>
+
+                                <h4>Nombre del Juego</h4>
+                                <ul>
+                                    <li>Corto y memorable</li>
+                                    <li>Describe el juego claramente</li>
+                                    <li>Sin caracteres especiales excesivos</li>
+                                </ul>
+
+                                <h4 class="mt-3">Descripción</h4>
+                                <ul>
+                                    <li>Primera línea: Hook atractivo</li>
+                                    <li>Explica qué hace el juego único</li>
+                                    <li>Lista features principales</li>
+                                    <li>Menciona actualizaciones planeadas</li>
+                                    <li>Añade emojis para visual appeal</li>
+                                </ul>
+
+                                <p class="mt-2"><strong>Ejemplo:</strong></p>
+                                <pre><code>🏃 ¡Escapa del Volcán! 🌋
+
+Corre, salta y esquiva obstáculos mientras
+la lava te persigue en este emocionante obby.
+
+✨ FEATURES:
+• 50+ Niveles únicos
+• Power-ups especiales
+• Leaderboards globales
+• ¡Más contenido próximamente!
+
+¿Puedes escapar? 🔥</code></pre>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item">
+                        <button class="accordion-header">
+                            <span>2. Icono y Thumbnails</span>
+                            <span class="accordion-icon">▼</span>
+                        </button>
+                        <div class="accordion-content">
+                            <div class="accordion-body">
+                                <h4>Icono del Juego (512x512)</h4>
+                                <ul>
+                                    <li>Representa tu juego claramente</li>
+                                    <li>Visible en tamaño pequeño</li>
+                                    <li>Colores llamativos</li>
+                                    <li>Sin texto pequeño (no se lee)</li>
+                                </ul>
+
+                                <h4 class="mt-3">Thumbnails (1920x1080)</h4>
+                                <p>Puedes subir hasta 10. Usa al menos 3:</p>
+                                <ul>
+                                    <li><strong>Thumbnail 1:</strong> Gameplay principal</li>
+                                    <li><strong>Thumbnail 2:</strong> Features destacadas</li>
+                                    <li><strong>Thumbnail 3:</strong> Personajes o mundo</li>
+                                </ul>
+
+                                <div class="alert alert-info mt-2">
+                                    💡 <strong>Tip:</strong> Usa screenshots desde Studio (presiona PrtScn) en los
+                                    mejores ángulos.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item">
+                        <button class="accordion-header">
+                            <span>3. Configuración de Acceso</span>
+                            <span class="accordion-icon">▼</span>
+                        </button>
+                        <div class="accordion-content">
+                            <div class="accordion-body">
+                                <p>En <strong>Configure → Access</strong>:</p>
+
+                                <h4>Opciones de Privacidad</h4>
+                                <ul>
+                                    <li><strong>Public:</strong> Cualquiera puede jugar (recomendado para lanzamiento)
+                                    </li>
+                                    <li><strong>Friends:</strong> Solo tus amigos</li>
+                                    <li><strong>Private:</strong> Solo tú y personas que añadas</li>
+                                </ul>
+
+                                <h4 class="mt-3">Configuración de Jugadores</h4>
+                                <ul>
+                                    <li><strong>Max Players:</strong> 10-20 para juegos pequeños</li>
+                                    <li><strong>Allowed Gear:</strong> Generalmente ninguno</li>
+                                    <li><strong>Enable Studio Access to APIs:</strong> ON (para DataStore)</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item">
+                        <button class="accordion-header">
+                            <span>4. Monetización (Opcional)</span>
+                            <span class="accordion-icon">▼</span>
+                        </button>
+                        <div class="accordion-content">
+                            <div class="accordion-body">
+                                <h4>Game Passes</h4>
+                                <p>Items/ventajas que se compran una vez:</p>
+                                <ul>
+                                    <li>VIP Access</li>
+                                    <li>Doble XP/Dinero</li>
+                                    <li>Items exclusivos</li>
+                                    <li>Skin especial</li>
+                                </ul>
+
+                                <h4 class="mt-3">Developer Products</h4>
+                                <p>Items que se pueden comprar múltiples veces:</p>
+                                <ul>
+                                    <li>Revives/vidas extra</li>
+                                    <li>Monedas/gems</li>
+                                    <li>Boosts temporales</li>
+                                </ul>
+
+                                <div class="alert alert-warning mt-2">
+                                    ⚠️ <strong>Importante:</strong> No hagas el juego "pay to win". La monetización debe
+                                    ser opcional.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section data-animate="fadeIn">
+                <h2>📈 Promoción y Marketing</h2>
+
+                <div class="grid grid-2">
+                    <div class="card">
+                        <h3>En Roblox</h3>
+                        <ul class="text-secondary">
+                            <li>Paga Robux por "Sponsors" (ads)</li>
+                            <li>Únete a grupos relacionados</li>
+                            <li>Comparte en tu perfil</li>
+                            <li>Pide a amigos que inviten gente</li>
+                        </ul>
+                    </div>
+
+                    <div class="card">
+                        <h3>Fuera de Roblox</h3>
+                        <ul class="text-secondary">
+                            <li>Comparte en redes sociales</li>
+                            <li>YouTube/TikTok gameplay</li>
+                            <li>DevForum showcase</li>
+                            <li>Discord communities</li>
+                        </ul>
+                    </div>
+
+                    <div class="card">
+                        <h3>SEO en Roblox</h3>
+                        <ul class="text-secondary">
+                            <li>Título con keywords populares</li>
+                            <li>Descripción con términos buscados</li>
+                            <li>Tags relevantes</li>
+                            <li>Thumbnail llamativo</li>
+                        </ul>
+                    </div>
+
+                    <div class="card">
+                        <h3>Actualizaciones</h3>
+                        <ul class="text-secondary">
+                            <li>Actualiza semanalmente</li>
+                            <li>Anuncia cambios en descripción</li>
+                            <li>Escucha feedback de players</li>
+                            <li>Arregla bugs rápidamente</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <section data-animate="fadeIn">
+                <h2>📊 Analytics y Métricas</h2>
+
+                <div class="card">
+                    <h3>Dashboard de Creator</h3>
+                    <p>En <strong>Create → Games → Analytics</strong> puedes ver:</p>
+
+                    <div class="grid grid-2 mt-3">
+                        <div>
+                            <h4>Visitas</h4>
+                            <p class="text-secondary">Total de veces que entraron al juego</p>
+                        </div>
+
+                        <div>
+                            <h4>Concurrent Players</h4>
+                            <p class="text-secondary">Jugadores activos simultáneamente</p>
+                        </div>
+
+                        <div>
+                            <h4>Average Session</h4>
+                            <p class="text-secondary">Tiempo promedio de juego</p>
+                        </div>
+
+                        <div>
+                            <h4>Retention Rate</h4>
+                            <p class="text-secondary">% de jugadores que regresan</p>
+                        </div>
+                    </div>
+
+                    <div class="alert alert-info mt-3">
+                        💡 Revisa analytics semanalmente para ver qué funciona y qué mejorar.
+                    </div>
+                </div>
+            </section>
+
+            <section data-animate="fadeIn">
+                <h2>📝 Checklist Pre-Lanzamiento</h2>
+
+                <div class="card">
+                    <h3>Verifica TODO antes de hacer público:</h3>
+
+                    <div class="grid grid-2">
+                        <div>
+                            <h4>✅ Técnico</h4>
+                            <ul class="text-secondary">
+                                <li>☑️ Sin errores en Output</li>
+                                <li>☑️ DataStore funcionando</li>
+                                <li>☑️ Testing en PC y móvil</li>
+                                <li>☑️ FPS aceptable</li>
+                                <li>☑️ Sin exploits obvios</li>
+                            </ul>
+                        </div>
+
+                        <div>
+                            <h4>✅ Contenido</h4>
+                            <ul class="text-secondary">
+                                <li>☑️ Tutorial/instrucciones claras</li>
+                                <li>☑️ Al menos 15 min de contenido</li>
+                                <li>☑️ Loop de juego completo</li>
+                                <li>☑️ Objetivo claro</li>
+                            </ul>
+                        </div>
+
+                        <div>
+                            <h4>✅ Marketing</h4>
+                            <ul class="text-secondary">
+                                <li>☑️ Nombre atractivo</li>
+                                <li>☑️ Descripción completa</li>
+                                <li>☑️ Icono de calidad</li>
+                                <li>☑️ 3+ thumbnails buenos</li>
+                                <li>☑️ Tags apropiados</li>
+                            </ul>
+                        </div>
+
+                        <div>
+                            <h4>✅ Configuración</h4>
+                            <ul class="text-secondary">
+                                <li>☑️ Acceso en "Public"</li>
+                                <li>☑️ Max players configurado</li>
+                                <li>☑️ Género correcto</li>
+                                <li>☑️ API access habilitado</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section data-animate="fadeIn">
+                <h2>🎯 Qué Esperar Después del Lanzamiento</h2>
+
+                <div class="card">
+                    <h3>Expectativas Realistas</h3>
+
+                    <h4>Los Primeros Días</h4>
+                    <ul>
+                        <li>Probablemente 0-50 visitas al inicio (normal!)</li>
+                        <li>Tus amigos serán los primeros jugadores</li>
+                        <li>Recibirás algún feedback valioso</li>
+                        <li>Encontrarás bugs que no habías visto</li>
+                    </ul>
+
+                    <h4 class="mt-3">Primera Semana</h4>
+                    <ul>
+                        <li>Si promocionas bien: 100-500 visitas</li>
+                        <li>Retention inicial: 10-30% (normal)</li>
+                        <li>Primeros likes/dislikes</li>
+                        <li>Comenzarás a ver patrones en analytics</li>
+                    </ul>
+
+                    <h4 class="mt-3">Largo Plazo</h4>
+                    <ul>
+                        <li>Actualiza regularmente para mantener jugadores</li>
+                        <li>Escucha feedback y mejora</li>
+                        <li>Considera hacer juegos nuevos con lo aprendido</li>
+                        <li>La mayoría de juegos exitosos son la 3ra-5ta creación del dev</li>
+                    </ul>
+
+                    <div class="alert alert-success mt-3">
+                        🏆 <strong>Recuerda:</strong> Tu primer juego es para APRENDER. El éxito verdadero viene con
+                        práctica y persistencia.
+                    </div>
+                </div>
+            </section>
+
+            <section data-animate="fadeIn">
+                <h2>📝 Ejercicio del Día</h2>
+
+                <div class="card"
+                    style="background: linear-gradient(135deg, rgba(230, 57, 70, 0.1), rgba(69, 123, 157, 0.1));">
+                    <h3>🚀 ¡Lanza tu Juego!</h3>
+
+                    <ol class="objectives-list">
+                        <li>Publica tu juego a Roblox (si aún no lo has hecho)</li>
+                        <li>Completa toda la configuración:
+                            <ul>
+                                <li>Descripción detallada</li>
+                                <li>Icono de calidad</li>
+                                <li>Al menos 3 thumbnails</li>
+                                <li>Acceso en "Public"</li>
+                            </ul>
+                        </li>
+                        <li>Comparte el link con al menos 5 personas</li>
+                        <li>Revisa analytics después de 24 horas</li>
+                        <li>Documenta feedback recibido</li>
+                    </ol>
+
+                    <div class="alert alert-success mt-3">
+                        🎉 <strong>¡Felicidades!</strong> Al completar este paso, oficialmente eres un desarrollador
+                        publicado de Roblox.
+                    </div>
+                </div>
+            </section>
+
+        </div>
+
+        <div class="day-footer" data-animate="fadeIn">
+            <div class="completion-checkbox" id="completion-checkbox">
+                <input type="checkbox" id="day-complete" onchange="toggleDayCompletion(20)">
+                <label for="day-complete">Marcar día como completado</label>
+            </div>
+
+            <div class="flex gap-2">
+                <a href="dia-19.html" class="btn btn-ghost">
+                    ← Día 19
+                </a>
+                <a href="dia-21.html" class="btn btn-primary">
+                    Día 21: Proyecto Final →
+                </a>
+            </div>
+        </div>
+
+    </main>
+
+    <script src="../js/main.js"></script>
+    <script>
+        window.addEventListener('DOMContentLoaded', () => {
+            const checkbox = document.getElementById('day-complete');
+            const container = document.getElementById('completion-checkbox');
+
+            if (ProgressTracker.isDayCompleted(20)) {
+                checkbox.checked = true;
+                container.classList.add('checked');
+            }
+        });
+
+        function toggleDayCompletion(dayNumber) {
+            const checkbox = document.getElementById('day-complete');
+            const container = document.getElementById('completion-checkbox');
+
+            if (checkbox.checked) {
+                ProgressTracker.completeDay(dayNumber);
+                container.classList.add('checked');
+            } else {
+                ProgressTracker.uncompleteDay(dayNumber);
+                container.classList.remove('checked');
+            }
+
+            updateProgressDisplays();
+        }
+    </script>
+</body>
+
+</html>

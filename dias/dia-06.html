@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Día 6: Terrenos, Iluminación y Ambientación - Curso Roblox Game Development">
+    <title>Día 6: Terrenos, Iluminación y Ambientación | Curso Roblox</title>
+
+    <link rel="stylesheet" href="../css/main.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="../css/pages.css">
+
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌄</text></svg>">
+</head>
+
+<body>
+
+    <header class="main-header">
+        <div class="container nav-container">
+            <a href="../index.html" class="logo">
+                <div class="logo-icon">🎮</div>
+                <span>Roblox Dev</span>
+            </a>
+
+            <nav class="main-nav">
+                <ul class="nav-links">
+                    <li><a href="../index.html" class="nav-link">Inicio</a></li>
+                    <li><a href="../dashboard.html" class="nav-link">Dashboard</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <header class="day-header">
+        <div class="container">
+            <nav class="day-nav">
+                <a href="dia-05.html" class="btn btn-ghost" style="color: white;">
+                    ← Día 5
+                </a>
+                <a href="dia-07.html" class="btn btn-outline" style="color: white; border-color: white;">
+                    Día 7 →
+                </a>
+            </nav>
+
+            <h1 class="day-title">Día 6: Terrenos, Iluminación y Ambientación</h1>
+
+            <div class="day-meta">
+                <span class="badge badge-primary" style="background: white; color: var(--primary);">Día 6/21</span>
+                <span class="phase-badge"
+                    style="background: rgba(255,255,255,0.2); color: white; border-color: white;">Fase 2: Roblox
+                    Studio</span>
+                <span style="color: rgba(255,255,255,0.9);">⏱️ 75-90 minutos</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="container" style="padding: var(--space-6) var(--space-2);">
+
+        <div class="day-objectives" data-animate="fadeIn">
+            <h3>🎯 Objetivos de Aprendizaje</h3>
+            <ul class="objectives-list">
+                <li>Dominar el Terrain Editor para crear paisajes naturales</li>
+                <li>Añadir y configurar iluminación efectiva</li>
+                <li>Crear atmósfera con efectos visuales</li>
+                <li>Usar SkyBox y configurar el ambiente</li>
+                <li>Optimizar el rendimiento visual</li>
+            </ul>
+        </div>
+
+        <div class="day-content">
+
+            <section data-animate="fadeIn">
+                <h2>🏔️ Terrain Editor: Creando Paisajes</h2>
+
+                <p>El <strong>Terrain Editor</strong> te permite crear paisajes naturales orgánicos como montañas,
+                    valles, lagos y cuevas.</p>
+
+                <div class="card">
+                    <h3>Acceder al Terrain Editor</h3>
+                    <ol class="objectives-list">
+                        <li>En el tab <strong>Home</strong>, busca la sección <strong>Terrain</strong></li>
+                        <li>Haz clic en <strong>Editor</strong></li>
+                        <li>Se abrirá el panel del Terrain Editor a la derecha</li>
+                    </ol>
+                </div>
+
+                <div class="card mt-3">
+                    <h3>Herramientas del Terrain</h3>
+
+                    <div class="accordion">
+                        <div class="accordion-item">
+                            <button class="accordion-header">
+                                <span>🏔️ Generate (Generar Terreno)</span>
+                                <span class="accordion-icon">▼</span>
+                            </button>
+                            <div class="accordion-content">
+                                <div class="accordion-body">
+                                    <p>Genera terreno proceduralmente con montañas, valles y agua.</p>
+
+                                    <p><strong>Parámetros importantes:</strong></p>
+                                    <ul>
+                                        <li><strong>Size:</strong> Tamaño total del terreno (256-4096 studs)</li>
+                                        <li><strong>Position:</strong> Dónde se genera</li>
+                                        <li><strong>Biome:</strong> Tipo de terreno (Mountains, Hills, Plains, etc.)
+                                        </li>
+                                        <li><strong>Caves:</strong> Si genera cuevas subterráneas</li>
+                                    </ul>
+
+                                    <div class="alert alert-info mt-2">
+                                        💡 <strong>Tip:</strong> Empieza con tamaño pequeño (512) para experimentar.
+                                        Terrenos grandes consumen más recursos.
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item">
+                            <button class="accordion-header">
+                                <span>➕ Add (Añadir Terreno)</span>
+                                <span class="accordion-icon">▼</span>
+                            </button>
+                            <div class="accordion-content">
+                                <div class="accordion-body">
+                                    <p>Añade terreno manualmente donde hagas clic.</p>
+
+                                    <p><strong>Controles:</strong></p>
+                                    <ul>
+                                        <li>Clic y arrastra para añadir terreno</li>
+                                        <li><strong>Brush Size:</strong> Tamaño del pincel (1-20)</li>
+                                        <li><strong>Material:</strong> Grass, Rock, Sand, Snow, etc.</li>
+                                        <li><strong>Shape:</strong> Forma del pincel (Sphere, Box, Cylinder)</li>
+                                    </ul>
+
+                                    <p class="mt-2"><strong>Materiales disponibles:</strong></p>
+                                    <div class="grid grid-2">
+                                        <ul class="text-secondary">
+                                            <li>Grass (Pasto)</li>
+                                            <li>Rock (Roca)</li>
+                                            <li>Sand (Arena)</li>
+                                            <li>Snow (Nieve)</li>
+                                        </ul>
+                                        <ul class="text-secondary">
+                                            <li>Water (Agua)</li>
+                                            <li>Ground (Tierra)</li>
+                                            <li>Mud (Barro)</li>
+                                            <li>Glacier (Glaciar)</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item">
+                            <button class="accordion-header">
+                                <span>✏️ Draw (Dibujar)</span>
+                                <span class="accordion-icon">▼</span>
+                            </button>
+                            <div class="accordion-content">
+                                <div class="accordion-body">
+                                    <p>Dibuja formas de terreno específicas con más control.</p>
+                                    <p>Similar a Add, pero permite crear formas más precisas y planificadas.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item">
+                            <button class="accordion-header">
+                                <span>🏔️ Sculpt (Esculpir)</span>
+                                <span class="accordion-icon">▼</span>
+                            </button>
+                            <div class="accordion-content">
+                                <div class="accordion-body">
+                                    <p>Modifica la forma del terreno existente.</p>
+
+                                    <p><strong>Modos:</strong></p>
+                                    <ul>
+                                        <li><strong>Grow:</strong> Levanta el terreno (crear montañas)</li>
+                                        <li><strong>Erode:</strong> Baja el terreno (crear valles)</li>
+                                        <li><strong>Smooth:</strong> Suaviza bordes irregulares</li>
+                                        <li><strong>Flatten:</strong> Aplana a un nivel específico</li>
+                                    </ul>
+
+                                    <div class="alert alert-info mt-2">
+                                        💡 Usa <strong>Smooth</strong> para hacer terrenos más naturales y menos
+                                        "blocky"
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item">
+                            <button class="accordion-header">
+                                <span>🎨 Paint (Pintar)</span>
+                                <span class="accordion-icon">▼</span>
+                            </button>
+                            <div class="accordion-content">
+                                <div class="accordion-body">
+                                    <p>Cambia el material del terreno sin modificar su forma.</p>
+
+                                    <p><strong>Uso común:</strong></p>
+                                    <ul>
+                                        <li>Crear caminos de tierra sobre pasto</li>
+                                        <li>Añadir parches de arena en la playa</li>
+                                        <li>Cambiar áreas a nieve en montañas altas</li>
+                                        <li>Crear variedad visual</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item">
+                            <button class="accordion-header">
+                                <span>🗑️ Eraser (Borrar)</span>
+                                <span class="accordion-icon">▼</span>
+                            </button>
+                            <div class="accordion-content">
+                                <div class="accordion-body">
+                                    <p>Elimina terreno completamente, dejando espacio vacío.</p>
+                                    <p>Útil para crear cuevas, túneles, o corregir errores.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section data-animate="fadeIn">
+                <h2>💡 Sistema de Iluminación</h2>
+
+                <p>La iluminación es crucial para crear atmósfera y hacer que tu juego se vea profesional.</p>
+
+                <div class="card">
+                    <h3>Configuración Global de Iluminación</h3>
+
+                    <p>En el Explorer, busca <strong>Lighting</strong> (servicio raíz). Aquí se configuran todas las
+                        propiedades de luz global.</p>
+
+                    <div class="accordion mt-3">
+                        <div class="accordion-item">
+                            <button class="accordion-header">
+                                <span>☀️ Propiedades de Luz Natural</span>
+                                <span class="accordion-icon">▼</span>
+                            </button>
+                            <div class="accordion-content">
+                                <div class="accordion-body">
+                                    <p><strong>TimeOfDay</strong></p>
+                                    <p class="text-secondary">Hora del día en formato "HH:MM:SS" (ej: "14:30:00" para
+                                        las 2:30 PM)</p>
+                                    <ul class="text-secondary">
+                                        <li>"06:00:00" - Amanecer</li>
+                                        <li>"12:00:00" - Mediodía (más brillante)</li>
+                                        <li>"18:00:00" - Atardecer</li>
+                                        <li>"00:00:00" - Medianoche (oscuro)</li>
+                                    </ul>
+
+                                    <p class="mt-3"><strong>ClockTime</strong></p>
+                                    <p class="text-secondary">Versión numérica de TimeOfDay (0-24). Más fácil para
+                                        scripts.</p>
+
+                                    <p class="mt-3"><strong>GeographicLatitude</strong></p>
+                                    <p class="text-secondary">Simula diferentes latitudes geográficas (afecta ángulo del
+                                        sol)</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item">
+                            <button class="accordion-header">
+                                <span>🎨 Propiedades de Color y Tono</span>
+                                <span class="accordion-icon">▼</span>
+                            </button>
+                            <div class="accordion-content">
+                                <div class="accordion-body">
+                                    <p><strong>Ambient</strong></p>
+                                    <p class="text-secondary">Color de luz ambiental (luz que ilumina todo por igual).
+                                        Default: gris oscuro</p>
+
+                                    <p class="mt-2"><strong>OutdoorAmbient</strong></p>
+                                    <p class="text-secondary">Color de luz ambiental solo en exteriores</p>
+
+                                    <p class="mt-2"><strong>Brightness</strong> (0-10)</p>
+                                    <p class="text-secondary">Intensidad general de la luz. 1 es normal, valores altos
+                                        iluminan más</p>
+
+                                    <p class="mt-2"><strong>ColorShift_Top / Bottom</strong></p>
+                                    <p class="text-secondary">Añade tintes de color a la parte superior o inferior del
+                                        cielo</p>
+
+                                    <div class="alert alert-info mt-3">
+                                        💡 <strong>Presets comunes:</strong><br>
+                                        • Día brillante: Brightness 2, Ambient blanco<br>
+                                        • Noche oscura: Brightness 0, Ambient azul oscuro<br>
+                                        • Atardecer: ColorShift naranja/rosa
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item">
+                            <button class="accordion-header">
+                                <span>🌫️ Efectos Atmosféricos</span>
+                                <span class="accordion-icon">▼</span>
+                            </button>
+                            <div class="accordion-content">
+                                <div class="accordion-body">
+                                    <p><strong>FogStart / FogEnd</strong></p>
+                                    <p class="text-secondary">Distancia donde empieza y termina la niebla (en studs)</p>
+                                    <p class="text-secondary">Ej: FogStart=100, FogEnd=500</p>
+
+                                    <p class="mt-2"><strong>FogColor</strong></p>
+                                    <p class="text-secondary">Color de la niebla</p>
+
+                                    <div class="alert alert-info mt-2">
+                                        💡 La niebla es útil para:
+                                        <ul>
+                                            <li>Crear atmósfera (horror, misterio)</li>
+                                            <li>Ocultar límites del mapa</li>
+                                            <li>Mejorar rendimiento (oculta objetos lejanos)</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section data-animate="fadeIn">
+                <h2>💡 Objetos de Luz</h2>
+
+                <p>Además de la luz global, puedes añadir fuentes de luz específicas.</p>
+
+                <div class="grid grid-2">
+                    <div class="card">
+                        <h4>🔆 PointLight (Luz de Punto)</h4>
+                        <p class="text-secondary">Emite luz en todas direcciones desde un punto central (como una
+                            bombilla)</p>
+
+                        <p class="mt-2"><strong>Propiedades:</strong></p>
+                        <ul class="text-secondary">
+                            <li><strong>Brightness:</strong> Intensidad (0-10)</li>
+                            <li><strong>Range:</strong> Alcance en studs (20-60 típico)</li>
+                            <li><strong>Color:</strong> Color de la luz</li>
+                        </ul>
+
+                        <p class="mt-2"><strong>Uso:</strong> Lámparas, antorchas, focos</p>
+                    </div>
+
+                    <div class="card">
+                        <h4>💡 SpotLight (Luz Direccional)</h4>
+                        <p class="text-secondary">Emite luz en forma de cono en una dirección (como un reflector)</p>
+
+                        <p class="mt-2"><strong>Propiedades adicionales:</strong></p>
+                        <ul class="text-secondary">
+                            <li><strong>Face:</strong> Dirección (Top, Bottom, Front, etc.)</li>
+                            <li><strong>Angle:</strong> Amplitud del cono (0-180°)</li>
+                        </ul>
+
+                        <p class="mt-2"><strong>Uso:</strong> Reflectores, linternas, faros</p>
+                    </div>
+
+                    <div class="card">
+                        <h4>🌟 SurfaceLight (Luz de Superficie)</h4>
+                        <p class="text-secondary">Emite luz desde una cara completa de una Part (como un panel LED)</p>
+
+                        <p class="mt-2"><strong>Uso:</strong> Pantallas, letreros, paredes iluminadas</p>
+                    </div>
+
+                    <div class="card">
+                        <h4>🔦 Cómo Añadir Luces</h4>
+                        <ol class="text-secondary">
+                            <li>Selecciona una Part (ej: una esfera para lámpara)</li>
+                            <li>En el menú <strong>+</strong>, busca y añade <strong>PointLight</strong></li>
+                            <li>Ajusta Brightness, Range y Color en Properties</li>
+                            <li>La luz ahora emana de esa Part</li>
+                        </ol>
+                    </div>
+                </div>
+
+                <div class="alert alert-warning mt-3">
+                    ⚠️ <strong>Optimización:</strong> Muchas luces pueden bajar el FPS. Usa con moderación (máximo 20-30
+                    luces visibles simultáneamente).
+                </div>
+            </section>
+
+            <section data-animate="fadeIn">
+                <h2>🌌 SkyBox: Cambiando el Cielo</h2>
+
+                <div class="card">
+                    <p>El <strong>SkyBox</strong> es el fondo del cielo que rodea todo tu juego. Puedes personalizarlo
+                        completamente.</p>
+
+                    <h4 class="mt-3">Añadir un SkyBox</h4>
+                    <ol class="objectives-list">
+                        <li>En el Explorer, selecciona <strong>Lighting</strong></li>
+                        <li>Haz clic en <strong>+</strong> → Busca <strong>Sky</strong></li>
+                        <li>Se añadirá un objeto Sky con el cielo por defecto</li>
+                    </ol>
+
+                    <h4 class="mt-3">Propiedades del SkyBox</h4>
+                    <div class="accordion">
+                        <div class="accordion-item">
+                            <button class="accordion-header">
+                                <span>Texturas de 6 Caras</span>
+                                <span class="accordion-icon">▼</span>
+                            </button>
+                            <div class="accordion-content">
+                                <div class="accordion-body">
+                                    <p>El cielo es un cubo con 6 caras. Puedes personalizar cada una:</p>
+                                    <ul>
+                                        <li><strong>SkyboxUp:</strong> Cara superior (arriba)</li>
+                                        <li><strong>SkyboxDown:</strong> Cara inferior (abajo)</li>
+                                        <li><strong>SkyboxFt/Bk:</strong> Frente/Atrás</li>
+                                        <li><strong>SkyboxLf/Rt:</strong> Izquierda/Derecha</li>
+                                    </ul>
+
+                                    <p class="mt-2">Usa imágenes con Asset IDs de Roblox o sube las tuyas propias.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item">
+                            <button class="accordion-header">
+                                <span>Estrellas y Sol/Luna</span>
+                                <span class="accordion-icon">▼</span>
+                            </button>
+                            <div class="accordion-content">
+                                <div class="accordion-body">
+                                    <p><strong>StarCount</strong> (0-50000)</p>
+                                    <p class="text-secondary">Número de estrellas visibles de noche. Default: 3000</p>
+
+                                    <p class="mt-2"><strong>SunAngularSize / MoonAngularSize</strong></p>
+                                    <p class="text-secondary">Tamaño visual del sol y la luna (0-45°)</p>
+
+                                    <p class="mt-2"><strong>SunTextureId / MoonTextureId</strong></p>
+                                    <p class="text-secondary">Textura personalizada para sol/luna</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="alert alert-info mt-3">
+                        🎨 <strong>Skyboxes gratuitos:</strong> Busca "Skybox" en la Toolbox de Roblox Studio para
+                        encontrar cielos pre-hechos (espaciales, fantásticos, realistas, etc.)
+                    </div>
+                </div>
+            </section>
+
+            <section data-animate="fadeIn">
+                <h2>✨ Efectos Atmosféricos</h2>
+
+                <p>Roblox incluye efectos de partículas que puedes añadir para crear atmósfera.</p>
+
+                <div class="grid grid-2">
+                    <div class="card">
+                        <h4>🌫️ Atmosphere</h4>
+                        <p class="text-secondary">Simula dispersión atmosférica realista (efecto de neblina natural)</p>
+
+                        <p><strong>Cómo añadir:</strong></p>
+                        <ol class="text-secondary">
+                            <li>Selecciona <strong>Lighting</strong></li>
+                            <li>Añadir → <strong>Atmosphere</strong></li>
+                            <li>Ajusta <strong>Density</strong>, <strong>Color</strong>, <strong>Haze</strong></li>
+                        </ol>
+
+                        <div class="alert alert-info mt-2">
+                            💡 Atmosphere da un look más realista que Fog tradicional
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <h4>☁️ Clouds (Nubes)</h4>
+                        <p class="text-secondary">Añade nubes volumétricas al cielo</p>
+
+                        <p><strong>Propiedades:</strong></p>
+                        <ul class="text-secondary">
+                            <li><strong>Density:</strong> Qué tan densas son</li>
+                            <li><strong>Cover:</strong> Cobertura del cielo (0-1)</li>
+                            <li><strong>Color:</strong> Tinte de color</li>
+                        </ul>
+                    </div>
+
+                    <div class="card">
+                        <h4>🌧️ ParticleEmitter</h4>
+                        <p class="text-secondary">Crea efectos de partículas (lluvia, nieve, hojas cayendo)</p>
+
+                        <p><strong>Uso para lluvia:</strong></p>
+                        <ol class="text-secondary">
+                            <li>Crea una Part invisible en el cielo</li>
+                            <li>Añádele un ParticleEmitter</li>
+                            <li>Configura velocidad hacia abajo</li>
+                            <li>Usa textura de gota de lluvia</li>
+                        </ol>
+                    </div>
+
+                    <div class="card">
+                        <h4>🔊 SoundScape</h4>
+                        <p class="text-secondary">Aunque no es "visual", el audio ambiental completa la atmósfera</p>
+
+                        <p><strong>Añadir sonido ambiental:</strong></p>
+                        <ul class="text-secondary">
+                            <li>Selecciona Workspace</li>
+                            <li>Añadir → <strong>Sound</strong></li>
+                            <li>Marca <strong>Looped</strong> = true</li>
+                            <li>Sube o busca audio ambiental (viento, pájaros, lluvia)</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <section data-animate="fadeIn">
+                <h2>📝 Ejercicio Práctico del Día</h2>
+
+                <div class="card"
+                    style="background: linear-gradient(135deg, rgba(230, 57, 70, 0.1), rgba(69, 123, 157, 0.1));">
+                    <div class="card-header">
+                        <h3 class="card-title">🌄 Crea 3 Ambientes Diferentes</h3>
+                    </div>
+                    <div class="card-body">
+                        <p>Hoy crearás tres escenas con ambientes completamente diferentes usando terrenos e
+                            iluminación.</p>
+
+                        <h4>Ambiente 1: Isla Tropical (30 min)</h4>
+                        <ol class="objectives-list">
+                            <li>Usa <strong>Generate</strong> para crear terreno con:
+                                <ul>
+                                    <li>Biome: Plains o Hills</li>
+                                    <li>Tamaño: 512</li>
+                                    <li>Seed: Experimenta con diferentes números</li>
+                                </ul>
+                            </li>
+                            <li>Usa <strong>Paint</strong> para añadir:
+                                <ul>
+                                    <li>Sand en las orillas</li>
+                                    <li>Grass en el centro</li>
+                                    <li>Water en los bordes para crear mar</li>
+                                </ul>
+                            </li>
+                            <li>Configura Lighting:
+                                <ul>
+                                    <li>TimeOfDay: "14:00:00" (tarde soleada)</li>
+                                    <li>Brightness: 2.5</li>
+                                    <li>Ambient: Amarillo claro</li>
+                                </ul>
+                            </li>
+                            <li>Añade un Sky tropical desde la Toolbox</li>
+                            <li>Opcional: Añade ParticleEmitters para pájaros o brisa</li>
+                        </ol>
+
+                        <h4 class="mt-4">Ambiente 2: Montañas Nevadas (25 min)</h4>
+                        <ol class="objectives-list" start="6">
+                            <li>Genera nuevo terreno:
+                                <ul>
+                                    <li>Biome: Mountains</li>
+                                    <li>Tamaño: 512</li>
+                                </ul>
+                            </li>
+                            <li>Usa <strong>Sculpt (Grow)</strong> para hacer montañas más altas</li>
+                            <li>Usa <strong>Paint</strong> para añadir Snow en las cimas</li>
+                            <li>Configura Lighting:
+                                <ul>
+                                    <li>TimeOfDay: "10:00:00"</li>
+                                    <li>FogStart: 50, FogEnd: 300</li>
+                                    <li>FogColor: Blanco grisáceo</li>
+                                </ul>
+                            </li>
+                            <li>Añade Clouds con alta densidad</li>
+                        </ol>
+
+                        <h4 class="mt-4">Ambiente 3: Cueva Misteriosa (20 min)</h4>
+                        <ol class="objectives-list" start="11">
+                            <li>Genera terreno base</li>
+                            <li>Usa <strong>Eraser</strong> para crear una cueva grande</li>
+                            <li>Usa <strong>Sculpt (Smooth)</strong> para suavizar las paredes</li>
+                            <li>Configura Lighting:
+                                <ul>
+                                    <li>TimeOfDay: "00:00:00" (noche)</li>
+                                    <li>Brightness: 0.5</li>
+                                    <li>Ambient: Azul muy oscuro</li>
+                                </ul>
+                            </li>
+                            <li>Añade <strong>PointLights</strong> en las paredes:
+                                <ul>
+                                    <li>Color: Azul/Verde (cristales brillantes)</li>
+                                    <li>Brightness: 2</li>
+                                    <li>Range: 30</li>
+                                </ul>
+                            </li>
+                            <li>Añade sonido ambiental de cueva (ecos, goteo)</li>
+                        </ol>
+
+                        <div class="alert alert-info mt-4">
+                            ✅ <strong>Bonus:</strong> Guarda cada ambiente como un Place separado en tu cuenta de Roblox
+                            para poder volver a ellos después.
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section data-animate="fadeIn">
+                <h2>🎨 Paletas de Iluminación Recomendadas</h2>
+
+                <div class="grid grid-2">
+                    <div class="card">
+                        <h4>🌅 Atardecer Cálido</h4>
+                        <ul class="text-secondary">
+                            <li>TimeOfDay: "18:00:00"</li>
+                            <li>ColorShift_Top: Naranja</li>
+                            <li>ColorShift_Bottom: Rosa</li>
+                            <li>Ambient: Naranja suave</li>
+                        </ul>
+                    </div>
+
+                    <div class="card">
+                        <h4>🌙 Noche de Luna</h4>
+                        <ul class="text-secondary">
+                            <li>TimeOfDay: "22:00:00"</li>
+                            <li>Brightness: 1</li>
+                            <li>Ambient: Azul oscuro</li>
+                            <li>StarCount: 8000</li>
+                        </ul>
+                    </div>
+
+                    <div class="card">
+                        <h4>🌫️ Día Nublado</h4>
+                        <ul class="text-secondary">
+                            <li>TimeOfDay: "12:00:00"</li>
+                            <li>Brightness: 1.5</li>
+                            <li>Ambient: Gris claro</li>
+                            <li>Clouds: Cover 0.8</li>
+                        </ul>
+                    </div>
+
+                    <div class="card">
+                        <h4>👻 Horror/Misterio</h4>
+                        <ul class="text-secondary">
+                            <li>TimeOfDay: "03:00:00"</li>
+                            <li>Brightness: 0.3</li>
+                            <li>FogEnd: 200</li>
+                            <li>Ambient: Morado oscuro</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <section data-animate="fadeIn">
+                <h2>📚 Recursos Adicionales</h2>
+                <div class="grid grid-2">
+                    <a href="https://create.roblox.com/docs/environment/terrain" target="_blank" class="card"
+                        style="text-decoration: none;">
+                        <h4>🏔️ Terrain Documentation</h4>
+                        <p class="text-secondary">Guía completa del sistema de terrenos</p>
+                    </a>
+
+                    <a href="https://create.roblox.com/docs/environment/lighting" target="_blank" class="card"
+                        style="text-decoration: none;">
+                        <h4>💡 Lighting Guide</h4>
+                        <p class="text-secondary">Tutorial oficial de iluminación</p>
+                    </a>
+                </div>
+            </section>
+
+        </div>
+
+        <div class="day-footer" data-animate="fadeIn">
+            <div class="completion-checkbox" id="completion-checkbox">
+                <input type="checkbox" id="day-complete" onchange="toggleDayCompletion(6)">
+                <label for="day-complete">Marcar día como completado</label>
+            </div>
+
+            <div class="flex gap-2">
+                <a href="dia-05.html" class="btn btn-ghost">
+                    ← Día 5
+                </a>
+                <a href="dia-07.html" class="btn btn-primary">
+                    Día 7: Proyecto Mundo Base →
+                </a>
+            </div>
+        </div>
+
+    </main>
+
+    <script src="../js/main.js"></script>
+    <script>
+        window.addEventListener('DOMContentLoaded', () => {
+            const checkbox = document.getElementById('day-complete');
+            const container = document.getElementById('completion-checkbox');
+
+            if (ProgressTracker.isDayCompleted(6)) {
+                checkbox.checked = true;
+                container.classList.add('checked');
+            }
+        });
+
+        function toggleDayCompletion(dayNumber) {
+            const checkbox = document.getElementById('day-complete');
+            const container = document.getElementById('completion-checkbox');
+
+            if (checkbox.checked) {
+                ProgressTracker.completeDay(dayNumber);
+                container.classList.add('checked');
+            } else {
+                ProgressTracker.uncompleteDay(dayNumber);
+                container.classList.remove('checked');
+            }
+
+            updateProgressDisplays();
+        }
+    </script>
+</body>
+
+</html>

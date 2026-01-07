@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Día 14: Sistemas de UI Avanzados - Curso Roblox Game Development">
+    <title>Día 14: Sistemas de UI Avanzados | Curso Roblox</title>
+
+    <link rel="stylesheet" href="../css/main.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="../css/pages.css">
+
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🖥️</text></svg>">
+</head>
+
+<body>
+
+    <header class="main-header">
+        <div class="container nav-container">
+            <a href="../index.html" class="logo">
+                <div class="logo-icon">🎮</div>
+                <span>Roblox Dev</span>
+            </a>
+
+            <nav class="main-nav">
+                <ul class="nav-links">
+                    <li><a href="../index.html" class="nav-link">Inicio</a></li>
+                    <li><a href="../dashboard.html" class="nav-link">Dashboard</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <header class="day-header">
+        <div class="container">
+            <nav class="day-nav">
+                <a href="dia-13.html" class="btn btn-ghost" style="color: white;">
+                    ← Día 13
+                </a>
+                <a href="dia-15.html" class="btn btn-outline" style="color: white; border-color: white;">
+                    Día 15 →
+                </a>
+            </nav>
+
+            <h1 class="day-title">Día 14: Sistemas de UI Avanzados</h1>
+
+            <div class="day-meta">
+                <span class="badge badge-primary" style="background: white; color: var(--primary);">Día 14/21</span>
+                <span class="phase-badge"
+                    style="background: rgba(255,255,255,0.2); color: white; border-color: white;">Fase 4: Mecánicas
+                    Avanzadas</span>
+                <span style="color: rgba(255,255,255,0.9);">⏱️ 90-120 minutos</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="container" style="padding: var(--space-6) var(--space-2);">
+
+        <div class="day-objectives" data-animate="fadeIn">
+            <h3>🎯 Objetivos de Aprendizaje</h3>
+            <ul class="objectives-list">
+                <li>Crear interfaces de usuario (GUI) profesionales</li>
+                <li>Usar ScreenGui, Frame, TextLabel, TextButton, ImageLabel</li>
+                <li>Entender el sistema de posicionamiento UDim2</li>
+                <li>Animar UI con tweens</li>
+                <li>Crear sistemas de HUD, tiendas, menús</li>
+                <li>Programar interactividad con LocalScripts</li>
+            </ul>
+        </div>
+
+        <div class="day-content">
+
+            <section data-animate="fadeIn">
+                <h2>🖥️ Estructura de UI en Roblox</h2>
+
+                <div class="card">
+                    <p>La UI en Roblox se construye con una jerarquía de elementos GUI:</p>
+
+                    <pre><code>StarterGui
+└── ScreenGui (contenedor principal)
+    ├── Frame (contenedor visual)
+    │   ├── TextLabel (texto)
+    │   ├── TextButton (botón)
+    │   └── ImageLabel (imagen)
+    └── Frame (otro contenedor)
+        └── ...</code></pre>
+
+                    <div class="alert alert-info mt-3">
+                        💡 <strong>ScreenGui</strong> es el contenedor principal que se clona a cada jugador cuando
+                        entra al juego.
+                    </div>
+                </div>
+            </section>
+
+            <section data-animate="fadeIn">
+                <h2>📐 UDim2: Sistema de Posicionamiento</h2>
+
+                <div class="card">
+                    <p><strong>UDim2</strong> combina valores absolutos (píxeles) y relativos (porcentaje) para
+                        posicionar y dimensionar UI.</p>
+
+                    <pre><code>UDim2.new(ScaleX, OffsetX, ScaleY, OffsetY)
+
+-- Ejemplos
+UDim2.new(0.5, 0, 0.5, 0)  -- Centro (50%, 50%)
+UDim2.new(0, 100, 0, 50)   -- 100px derecha, 50px abajo
+UDim2.new(1, -10, 1, -10)  -- Esquina inferior derecha con margen</code></pre>
+
+                    <h4 class="mt-3">Ejemplos Comunes</h4>
+                    <pre><code>-- Centro de la pantalla
+Position = UDim2.new(0.5, 0, 0.5, 0)
+AnchorPoint = Vector2.new(0.5, 0.5)
+
+-- Esquina superior izquierda
+Position = UDim2.new(0, 10, 0, 10)
+
+-- Pantalla completa
+Size = UDim2.new(1, 0, 1, 0)
+Position = UDim2.new(0, 0, 0, 0)
+
+-- 50% ancho, 200px alto, centrado
+Size = UDim2.new(0.5, 0, 0, 200)
+Position = UDim2.new(0.25, 0, 0.5, -100)</code></pre>
+                </div>
+            </section>
+
+            <section data-animate="fadeIn">
+                <h2>🎨 Crear UI Paso a Paso</h2>
+
+                <div class="card">
+                    <h3>Ejemplo: HUD de Jugador</h3>
+                    <p>Vamos a crear un HUD que muestre salud, dinero y nivel.</p>
+
+                    <h4>1. Estructura en Explorer</h4>
+                    <ol class="objectives-list">
+                        <li>En StarterGui, Insert Object → ScreenGui</li>
+                        <li>Nómbralo "PlayerHUD"</li>
+                        <li>Dentro, crea Frame → "Container"</li>
+                        <li>Dentro del Frame, crea 3 TextLabels para cada stat</li>
+                    </ol>
+
+                    <h4 class="mt-3">2. Código del LocalScript</h4>
+                    <pre><code>-- LocalScript en StarterGui.PlayerHUD
+local Players = game:GetService("Players")
+local player = Players.LocalPlayer
+
+-- Obtener elementos UI
+local container = script.Parent.Container
+local healthLabel = container.HealthLabel
+local moneyLabel = container.MoneyLabel
+local levelLabel = container.LevelLabel
+
+-- Función para actualizar UI
+local function updateHUD()
+    local character = player.Character
+    if character then
+        local humanoid = character:FindFirstChild("Humanoid")
+        if humanoid then
+            healthLabel.Text = "HP: " .. math.floor(humanoid.Health) .. "/" .. humanoid.MaxHealth
+        end
+    end
+    
+    -- Actualizar dinero (desde leaderstats)
+    local leaderstats = player:FindFirstChild("leaderstats")
+    if leaderstats then
+        local money = leaderstats:FindFirstChild("Monedas")
+        if money then
+            moneyLabel.Text = "💰 " .. money.Value
+        end
+        
+        local level = leaderstats:FindFirstChild("Nivel")
+        if level then
+            levelLabel.Text = "Lv " .. level.Value
+        end
+    end
+end
+
+-- Actualizar cada 0.1 segundos
+while wait(0.1) do
+    updateHUD()
+end</code></pre>
+                </div>
+            </section>
+
+            <section data-animate="fadeIn">
+                <h2>🎮 Elementos UI Importantes</h2>
+
+                <div class="accordion">
+                    <div class="accordion-item">
+                        <button class="accordion-header">
+                            <span>TextButton - Botones Interactivos</span>
+                            <span class="accordion-icon">▼</span>
+                        </button>
+                        <div class="accordion-content">
+                            <div class="accordion-body">
+                                <pre><code>-- LocalScript en el TextButton
+local button = script.Parent
+
+button.MouseButton1Click:Connect(function()
+    print("¡Botón presionado!")
+    button.Text = "✓ Comprado"
+end)
+
+-- Efectos hover
+button.MouseEnter:Connect(function()
+    button.BackgroundColor3 = Color3.fromRGB(100, 200, 100)
+end)
+
+button.MouseLeave:Connect(function()
+    button.BackgroundColor3 = Color3.fromRGB(70, 130, 180)
+end)</code></pre>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item">
+                        <button class="accordion-header">
+                            <span>TextBox - Input de Usuario</span>
+                            <span class="accordion-icon">▼</span>
+                        </button>
+                        <div class="accordion-content">
+                            <div class="accordion-body">
+                                <pre><code>local textBox = script.Parent
+
+textBox.FocusLost:Connect(function(enterPressed)
+    if enterPressed then
+        local userInput = textBox.Text
+        print("Usuario escribió:", userInput)
+        textBox.Text = ""  -- Limpiar
+    end
+end)</code></pre>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item">
+                        <button class="accordion-header">
+                            <span>ImageLabel - Mostrar Imágenes</span>
+                            <span class="accordion-icon">▼</span>
+                        </button>
+                        <div class="accordion-content">
+                            <div class="accordion-body">
+                                <pre><code>local imageLabel = script.Parent
+
+-- Usar asset ID de Roblox
+imageLabel.Image = "rbxassetid://123456789"
+
+-- Propiedades útiles
+imageLabel.ImageTransparency = 0
+imageLabel.ImageColor3 = Color3.fromRGB(255, 255, 255)
+imageLabel.ScaleType = Enum.ScaleType.Fit</code></pre>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section data-animate="fadeIn">
+                <h2>✨ Animar UI con Tweens</h2>
+
+                <div class="card">
+                    <h3>Ejemplo: Menú que se Desliza</h3>
+                    <pre><code>local TweenService = game:GetService("TweenService")
+local menu = script.Parent.Menu
+
+-- Posiciones
+local posOculta = UDim2.new(-0.3, 0, 0.5, -200)
+local posVisible = UDim2.new(0.02, 0, 0.5, -200)
+
+-- Iniciar oculto
+menu.Position = posOculta
+
+-- Función para mostrar
+local function mostrarMenu()
+    local tweenInfo = TweenInfo.new(0.5, Enum.EasingStyle.Back, Enum.EasingDirection.Out)
+    local tween = TweenService:Create(menu, tweenInfo, {Position = posVisible})
+    tween:Play()
+end
+
+-- Función para ocultar
+local function ocultarMenu()
+    local tweenInfo = TweenInfo.new(0.3, Enum.EasingStyle.Quad, Enum.EasingDirection.In)
+    local tween = TweenService:Create(menu, tweenInfo, {Position = posOculta})
+    tween:Play()
+end
+
+-- Botón para abrir/cerrar
+local botonToggle = script.Parent.ToggleButton
+local menuAbierto = false
+
+botonToggle.MouseButton1Click:Connect(function()
+    if menuAbierto then
+        ocultarMenu()
+    else
+        mostrarMenu()
+    end
+    menuAbierto = not menuAbierto
+end)</code></pre>
+                </div>
+            </section>
+
+            <section data-animate="fadeIn">
+                <h2>📝 Ejercicio Práctico del Día</h2>
+
+                <div class="card"
+                    style="background: linear-gradient(135deg, rgba(230, 57, 70, 0.1), rgba(69, 123, 157, 0.1));">
+                    <div class="card-header">
+                        <h3 class="card-title">🏪 Sistema de Tienda Completo</h3>
+                    </div>
+                    <div class="card-body">
+                        <p>Crea una tienda funcional con UI completa.</p>
+
+                        <h4>Parte 1: Estructura UI (30 min)</h4>
+                        <ul class="objectives-list">
+                            <li>ScreenGui principal</li>
+                            <li>Frame de fondo (semi-transparente)</li>
+                            <li>Frame de tienda con título</li>
+                            <li>Al menos 4 items con:
+                                <ul>
+                                    <li>ImageLabel (icono del item)</li>
+                                    <li>TextLabel (nombre)</li>
+                                    <li>TextLabel (precio)</li>
+                                    <li>TextButton (comprar)</li>
+                                </ul>
+                            </li>
+                            <li>Display de dinero del jugador</li>
+                            <li>Botón cerrar</li>
+                        </ul>
+
+                        <h4 class="mt-4">Parte 2: Funcionalidad (40 min)</h4>
+                        <ul class="objectives-list">
+                            <li>LocalScript que maneja compras</li>
+                            <li>Verificar si el jugador tiene dinero</li>
+                            <li>Restar dinero al comprar</li>
+                            <li>Dar item al jugador (Tool o stat)</li>
+                            <li>Mensajes de feedback (compra exitosa/sin dinero)</li>
+                            <li>Actualizar UI de dinero en tiempo real</li>
+                        </ul>
+
+                        <h4 class="mt-4">Parte 3: Animaciones (20 min)</h4>
+                        <ul class="objectives-list">
+                            <li>Tienda se desliza al abrir/cerrar</li>
+                            <li>Botones cambian en hover</li>
+                            <li>Efecto al comprar (flash, cambio de color)</li>
+                            <li>Error shake si no hay dinero</li>
+                        </ul>
+
+                        <div class="alert alert-success mt-3">
+                            ✅ <strong>Bonus:</strong>
+                            <ul>
+                                <li>Sistema de pestañas (Armas, Objetos, Mejoras)</li>
+                                <li>Preview 3D del item</li>
+                                <li>Items que solo se pueden comprar una vez</li>
+                                <li>Descuentos o ofertas especiales</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section data-animate="fadeIn">
+                <h2>💡 Tips de UI</h2>
+
+                <div class="grid grid-2">
+                    <div class="card">
+                        <h4>Diseño</h4>
+                        <ul class="text-secondary">
+                            <li>Usa AnchorPoint para centrar fácilmente</li>
+                            <li>Agrupa elementos en Frames</li>
+                            <li>Paleta de colores consistente</li>
+                            <li>Padding y márgenes apropiados</li>
+                        </ul>
+                    </div>
+
+                    <div class="card">
+                        <h4>Rendimiento</h4>
+                        <ul class="text-secondary">
+                            <li>Oculta UI innecesaria (Visible = false)</li>
+                            <li>Usa LocalScripts solo donde necesites</li>
+                            <li>No actualices UI cada frame</li>
+                            <li>Reutiliza templates</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <section data-animate="fadeIn">
+                <h2>📚 Recursos Adicionales</h2>
+                <div class="grid grid-2">
+                    <a href="https://create.roblox.com/docs/ui" target="_blank" class="card"
+                        style="text-decoration: none;">
+                        <h4>🖥️ UI Documentation</h4>
+                        <p class="text-secondary">Guía completa de UI en Roblox</p>
+                    </a>
+
+                    <a href="https://create.roblox.com/docs/reference/engine/datatypes/UDim2" target="_blank"
+                        class="card" style="text-decoration: none;">
+                        <h4>📐 UDim2 Reference</h4>
+                        <p class="text-secondary">Documentación de UDim2</p>
+                    </a>
+                </div>
+            </section>
+
+        </div>
+
+        <div class="day-footer" data-animate="fadeIn">
+            <div class="completion-checkbox" id="completion-checkbox">
+                <input type="checkbox" id="day-complete" onchange="toggleDayCompletion(14)">
+                <label for="day-complete">Marcar día como completado</label>
+            </div>
+
+            <div class="flex gap-2">
+                <a href="dia-13.html" class="btn btn-ghost">
+                    ← Día 13
+                </a>
+                <a href="dia-15.html" class="btn btn-primary">
+                    Día 15: DataStore →
+                </a>
+            </div>
+        </div>
+
+    </main>
+
+    <script src="../js/main.js"></script>
+    <script>
+        window.addEventListener('DOMContentLoaded', () => {
+            const checkbox = document.getElementById('day-complete');
+            const container = document.getElementById('completion-checkbox');
+
+            if (ProgressTracker.isDayCompleted(14)) {
+                checkbox.checked = true;
+                container.classList.add('checked');
+            }
+        });
+
+        function toggleDayCompletion(dayNumber) {
+            const checkbox = document.getElementById('day-complete');
+            const container = document.getElementById('completion-checkbox');
+
+            if (checkbox.checked) {
+                ProgressTracker.completeDay(dayNumber);
+                container.classList.add('checked');
+            } else {
+                ProgressTracker.uncompleteDay(dayNumber);
+                container.classList.remove('checked');
+            }
+
+            updateProgressDisplays();
+        }
+    </script>
+</body>
+
+</html>

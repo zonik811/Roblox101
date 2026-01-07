@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Planificador de Tareas Kanban para proyectos de Roblox - Curso Roblox Game Development">
+    <title>Planificador de Tareas | Curso Roblox</title>
+
+    <link rel="stylesheet" href="../css/main.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="../css/pages.css">
+
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📋</text></svg>">
+
+    <style>
+        .kanban-board {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            margin-top: 24px;
+        }
+
+        @media (max-width: 768px) {
+            .kanban-board {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .kanban-column {
+            background: var(--surface);
+            border-radius: 12px;
+            padding: 16px;
+            min-height: 400px;
+        }
+
+        .column-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid var(--background);
+        }
+
+        .column-title {
+            font-size: 18px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .column-count {
+            background: var(--background);
+            color: var(--text-primary);
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .task-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            min-height: 200px;
+        }
+
+        .task-card {
+            background: var(--background);
+            border: 2px solid var(--surface);
+            border-radius: 8px;
+            padding: 12px;
+            cursor: grab;
+            transition: all 0.3s;
+        }
+
+        .task-card:hover {
+            border-color: var(--primary);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+        }
+
+        .task-card.dragging {
+            opacity: 0.5;
+            cursor: grabbing;
+        }
+
+        .task-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 8px;
+        }
+
+        .task-title {
+            font-weight: 600;
+            font-size: 15px;
+            margin-bottom: 4px;
+        }
+
+        .task-description {
+            font-size: 13px;
+            color: var(--text-secondary);
+            margin-bottom: 12px;
+            line-height: 1.4;
+        }
+
+        .task-meta {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .priority-badge {
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .priority-high {
+            background: var(--danger);
+            color: white;
+        }
+
+        .priority-medium {
+            background: var(--warning);
+            color: var(--background);
+        }
+
+        .priority-low {
+            background: var(--info);
+            color: white;
+        }
+
+        .category-badge {
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-size: 12px;
+            background: var(--surface);
+            color: var(--text-primary);
+        }
+
+        .estimate-badge {
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-size: 12px;
+            background: var(--background-alt);
+            color: var(--text-secondary);
+        }
+
+        .task-actions {
+            display: flex;
+            gap: 8px;
+            margin-top: 8px;
+        }
+
+        .drag-over {
+            border: 2px dashed var(--primary);
+            background: rgba(230, 57, 70, 0.1);
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        @media (max-width: 768px) {
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        .stat-card {
+            background: var(--surface);
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 32px;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 8px;
+        }
+
+        .stat-label {
+            font-size: 14px;
+            color: var(--text-secondary);
+        }
+
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.7);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            display: none;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .task-modal {
+            background: var(--background);
+            border-radius: 16px;
+            padding: 32px;
+            max-width: 500px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="main-header">
+        <div class="container nav-container">
+            <a href="../index.html" class="logo">
+                <div class="logo-icon">🎮</div>
+                <span>Roblox Dev</span>
+            </a>
+
+            <nav class="main-nav">
+                <ul class="nav-links">
+                    <li><a href="../index.html" class="nav-link">Inicio</a></li>
+                    <li><a href="../dashboard.html" class="nav-link">Dashboard</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container" style="padding: var(--space-6) var(--space-2);">
+
+        <div class="text-center mb-6" data-animate="fadeIn">
+            <h1 style="font-size: 2.5rem; margin-bottom: 1rem;">📋 Planificador de Tareas</h1>
+            <p class="text-secondary" style="font-size: 1.2rem;">Gestiona tu proyecto con un tablero Kanban</p>
+        </div>
+
+        <div class="alert alert-info mb-4" data-animate="fadeIn">
+            💡 <strong>Tip:</strong> Arrastra las tareas entre columnas para cambiar su estado. ¡Organiza tu proyecto
+            como un profesional!
+        </div>
+
+        <!-- Controls -->
+        <div class="card mb-4" data-animate="fadeIn">
+            <div class="card-body">
+                <div class="flex-between mb-3">
+                    <button onclick="openNewTaskModal()" class="btn btn-primary">
+                        ➕ Nueva Tarea
+                    </button>
+                    <div class="flex gap-2">
+                        <button onclick="exportToMarkdown()" class="btn btn-outline">
+                            📄 Exportar MD
+                        </button>
+                        <button onclick="exportToJSON()" class="btn btn-outline">
+                            📦 Exportar JSON
+                        </button>
+                        <button onclick="clearAllTasks()" class="btn btn-ghost">
+                            🗑️ Limpiar Todo
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Filters -->
+                <div class="flex gap-2" style="flex-wrap: wrap;">
+                    <select id="filter-priority" onchange="filterTasks()" class="btn btn-outline">
+                        <option value="">Todas las prioridades</option>
+                        <option value="high">Alta</option>
+                        <option value="medium">Media</option>
+                        <option value="low">Baja</option>
+                    </select>
+
+                    <select id="filter-category" onchange="filterTasks()" class="btn btn-outline">
+                        <option value="">Todas las categorías</option>
+                        <option value="blueprint">Blueprint</option>
+                        <option value="scripting">Scripting</option>
+                        <option value="testing">Testing</option>
+                        <option value="art">Art/Design</option>
+                        <option value="polish">Polish</option>
+                    </select>
+
+                    <input type="text" id="search-tasks" placeholder="🔍 Buscar tareas..." oninput="filterTasks()"
+                        style="padding: 8px 12px; border-radius: 8px; border: 2px solid var(--surface); background: var(--surface); color: var(--text-primary); flex: 1; min-width: 200px;">
+                </div>
+            </div>
+        </div>
+
+        <!-- Stats -->
+        <div class="stats-grid" data-animate="fadeIn">
+            <div class="stat-card">
+                <div class="stat-value" id="stat-total">0</div>
+                <div class="stat-label">Total Tareas</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="stat-completed" style="color: var(--success);">0</div>
+                <div class="stat-label">Completadas</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="stat-progress">0%</div>
+                <div class="stat-label">Progreso</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="stat-time">0h</div>
+                <div class="stat-label">Tiempo Estimado</div>
+            </div>
+        </div>
+
+        <!-- Kanban Board -->
+        <div class="kanban-board" data-animate="fadeIn">
+            <!-- To Do Column -->
+            <div class="kanban-column">
+                <div class="column-header">
+                    <div class="column-title">
+                        <span>📝</span>
+                        <span>Por Hacer</span>
+                    </div>
+                    <span class="column-count" id="count-todo">0</span>
+                </div>
+                <div class="task-list" id="todo" ondrop="drop(event)" ondragover="allowDrop(event)"
+                    ondragleave="dragLeave(event)"></div>
+            </div>
+
+            <!-- In Progress Column -->
+            <div class="kanban-column">
+                <div class="column-header">
+                    <div class="column-title">
+                        <span>⚡</span>
+                        <span>En Progreso</span>
+                    </div>
+                    <span class="column-count" id="count-inprogress">0</span>
+                </div>
+                <div class="task-list" id="inprogress" ondrop="drop(event)" ondragover="allowDrop(event)"
+                    ondragleave="dragLeave(event)"></div>
+            </div>
+
+            <!-- Done Column -->
+            <div class="kanban-column">
+                <div class="column-header">
+                    <div class="column-title">
+                        <span>✅</span>
+                        <span>Completadas</span>
+                    </div>
+                    <span class="column-count" id="count-done">0</span>
+                </div>
+                <div class="task-list" id="done" ondrop="drop(event)" ondragover="allowDrop(event)"
+                    ondragleave="dragLeave(event)"></div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- New Task Modal -->
+    <div class="modal-overlay" id="task-modal">
+        <div class="task-modal">
+            <h2 style="margin-bottom: 24px;">Nueva Tarea</h2>
+
+            <form id="task-form" onsubmit="createTask(event)">
+                <div class="mb-3">
+                    <label style="display: block; margin-bottom: 8px; font-weight: 600;">Título *</label>
+                    <input type="text" id="task-title" required placeholder="Ej: Crear sistema de monedas"
+                        style="width: 100%; padding: 10px; border-radius: 8px; border: 2px solid var(--surface); background: var(--surface); color: var(--text-primary);">
+                </div>
+
+                <div class="mb-3">
+                    <label style="display: block; margin-bottom: 8px; font-weight: 600;">Descripción</label>
+                    <textarea id="task-desc" rows="3" placeholder="Detalles adicionales..."
+                        style="width: 100%; padding: 10px; border-radius: 8px; border: 2px solid var(--surface); background: var(--surface); color: var(--text-primary);"></textarea>
+                </div>
+
+                <div class="grid grid-2 gap-3 mb-3">
+                    <div>
+                        <label style="display: block; margin-bottom: 8px; font-weight: 600;">Prioridad</label>
+                        <select id="task-priority"
+                            style="width: 100%; padding: 10px; border-radius: 8px; border: 2px solid var(--surface); background: var(--surface); color: var(--text-primary);">
+                            <option value="high">Alta</option>
+                            <option value="medium" selected>Media</option>
+                            <option value="low">Baja</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label style="display: block; margin-bottom: 8px; font-weight: 600;">Categoría</label>
+                        <select id="task-category"
+                            style="width: 100%; padding: 10px; border-radius: 8px; border: 2px solid var(--surface); background: var(--surface); color: var(--text-primary);">
+                            <option value="blueprint">Blueprint</option>
+                            <option value="scripting" selected>Scripting</option>
+                            <option value="testing">Testing</option>
+                            <option value="art">Art/Design</option>
+                            <option value="polish">Polish</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="mb-4">
+                    <label style="display: block; margin-bottom: 8px; font-weight: 600;">Estimación de tiempo</label>
+                    <select id="task-estimate"
+                        style="width: 100%; padding: 10px; border-radius: 8px; border: 2px solid var(--surface); background: var(--surface); color: var(--text-primary);">
+                        <option value="1">1 hora</option>
+                        <option value="2" selected>2 horas</option>
+                        <option value="4">4 horas</option>
+                        <option value="8">8 horas</option>
+                        <option value="16">16 horas</option>
+                    </select>
+                </div>
+
+                <div class="flex gap-2">
+                    <button type="submit" class="btn btn-primary" style="flex: 1;">Crear Tarea</button>
+                    <button type="button" onclick="closeModal()" class="btn btn-outline">Cancelar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="../js/main.js"></script>
+    <script>
+        let tasks = JSON.parse(localStorage.getItem('roblox_tasks')) || [];
+        let taskIdCounter = tasks.length > 0 ? Math.max(...tasks.map(t => t.id)) + 1 : 1;
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            renderTasks();
+            updateStats();
+        });
+
+        // Open modal
+        function openNewTaskModal() {
+            document.getElementById('task-modal').classList.add('active');
+        }
+
+        // Close modal
+        function closeModal() {
+            document.getElementById('task-modal').classList.remove('active');
+            document.getElementById('task-form').reset();
+        }
+
+        // Create task
+        function createTask(event) {
+            event.preventDefault();
+
+            const task = {
+                id: taskIdCounter++,
+                title: document.getElementById('task-title').value,
+                description: document.getElementById('task-desc').value,
+                priority: document.getElementById('task-priority').value,
+                category: document.getElementById('task-category').value,
+                estimate: parseInt(document.getElementById('task-estimate').value),
+                status: 'todo',
+                createdAt: new Date().toISOString()
+            };
+
+            tasks.push(task);
+            saveTasks();
+            renderTasks();
+            updateStats();
+            closeModal();
+
+            ProgressTracker.showNotification('Tarea creada', 'success');
+
+            // Check for badge
+            if (tasks.length >= 10) {
+                unlockTaskMasterBadge();
+            }
+        }
+
+        // Save tasks
+        function saveTasks() {
+            localStorage.setItem('roblox_tasks', JSON.stringify(tasks));
+        }
+
+        // Render tasks
+        function renderTasks() {
+            // Clear columns
+            document.getElementById('todo').innerHTML = '';
+            document.getElementById('inprogress').innerHTML = '';
+            document.getElementById('done').innerHTML = '';
+
+            // Filter tasks
+            const searchTerm = document.getElementById('search-tasks').value.toLowerCase();
+            const filterPriority = document.getElementById('filter-priority').value;
+            const filterCategory = document.getElementById('filter-category').value;
+
+            const filteredTasks = tasks.filter(task => {
+                const matchesSearch = task.title.toLowerCase().includes(searchTerm) ||
+                    task.description.toLowerCase().includes(searchTerm);
+                const matchesPriority = !filterPriority || task.priority === filterPriority;
+                const matchesCategory = !filterCategory || task.category === filterCategory;
+
+                return matchesSearch && matchesPriority && matchesCategory;
+            });
+
+            // Render filtered tasks
+            filteredTasks.forEach(task => {
+                const taskCard = createTaskCard(task);
+                document.getElementById(task.status).appendChild(taskCard);
+            });
+
+            // Update counts
+            document.getElementById('count-todo').textContent =
+                filteredTasks.filter(t => t.status === 'todo').length;
+            document.getElementById('count-inprogress').textContent =
+                filteredTasks.filter(t => t.status === 'inprogress').length;
+            document.getElementById('count-done').textContent =
+                filteredTasks.filter(t => t.status === 'done').length;
+        }
+
+        // Create task card
+        function createTaskCard(task) {
+            const card = document.createElement('div');
+            card.className = 'task-card';
+            card.draggable = true;
+            card.dataset.taskId = task.id;
+            card.ondragstart = drag;
+
+            const priorityLabels = {
+                high: 'Alta',
+                medium: 'Media',
+                low: 'Baja'
+            };
+
+            const categoryLabels = {
+                blueprint: 'Blueprint',
+                scripting: 'Scripting',
+                testing: 'Testing',
+                art: 'Art/Design',
+                polish: 'Polish'
+            };
+
+            card.innerHTML = `
+        <div class="task-header">
+          <div class="task-title">${task.title}</div>
+        </div>
+        ${task.description ? `<div class="task-description">${task.description}</div>` : ''}
+        <div class="task-meta">
+          <span class="priority-badge priority-${task.priority}">${priorityLabels[task.priority]}</span>
+          <span class="category-badge">${categoryLabels[task.category]}</span>
+          <span class="estimate-badge">⏱️ ${task.estimate}h</span>
+        </div>
+        <div class="task-actions">
+          <button onclick="deleteTask(${task.id})" class="btn btn-ghost btn-sm" style="font-size: 12px;">
+            🗑️ Eliminar
+          </button>
+        </div>
+      `;
+
+            return card;
+        }
+
+        // Drag and drop
+        function drag(ev) {
+            ev.dataTransfer.setData('taskId', ev.target.dataset.taskId);
+            ev.target.classList.add('dragging');
+        }
+
+        function allowDrop(ev) {
+            ev.preventDefault();
+            ev.currentTarget.classList.add('drag-over');
+        }
+
+        function dragLeave(ev) {
+            ev.currentTarget.classList.remove('drag-over');
+        }
+
+        function drop(ev) {
+            ev.preventDefault();
+            ev.currentTarget.classList.remove('drag-over');
+
+            const taskId = parseInt(ev.dataTransfer.getData('taskId'));
+            const newStatus = ev.currentTarget.id;
+
+            const task = tasks.find(t => t.id === taskId);
+            if (task) {
+                task.status = newStatus;
+                saveTasks();
+                renderTasks();
+                updateStats();
+
+                ProgressTracker.showNotification('Tarea movida', 'info');
+            }
+
+            // Remove dragging class
+            document.querySelectorAll('.dragging').forEach(el => {
+                el.classList.remove('dragging');
+            });
+        }
+
+        // Delete task
+        function deleteTask(id) {
+            if (!confirm('¿Eliminar esta tarea?')) return;
+
+            tasks = tasks.filter(t => t.id !== id);
+            saveTasks();
+            renderTasks();
+            updateStats();
+
+            ProgressTracker.showNotification('Tarea eliminada', 'info');
+        }
+
+        // Filter tasks
+        function filterTasks() {
+            renderTasks();
+        }
+
+        // Update stats
+        function updateStats() {
+            const total = tasks.length;
+            const completed = tasks.filter(t => t.status === 'done').length;
+            const progress = total > 0 ? Math.round((completed / total) * 100) : 0;
+            const totalTime = tasks.filter(t => t.status !== 'done').reduce((sum, t) => sum + t.estimate, 0);
+
+            document.getElementById('stat-total').textContent = total;
+            document.getElementById('stat-completed').textContent = completed;
+            document.getElementById('stat-progress').textContent = progress + '%';
+            document.getElementById('stat-time').textContent = totalTime + 'h';
+        }
+
+        // Export to Markdown
+        function exportToMarkdown() {
+            let md = '# 📋 Planificación del Proyecto\n\n';
+
+            md += '## ✅ Estadísticas\n\n';
+            md += `- Total de tareas: ${tasks.length}\n`;
+            md += `- Completadas: ${tasks.filter(t => t.status === 'done').length}\n`;
+            md += `- Progreso: ${document.getElementById('stat-progress').textContent}\n`;
+            md += `- Tiempo estimado restante: ${document.getElementById('stat-time').textContent}\n\n`;
+
+            const statuses = {
+                todo: '📝 Por Hacer',
+                inprogress: '⚡ En Progreso',
+                done: '✅ Completadas'
+            };
+
+            Object.entries(statuses).forEach(([status, title]) => {
+                const statusTasks = tasks.filter(t => t.status === status);
+                if (statusTasks.length > 0) {
+                    md += `## ${title}\n\n`;
+                    statusTasks.forEach(task => {
+                        md += `### ${task.title}\n`;
+                        if (task.description) md += `${task.description}\n`;
+                        md += `- **Prioridad**: ${task.priority}\n`;
+                        md += `- **Categoría**: ${task.category}\n`;
+                        md += `- **Estimación**: ${task.estimate}h\n\n`;
+                    });
+                }
+            });
+
+            // Download
+            const blob = new Blob([md], { type: 'text/markdown' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'planificacion-proyecto.md';
+            a.click();
+
+            ProgressTracker.showNotification('Markdown exportado', 'success');
+        }
+
+        // Export to JSON
+        function exportToJSON() {
+            const data = {
+                exportDate: new Date().toISOString(),
+                stats: {
+                    total: tasks.length,
+                    completed: tasks.filter(t => t.status === 'done').length,
+                    progress: document.getElementById('stat-progress').textContent
+                },
+                tasks: tasks
+            };
+
+            const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'planificacion-proyecto.json';
+            a.click();
+
+            ProgressTracker.showNotification('JSON exportado', 'success');
+        }
+
+        // Clear all tasks
+        function clearAllTasks() {
+            if (!confirm('¿Eliminar TODAS las tareas? Esta acción no se puede deshacer.')) return;
+
+            tasks = [];
+            taskIdCounter = 1;
+            saveTasks();
+            renderTasks();
+            updateStats();
+
+            ProgressTracker.showNotification('Todas las tareas eliminadas', 'info');
+        }
+
+        // Unlock badge
+        function unlockTaskMasterBadge() {
+            const progress = ProgressTracker.getProgress();
+            if (!progress.badges.includes('task_master')) {
+                progress.badges.push('task_master');
+                StorageManager.set(StorageManager.KEYS.PROGRESS, progress);
+                ProgressTracker.showBadgeNotification('Organizador Pro');
+            }
+        }
+    </script>
+</body>
+
+</html>

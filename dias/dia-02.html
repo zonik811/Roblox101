@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Día 2: De la Idea al Concepto - Curso Roblox Game Development">
+    <title>Día 2: De la Idea al Concepto | Curso Roblox</title>
+
+    <link rel="stylesheet" href="../css/main.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="../css/pages.css">
+
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💡</text></svg>">
+
+    <style>
+        .content-image {
+            width: 100%;
+            max-width: 600px;
+            height: auto;
+            border-radius: 8px;
+            margin: 20px auto;
+            display: block;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .small-image {
+            max-width: 400px;
+        }
+
+        .image-caption {
+            text-align: center;
+            font-size: 0.9em;
+            color: #666;
+            margin-top: 8px;
+            font-style: italic;
+        }
+
+        .brainstorm-visual {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .brainstorm-card {
+            background: linear-gradient(135deg, rgba(230, 57, 70, 0.05), rgba(241, 250, 140, 0.05));
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+            border: 2px dashed rgba(230, 57, 70, 0.3);
+        }
+
+        .brainstorm-card h4 {
+            margin-bottom: 10px;
+            color: var(--primary);
+        }
+
+        .concept-example {
+            background: rgb(68, 0, 100);
+            border-left: 4px solid var(--accent);
+            padding: 20px;
+            margin: 20px 0;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+
+        .concept-example strong {
+            color: var(--primary);
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="main-header">
+        <div class="container nav-container">
+            <a href="../index.html" class="logo">
+                <div class="logo-icon">🎮</div>
+                <span>Roblox Dev</span>
+            </a>
+
+            <nav class="main-nav">
+                <ul class="nav-links">
+                    <li><a href="../index.html" class="nav-link">Inicio</a></li>
+                    <li><a href="../dashboard.html" class="nav-link">Dashboard</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <header class="day-header">
+        <div class="container">
+            <nav class="day-nav">
+                <a href="dia-01.html" class="btn btn-ghost" style="color: white;">
+                    ← Día 1
+                </a>
+                <a href="dia-03.html" class="btn btn-outline" style="color: white; border-color: white;">
+                    Día 3 →
+                </a>
+            </nav>
+
+            <h1 class="day-title">Día 2: De la Idea al Concepto</h1>
+
+            <div class="day-meta">
+                <span class="badge badge-primary" style="background: white; color: var(--primary);">Día 2/21</span>
+                <span class="phase-badge"
+                    style="background: rgba(255,255,255,0.2); color: white; border-color: white;">Fase 1:
+                    Fundamentos</span>
+                <span style="color: rgba(255,255,255,0.9);">⏱️ 60-75 minutos</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="container" style="padding: var(--space-6) var(--space-2);">
+
+        <div class="day-objectives" data-animate="fadeIn">
+            <h3>🎯 Objetivos de Aprendizaje</h3>
+            <ul class="objectives-list">
+                <li>Aplicar técnicas de brainstorming para generar ideas de juegos</li>
+                <li>Definir el concepto core: género, público objetivo, mecánica principal</li>
+                <li>Crear un one-page concept efectivo (elevator pitch)</li>
+                <li>Evaluar y seleccionar la mejor idea para desarrollar</li>
+            </ul>
+        </div>
+
+        <div class="day-content">
+
+            <section data-animate="fadeIn">
+                <h2>💡 Generación de Ideas: Brainstorming</h2>
+
+                <img src="https://images.unsplash.com/photo-1533749047139-189de3cf06d3?w=800&q=80"
+                    alt="Creative brainstorming lightbulb concept" class="content-image">
+                <p class="image-caption">La creatividad surge cuando generamos muchas ideas sin juzgarlas</p>
+
+                <p>
+                    El brainstorming es el proceso de <strong>generar muchas ideas sin juzgarlas</strong> inicialmente.
+                    La clave es cantidad sobre calidad al principio.
+                </p>
+
+                <div class="card">
+                    <h3>🧠 Técnicas de Brainstorming</h3>
+
+                    <div class="brainstorm-visual">
+                        <div class="brainstorm-card">
+                            <h4>🤔 ¿Y si...?</h4>
+                            <p style="font-size: 0.9em;">Pregunta hipotética para explorar posibilidades</p>
+                        </div>
+                        <div class="brainstorm-card">
+                            <h4>🔀 Combinar</h4>
+                            <p style="font-size: 0.9em;">Mezcla elementos de diferentes juegos</p>
+                        </div>
+                        <div class="brainstorm-card">
+                            <h4>🎯 Limitaciones</h4>
+                            <p style="font-size: 0.9em;">Usa restricciones para impulsar creatividad</p>
+                        </div>
+                    </div>
+
+                    <h4>1. Pregúntate "¿Y si...?"</h4>
+                    <ul>
+                        <li>¿Y si combinas dos géneros? (Ej: Obby + Horror)</li>
+                        <li>¿Y si inviertes un concepto conocido? (Ej: En vez de escapar de zombies, eres el zombie)
+                        </li>
+                        <li>¿Y si agregas un twist único? (Ej: Gravity switch, control de tiempo)</li>
+                    </ul>
+
+                    <h4>2. Combina Elementos</h4>
+                    <p>Toma elementos de diferentes juegos y combínalos:</p>
+                    <pre><code>Mecánica de [Juego A] + Temática de [Juego B] + Estética de [Juego C]
+Ejemplo: Parkour de Tower of Hell + Temática espacial + Estética neon</code></pre>
+
+                    <h4>3. Empieza con las Limitaciones</h4>
+                    <ul>
+                        <li>"Debe ser multijugador"</li>
+                        <li>"Solo puedo usar formas básicas (cubos, esferas)"</li>
+                        <li>"El jugador no puede correr, solo saltar"</li>
+                    </ul>
+                </div>
+
+                <img src="https://images.unsplash.com/photo-1484480974693-6ca0a78fb36b?w=800&q=80"
+                    alt="Notebook with planning sketches" class="content-image small-image">
+                <p class="image-caption">Documenta todas tus ideas, incluso las más locas</p>
+            </section>
+
+            <section data-animate="fadeIn">
+                <h2>🎯 Definir el Concepto Core</h2>
+                <p>
+                    Una vez tienes ideas, debes <strong>refinarlas en un concepto sólido</strong>. Un concepto core
+                    responde estas preguntas:
+                </p>
+
+                <img src="https://images.unsplash.com/photo-1557425955-df376b5903c8?w=800&q=80"
+                    alt="Game design planning process" class="content-image">
+                <p class="image-caption">Define claramente qué hace único a tu juego</p>
+
+                <div class="grid grid-2">
+                    <div class="card">
+                        <h4>1️⃣ ¿Qué género es?</h4>
+                        <p class="text-secondary">Obby, Tycoon, Simulator, RPG, Social, etc.</p>
+                        <div class="alert alert-info">
+                            💡 Puedes mezclar géneros: "Obby + Horror" o "Tycoon + RPG"
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <h4>2️⃣ ¿Quién es el público objetivo?</h4>
+                        <p class="text-secondary">Edad, intereses, nivel de habilidad</p>
+                        <div class="alert alert-info">
+                            💡 Ejemplo: "Niños 8-12 que les gustan desafíos casuales"
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <h4>3️⃣ ¿Cuál es la mecánica principal?</h4>
+                        <p class="text-secondary">La actividad que el jugador repetirá una y otra vez</p>
+                        <div class="alert alert-info">
+                            💡 Ejemplo: "Saltar entre plataformas mientras recolectas cristales"
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <h4>4️⃣ ¿Qué lo hace único?</h4>
+                        <p class="text-secondary">Tu propuesta de valor única (USP)</p>
+                        <div class="alert alert-info">
+                            💡 Ejemplo: "Gravedad cambiante en cada nivel"
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section data-animate="fadeIn">
+                <h2>📄 One-Page Concept</h2>
+                <p>
+                    Un <strong>one-page concept</strong> es un documento de una página que resume tu juego. Es tu
+                    "elevator pitch" en formato escrito.
+                </p>
+
+                <img src="https://images.unsplash.com/photo-1586281380349-632531db7ed4?w=800&q=80"
+                    alt="Document and concept planning" class="content-image small-image">
+                <p class="image-caption">Tu elevator pitch debe capturar la esencia del juego en 30 segundos</p>
+
+                <div class="card" style="background: var(--surface);">
+                    <h3>📋 Plantilla de One-Page Concept</h3>
+
+                    <div class="flex-col gap-3">
+                        <div>
+                            <strong>Título:</strong> [Nombre del juego]
+                        </div>
+                        <div>
+                            <strong>Género:</strong> [Género principal]
+                        </div>
+                        <div>
+                            <strong>Público Objetivo:</strong> [Edad e intereses]
+                        </div>
+                        <div>
+                            <strong>Mecánica Principal:</strong> [En 1-2 oraciones, la actividad core]
+                        </div>
+                        <div>
+                            <strong>Elevator Pitch (30 segundos):</strong>
+                            <p class="text-secondary">[Vende tu juego. ¿Por qué alguien querría jugarlo? ¿Qué lo hace
+                                especial?]</p>
+                        </div>
+                        <div>
+                            <strong>Inspiración/Referencias:</strong> [Juegos similares o que te inspiran]
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-4">
+                    <h4>Ejemplo Real:</h4>
+                    <div class="concept-example">
+                        <strong>Título:</strong> Crystal Dash<br><br>
+                        <strong>Género:</strong> Obby + Colección<br><br>
+                        <strong>Público:</strong> Jugadores 10-16 años que aman desafíos y competencia<br><br>
+                        <strong>Mecánica:</strong> Los jugadores saltan entre plataformas flotantes en el cielo mientras
+                        recolectan cristales brillantes. Cada cristal aumenta tu velocidad, haciendo el juego más
+                        difícil pero emocionante.<br><br>
+                        <strong>Pitch:</strong> ¿Tower of Hell pero con un twist? En Crystal Dash, entre más cristales
+                        recolectas, más rápido vas. Compite contra tus amigos para ver quién llega más lejos antes de
+                        caer. Simple de aprender, imposible de dominar.<br><br>
+                        <strong>Inspiración:</strong> Tower of Hell, Speed Run 4
+                    </div>
+                </div>
+
+                <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?w=800&q=80"
+                    alt="Team collaboration and brainstorming" class="content-image">
+                <p class="image-caption">Comparte tu concepto con otros para obtener feedback valioso</p>
+            </section>
+
+            <section data-animate="fadeIn">
+                <h2>✅ Evaluar tus Ideas</h2>
+                <p>No todas las ideas son iguales. Usa estos criterios para evaluar:</p>
+
+                <div class="grid grid-2">
+                    <div class="card">
+                        <h4>¿Es técnicamente factible?</h4>
+                        <p class="text-secondary">¿Puedes realmente construirlo con tus habilidades actuales o
+                            pronto-a-adquirir?</p>
+                    </div>
+
+                    <div class="card">
+                        <h4>¿Es divertido?</h4>
+                        <p class="text-secondary">¿La mecánica core suena emocionante de repetir?</p>
+                    </div>
+
+                    <div class="card">
+                        <h4>¿Tiene potencial de retención?</h4>
+                        <p class="text-secondary">¿El jugador querrá volver a jugar?</p>
+                    </div>
+
+                    <div class="card">
+                        <h4>¿Es único?</h4>
+                        <p class="text-secondary">¿Qué lo diferencia de otros juegos similares?</p>
+                    </div>
+                </div>
+
+                <img src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=800&q=80"
+                    alt="Evaluation and decision making" class="content-image small-image">
+                <p class="image-caption">Evalúa objetivamente cada idea antes de comprometerte</p>
+            </section>
+
+            <section data-animate="fadeIn">
+                <h2>📝 Ejercicio del Día</h2>
+
+                <div class="card"
+                    style="background: linear-gradient(135deg, rgba(230, 57, 70, 0.1), rgba(241, 250, 140, 0.1));">
+                    <div class="card-header">
+                        <h3 class="card-title">💡 Crea 3 Conceptos y Elige Uno</h3>
+                    </div>
+                    <div class="card-body">
+                        <img src="https://images.unsplash.com/photo-1517842645767-c639042777db?w=800&q=80"
+                            alt="Creative game development workspace" class="content-image">
+
+                        <p><strong>Paso 1:</strong> Genera al menos 3 conceptos de juego diferentes usando las técnicas
+                            de brainstorming.</p>
+                        <p><strong>Paso 2:</strong> Para cada concepto, completa un one-page concept usando la
+                            herramienta.</p>
+                        <p><strong>Paso 3:</strong> Evalúa los 3 conceptos y selecciona el mejor para desarrollar.</p>
+                        <p><strong>Paso 4:</strong> Ese concepto elegido será el que desarrolles durante todo el curso.
+                        </p>
+
+                        <div class="alert alert-warning mt-3">
+                            ⚠️ <strong>Importante:</strong> Elige una idea que te EMOCIONE. Pasarás las próximas semanas
+                            trabajando en ella.
+                        </div>
+
+                        <div class="mt-4">
+                            <a href="../herramientas/concept-creator.html" class="btn btn-primary">
+                                💡 Abrir Generador de Conceptos
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section data-animate="fadeIn">
+                <h2>💭 Consejos Adicionales</h2>
+
+                <img src="https://images.unsplash.com/photo-1499750310107-5fef28a66643?w=800&q=80"
+                    alt="Laptop and coffee creative workspace" class="content-image small-image">
+                <p class="image-caption">El proceso creativo requiere tiempo y paciencia</p>
+
+                <div class="accordion">
+                    <div class="accordion-item">
+                        <button class="accordion-header">
+                            <span>🎯 Empieza Simple</span>
+                            <span class="accordion-icon">▼</span>
+                        </button>
+                        <div class="accordion-content">
+                            <div class="accordion-body">
+                                <p>Tu primer juego no tiene que ser el próximo Adopt Me!. Es mejor hacer un juego simple
+                                    MUY BIEN que un juego complejo a medias.</p>
+                                <p>Ejemplo: Un obby bien diseñado con 10 niveles pulidos > un RPG complejo sin terminar
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item">
+                        <button class="accordion-header">
+                            <span>🔄 Itera y Refina</span>
+                            <span class="accordion-icon">▼</span>
+                        </button>
+                        <div class="accordion-content">
+                            <div class="accordion-body">
+                                <p>Tu primer concepto probablemente no será perfecto. Está bien modificarlo y refinarlo
+                                    a medida que aprendes más.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item">
+                        <button class="accordion-header">
+                            <span>❤️ Haz lo que Amas</span>
+                            <span class="accordion-icon">▼</span>
+                        </button>
+                        <div class="accordion-content">
+                            <div class="accordion-body">
+                                <p>No hagas un juego solo porque es popular. Haz algo que TÚ querrías jugar. La pasión
+                                    se refleja en el producto final.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+
+        <div class="day-footer" data-animate="fadeIn">
+            <div class="completion-checkbox" id="completion-checkbox">
+                <input type="checkbox" id="day-complete" onchange="toggleDayCompletion(2)">
+                <label for="day-complete">Marcar día como completado</label>
+            </div>
+
+            <div class="flex gap-2">
+                <a href="dia-01.html" class="btn btn-ghost">
+                    ← Día 1
+                </a>
+                <a href="dia-03.html" class="btn btn-primary">
+                    Día 3: Game Design Document →
+                </a>
+            </div>
+        </div>
+
+    </main>
+
+    <script src="../js/main.js"></script>
+    <script>
+        window.addEventListener('DOMContentLoaded', () => {
+            const checkbox = document.getElementById('day-complete');
+            const container = document.getElementById('completion-checkbox');
+
+            if (ProgressTracker.isDayCompleted(2)) {
+                checkbox.checked = true;
+                container.classList.add('checked');
+            }
+        });
+
+        function toggleDayCompletion(dayNumber) {
+            const checkbox = document.getElementById('day-complete');
+            const container = document.getElementById('completion-checkbox');
+
+            if (checkbox.checked) {
+                ProgressTracker.completeDay(dayNumber);
+                container.classList.add('checked');
+            } else {
+                ProgressTracker.uncompleteDay(dayNumber);
+                container.classList.remove('checked');
+            }
+
+            updateProgressDisplays();
+        }
+
+        // Accordion functionality
+        document.querySelectorAll('.accordion-header').forEach(header => {
+            header.addEventListener('click', () => {
+                const item = header.parentElement;
+                const isActive = item.classList.contains('active');
+
+                // Close all accordions
+                document.querySelectorAll('.accordion-item').forEach(i => {
+                    i.classList.remove('active');
+                });
+
+                // Open clicked accordion if it wasn't active
+                if (!isActive) {
+                    item.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>

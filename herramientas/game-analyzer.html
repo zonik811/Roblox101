@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Analizador de juegos de Roblox. Estudia mecánicas, estética y diseño de tus juegos favoritos.">
+    <title>Analizador de Juegos | Curso Roblox</title>
+
+    <link rel="stylesheet" href="../css/main.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="../css/pages.css">
+
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔍</text></svg>">
+</head>
+
+<body>
+
+    <header class="main-header">
+        <div class="container nav-container">
+            <a href="../index.html" class="logo">
+                <div class="logo-icon">🎮</div>
+                <span>Roblox Dev</span>
+            </a>
+
+            <nav class="main-nav">
+                <ul class="nav-links">
+                    <li><a href="../index.html" class="nav-link">Inicio</a></li>
+                    <li><a href="../dashboard.html" class="nav-link">Mi Progreso</a></li>
+                </ul>
+
+                <div class="nav-actions">
+                    <button onclick="saveAnalysis()" class="btn btn-success btn-sm">
+                        💾 Guardar
+                    </button>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container" style="padding: var(--space-6) var(--space-2); max-width: 1000px;">
+
+        <div class="flex-between mb-4" data-animate="fadeIn">
+            <div>
+                <h1>🔍 Analizador de Juegos</h1>
+                <p class="text-secondary">Analiza juegos de Roblox para aprender de sus mecánicas y diseño.</p>
+            </div>
+        </div>
+
+        <div class="alert alert-info mb-4" data-animate="fadeIn">
+            📚 <strong>Ejercicio Día 1:</strong> Analiza 3 juegos de Roblox que te gusten y extrae aprendizajes.
+        </div>
+
+        <div class="tabs mb-4" data-animate="fadeIn">
+            <button class="tab active" data-tab="game-1">Juego 1</button>
+            <button class="tab" data-tab="game-2">Juego 2</button>
+            <button class="tab" data-tab="game-3">Juego 3</button>
+            <button class="tab" data-tab="comparison">Comparación</button>
+        </div>
+
+        <!-- Game 1 -->
+        <div id="game-1" class="tab-content active">
+            <div class="card" data-animate="fadeIn">
+                <div class="card-header">
+                    <h2 class="card-title">🎮 Análisis de Juego #1</h2>
+                </div>
+                <div class="card-body">
+                    <form class="game-analysis-form" data-game="1">
+
+                        <div class="input-group">
+                            <label class="input-label">Nombre del Juego *</label>
+                            <input type="text" class="input-field game-name" placeholder="Ej: Tower of Hell" required>
+                        </div>
+
+                        <div class="input-group">
+                            <label class="input-label">Género *</label>
+                            <input type="text" class="input-field game-genre" placeholder="Ej: Obby" required>
+                        </div>
+
+                        <div class="input-group">
+                            <label class="input-label">Mecánicas Principales *</label>
+                            <textarea class="textarea-field game-mechanics" rows="4"
+                                placeholder="Lista las mecánicas principales:&#10;- Saltar entre plataformas&#10;- Evitar obstáculos&#10;- Competir contra el tiempo"
+                                required></textarea>
+                        </div>
+
+                        <div class="input-group">
+                            <label class="input-label">Estética Visual *</label>
+                            <textarea class="textarea-field game-aesthetic" rows="3"
+                                placeholder="Describe el estilo visual, colores, iluminación" required></textarea>
+                        </div>
+
+                        <div class="input-group">
+                            <label class="input-label">Narrativa / Tema</label>
+                            <textarea class="textarea-field game-narrative" rows="2"
+                                placeholder="¿Hay una historia? ¿Qué tema tiene?"></textarea>
+                        </div>
+
+                        <div class="input-group">
+                            <label class="input-label">Tecnología / Características Técnicas</label>
+                            <textarea class="textarea-field game-tech" rows="3"
+                                placeholder="¿Qué características técnicas destacan?&#10;Ej: Multijugador masivo, física realista, UI innovadora"></textarea>
+                        </div>
+
+                        <div class="input-group">
+                            <label class="input-label">¿Qué hace que sea popular? *</label>
+                            <textarea class="textarea-field game-popularity" rows="3"
+                                placeholder="¿Por qué crees que este juego es exitoso?" required></textarea>
+                        </div>
+
+                        <div class="input-group">
+                            <label class="input-label">Aspectos a Aprender / Inspiración</label>
+                            <textarea class="textarea-field game-lessons" rows="4"
+                                placeholder="¿Qué puedes aprender de este juego? ¿Qué te llevarías para tu propio proyecto?"></textarea>
+                        </div>
+
+                        <div class="input-group">
+                            <label class="input-label">Debilidades / Áreas de Mejora</label>
+                            <textarea class="textarea-field game-weaknesses" rows="3"
+                                placeholder="¿Qué podría mejorarse? ¿Qué no te gustó?"></textarea>
+                        </div>
+
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Game 2 -->
+        <div id="game-2" class="tab-content">
+            <div class="card" data-animate="fadeIn">
+                <div class="card-header">
+                    <h2 class="card-title">🎮 Análisis de Juego #2</h2>
+                </div>
+                <div class="card-body">
+                    <form class="game-analysis-form" data-game="2">
+                        <div class="input-group">
+                            <label class="input-label">Nombre del Juego *</label>
+                            <input type="text" class="input-field game-name" placeholder="Ej: Adopt Me!" required>
+                        </div>
+
+                        <div class="input-group">
+                            <label class="input-label">Género *</label>
+                            <input type="text" class="input-field game-genre" placeholder="Ej: Simulator/Social"
+                                required>
+                        </div>
+
+                        <div class="input-group">
+                            <label class="input-label">Mecánicas Principales *</label>
+                            <textarea class="textarea-field game-mechanics" rows="4" required></textarea>
+                        </div>
+
+                        <div class="input-group">
+                            <label class="input-label">Estética Visual *</label>
+                            <textarea class="textarea-field game-aesthetic" rows="3" required></textarea>
+                        </div>
+
+                        <div class="input-group">
+                            <label class="input-label">Narrativa / Tema</label>
+                            <textarea class="textarea-field game-narrative" rows="2"></textarea>
+                        </div>
+
+                        <div class="input-group">
+                            <label class="input-label">Tecnología / Características Técnicas</label>
+                            <textarea class="textarea-field game-tech" rows="3"></textarea>
+                        </div>
+
+                        <div class="input-group">
+                            <label class="input-label">¿Qué hace que sea popular? *</label>
+                            <textarea class="textarea-field game-popularity" rows="3" required></textarea>
+                        </div>
+
+                        <div class="input-group">
+                            <label class="input-label">Aspectos a Aprender / Inspiración</label>
+                            <textarea class="textarea-field game-lessons" rows="4"></textarea>
+                        </div>
+
+                        <div class="input-group">
+                            <label class="input-label">Debilidades / Áreas de Mejora</label>
+                            <textarea class="textarea-field game-weaknesses" rows="3"></textarea>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Game 3 -->
+        <div id="game-3" class="tab-content">
+            <div class="card" data-animate="fadeIn">
+                <div class="card-header">
+                    <h2 class="card-title">🎮 Análisis de Juego #3</h2>
+                </div>
+                <div class="card-body">
+                    <form class="game-analysis-form" data-game="3">
+                        <div class="input-group">
+                            <label class="input-label">Nombre del Juego *</label>
+                            <input type="text" class="input-field game-name" placeholder="Ej: Jailbreak" required>
+                        </div>
+
+                        <div class="input-group">
+                            <label class="input-label">Género *</label>
+                            <input type="text" class="input-field game-genre" placeholder="Ej: Action/Adventure"
+                                required>
+                        </div>
+
+                        <div class="input-group">
+                            <label class="input-label">Mecánicas Principales *</label>
+                            <textarea class="textarea-field game-mechanics" rows="4" required></textarea>
+                        </div>
+
+                        <div class="input-group">
+                            <label class="input-label">Estética Visual *</label>
+                            <textarea class="textarea-field game-aesthetic" rows="3" required></textarea>
+                        </div>
+
+                        <div class="input-group">
+                            <label class="input-label">Narrativa / Tema</label>
+                            <textarea class="textarea-field game-narrative" rows="2"></textarea>
+                        </div>
+
+                        <div class="input-group">
+                            <label class="input-label">Tecnología / Características Técnicas</label>
+                            <textarea class="textarea-field game-tech" rows="3"></textarea>
+                        </div>
+
+                        <div class="input-group">
+                            <label class="input-label">¿Qué hace que sea popular? *</label>
+                            <textarea class="textarea-field game-popularity" rows="3" required></textarea>
+                        </div>
+
+                        <div class="input-group">
+                            <label class="input-label">Aspectos a Aprender / Inspiración</label>
+                            <textarea class="textarea-field game-lessons" rows="4"></textarea>
+                        </div>
+
+                        <div class="input-group">
+                            <label class="input-label">Debilidades / Áreas de Mejora</label>
+                            <textarea class="textarea-field game-weaknesses" rows="3"></textarea>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Comparison Tab -->
+        <div id="comparison" class="tab-content">
+            <div class="card" data-animate="fadeIn">
+                <div class="card-header">
+                    <h2 class="card-title">📊 Comparación y Conclusiones</h2>
+                </div>
+                <div class="card-body">
+                    <div id="comparison-content">
+                        <p class="text-secondary">Completa los análisis de al menos 2 juegos para ver la comparación.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Actions -->
+        <div class="flex gap-3 mt-4">
+            <button onclick="saveAnalysis()" class="btn btn-primary btn-lg">
+                💾 Guardar Análisis
+            </button>
+            <button onclick="generateComparison()" class="btn btn-secondary btn-lg">
+                📊 Generar Comparación
+            </button>
+            <button onclick="exportAnalysis()" class="btn btn-outline btn-lg">
+                📄 Exportar
+            </button>
+        </div>
+
+    </main>
+
+    <script src="../js/main.js"></script>
+    <script>
+        const ANALYSIS_KEY = 'roblox_game_analysis';
+
+        // Load saved analysis
+        window.addEventListener('DOMContentLoaded', () => {
+            loadAnalysis();
+        });
+
+        // Collect data from all forms
+        function collectAllData() {
+            const games = [];
+
+            for (let i = 1; i <= 3; i++) {
+                const form = document.querySelector(`[data-game="${i}"]`);
+                const data = {
+                    name: form.querySelector('.game-name').value,
+                    genre: form.querySelector('.game-genre').value,
+                    mechanics: form.querySelector('.game-mechanics').value,
+                    aesthetic: form.querySelector('.game-aesthetic').value,
+                    narrative: form.querySelector('.game-narrative').value,
+                    tech: form.querySelector('.game-tech').value,
+                    popularity: form.querySelector('.game-popularity').value,
+                    lessons: form.querySelector('.game-lessons').value,
+                    weaknesses: form.querySelector('.game-weaknesses').value
+                };
+
+                if (data.name) {
+                    games.push(data);
+                }
+            }
+
+            return games;
+        }
+
+        // Save analysis
+        function saveAnalysis() {
+            const games = collectAllData();
+
+            if (games.length === 0) {
+                alert('Completa al menos un análisis antes de guardar.');
+                return;
+            }
+
+            const analysis = {
+                games,
+                savedAt: new Date().toISOString()
+            };
+
+            StorageManager.set(ANALYSIS_KEY, analysis);
+            ProgressTracker.showNotification('Análisis guardado exitosamente', 'success');
+        }
+
+        // Load analysis
+        function loadAnalysis() {
+            const saved = StorageManager.get(ANALYSIS_KEY);
+            if (!saved) return;
+
+            saved.games.forEach((game, index) => {
+                const form = document.querySelector(`[data-game="${index + 1}"]`);
+                if (form) {
+                    form.querySelector('.game-name').value = game.name || '';
+                    form.querySelector('.game-genre').value = game.genre || '';
+                    form.querySelector('.game-mechanics').value = game.mechanics || '';
+                    form.querySelector('.game-aesthetic').value = game.aesthetic || '';
+                    form.querySelector('.game-narrative').value = game.narrative || '';
+                    form.querySelector('.game-tech').value = game.tech || '';
+                    form.querySelector('.game-popularity').value = game.popularity || '';
+                    form.querySelector('.game-lessons').value = game.lessons || '';
+                    form.querySelector('.game-weaknesses').value = game.weaknesses || '';
+                }
+            });
+        }
+
+        // Generate comparison
+        function generateComparison() {
+            const games = collectAllData();
+
+            if (games.length < 2) {
+                alert('Completa al menos 2 análisis para generar una comparación.');
+                return;
+            }
+
+            let comparisonHTML = `
+        <div class="flex-col gap-4">
+          <div>
+            <h3>🎮 Juegos Analizados</h3>
+            <div class="flex gap-2 mt-2">
+              ${games.map(g => `<span class="badge badge-primary">${g.name}</span>`).join('')}
+            </div>
+          </div>
+
+          <div>
+            <h3>📊 Géneros</h3>
+            <p class="text-secondary">${games.map(g => `${g.name}: <strong>${g.genre}</strong>`).join(' | ')}</p>
+          </div>
+
+          <div>
+            <h3>🎯 Patrones Comunes de Mecánicas</h3>
+            <p class="text-secondary">Analiza qué mecánicas se repiten o son populares entre los juegos que elegiste.</p>
+          </div>
+
+          <div>
+            <h3>🎨 Estilos Visuales</h3>
+            ${games.map(g => `<p><strong>${g.name}:</strong> ${g.aesthetic}</p>`).join('')}
+          </div>
+
+          <div>
+            <h3>⭐ Factores de Popularidad</h3>
+            ${games.map(g => `<p><strong>${g.name}:</strong> ${g.popularity}</p>`).join('')}
+          </div>
+
+          <div>
+            <h3>💡 Aprendizajes Clave</h3>
+            <ul class="objectives-list">
+              ${games.map(g => g.lessons ? `<li>${g.lessons}</li>` : '').join('')}
+            </ul>
+          </div>
+
+          <div class="alert alert-info">
+            <strong>💭 Reflexión:</strong> Con base en estos análisis, ¿qué elementos quieres incorporar en tu propio juego?
+          </div>
+        </div>
+      `;
+
+            document.getElementById('comparison-content').innerHTML = comparisonHTML;
+
+            // Switch to comparison tab
+            document.querySelector('[data-tab="comparison"]').click();
+
+            ProgressTracker.showNotification('Comparación generada', 'success');
+        }
+
+        // Export analysis
+        function exportAnalysis() {
+            const games = collectAllData();
+
+            if (games.length === 0) {
+                alert('No hay análisis para exportar.');
+                return;
+            }
+
+            let markdown = `# Análisis de Juegos de Roblox\n\n`;
+
+            games.forEach((game, index) => {
+                markdown += `## 🎮 Juego ${index + 1}: ${game.name}\n\n`;
+                markdown += `**Género:** ${game.genre}\n\n`;
+                markdown += `### Mecánicas Principales\n${game.mechanics}\n\n`;
+                markdown += `### Estética Visual\n${game.aesthetic}\n\n`;
+                if (game.narrative) markdown += `### Narrativa/Tema\n${game.narrative}\n\n`;
+                if (game.tech) markdown += `### Tecnología\n${game.tech}\n\n`;
+                markdown += `### Factores de Popularidad\n${game.popularity}\n\n`;
+                if (game.lessons) markdown += `### Aprendizajes\n${game.lessons}\n\n`;
+                if (game.weaknesses) markdown += `### Debilidades\n${game.weaknesses}\n\n`;
+                markdown += `---\n\n`;
+            });
+
+            markdown += `*Análisis creado el ${new Date().toLocaleDateString()}*\n`;
+
+            const blob = new Blob([markdown], { type: 'text/markdown' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `Analisis-Juegos-${Date.now()}.md`;
+            a.click();
+            URL.revokeObjectURL(url);
+
+            ProgressTracker.showNotification('Análisis exportado exitosamente', 'success');
+        }
+    </script>
+</body>
+
+</html>
