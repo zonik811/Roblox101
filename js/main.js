@@ -352,7 +352,7 @@ const TabsManager = {
         // Add active to clicked tab
         tab.classList.add('active');
 
-        // Filter day cards based on phase
+        // Handle dashboard phase filtering (special case)
         if (targetId === 'all-days') {
           // Show all cards
           document.querySelectorAll('.card-day').forEach(card => {
@@ -367,6 +367,20 @@ const TabsManager = {
             const cardPhase = parseInt(card.dataset.phase);
             card.style.display = (cardPhase === phaseNumber) ? '' : 'none';
           });
+        } else {
+          // Generic tab switching - hide all tab-content, show target
+          const allTabContents = document.querySelectorAll('.tab-content');
+          allTabContents.forEach(content => {
+            content.classList.remove('active');
+            content.style.display = 'none';
+          });
+
+          // Show target tab content
+          const targetContent = document.getElementById(targetId);
+          if (targetContent) {
+            targetContent.classList.add('active');
+            targetContent.style.display = 'block';
+          }
         }
       });
     });
