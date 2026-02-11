@@ -527,79 +527,547 @@ end)</code></pre>
             </section>
 
             <section data-animate="fadeIn">
-                <h2>📝 Ejercicio Práctico del Día</h2>
+                <h2>🎮 Proyecto Práctico: Parkour Interactivo con Eventos</h2>
 
                 <div class="card"
                     style="background: linear-gradient(135deg, rgba(230, 57, 70, 0.1), rgba(69, 123, 157, 0.1));">
                     <div class="card-header">
-                        <h3 class="card-title">🎮 Minijuego de Recolección</h3>
+                        <h3 class="card-title">🎯 Crea un Parkour Lleno de Interacción</h3>
                     </div>
                     <div class="card-body">
-                        <p>Crea un juego donde los jugadores recolectan monedas y pueden usar power-ups.</p>
+                        <p>Vamos a crear un parkour donde <strong>TODO</strong> es interactivo usando
+                            <strong>Eventos</strong>. Los jugadores tocarán botones, activarán plataformas, recogerán
+                            monedas y usarán habilidades especiales. ¡Todo en tiempo real!</p>
 
-                        <h4>Parte 1: Setup Inicial (15 min)</h4>
+                        <div class="alert alert-info mt-3">
+                            💡 <strong>¿Qué aprenderás?</strong> Cómo usar eventos para hacer que tu juego responda a
+                            TODO lo que hace el jugador.
+                        </div>
+
+                        <h4 class="mt-4">🎯 Lo Que Vamos a Crear</h4>
                         <ul class="objectives-list">
-                            <li>Crea al menos 10 monedas (Parts) en tu mundo</li>
-                            <li>Crea 2 power-ups diferentes (ej: velocidad, salud)</li>
-                            <li>Añade un botón "Reset Monedas" con ClickDetector</li>
+                            <li>Botones que activan puentes/plataformas 🔴 (ClickDetector)</li>
+                            <li>Speed Pads que aceleran al jugador 💨 (Touched)</li>
+                            <li>Jump Pads que te lanzan al aire 🚀 (Touched)</li>
+                            <li>Monedas recolectables con contador 💰 (Touched + Leaderstats)</li>
+                            <li>Habilidad especial con tecla ✨ (UserInputService)</li>
+                            <li>Efectos visuales automáticos 🎆</li>
                         </ul>
+                    </div>
+                </div>
 
-                        <h4 class="mt-4">Parte 2: Sistema de Monedas (30 min)</h4>
-                        <p>Crea un Script que:</p>
-                        <ol class="objectives-list">
-                            <li>Detecte cuando un jugador toca una moneda</li>
-                            <li>Incremente un contador (usa leaderstats)</li>
-                            <li>Destruya la moneda al recogerla</li>
-                            <li>Reproduzca un sonido (opcional)</li>
-                        </ol>
+                <!-- Parte 1: Setup y Leaderstats -->
+                <div class="card mt-3">
+                    <h3>Parte 1: Setup y Sistema de Puntos (15 min)</h3>
 
-                        <pre><code>-- Template de leaderstats
+                    <p>Primero configuraremos el workspace y crearemos el sistema de leaderstats para mostrar puntos.
+                    </p>
+
+                    <div class="accordion">
+                        <div class="accordion-item">
+                            <button class="accordion-header">
+                                <span>Paso 1: Configurar el Workspace</span>
+                                <span class="accordion-icon">▼</span>
+                            </button>
+                            <div class="accordion-content">
+                                <div class="accordion-body">
+                                    <ol>
+                                        <li>Crea una carpeta en Workspace llamada "Parkour"</li>
+                                        <li>Dentro crea subcarpetas:
+                                            <ul>
+                                                <li>"Botones"</li>
+                                                <li>"Plataformas"</li>
+                                                <li>"SpeedPads"</li>
+                                                <li>"JumpPads"</li>
+                                                <li>"Monedas"</li>
+                                            </ul>
+                                        </li>
+                                        <li>Crea una plataforma inicial de 20x1x20</li>
+                                    </ol>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item">
+                            <button class="accordion-header">
+                                <span>📝 Código: Sistema de Leaderstats</span>
+                                <span class="accordion-icon">▼</span>
+                            </button>
+                            <div class="accordion-content">
+                                <div class="accordion-body">
+                                    <p>Crea un Script en ServerScriptService llamado "Leaderstats":</p>
+                                    <pre><code>local Players = game:GetService("Players")
+
 Players.PlayerAdded:Connect(function(player)
+    -- Crear carpeta de leaderstats
     local leaderstats = Instance.new("Folder")
     leaderstats.Name = "leaderstats"
     leaderstats.Parent = player
     
+    -- Crear contador de monedas
     local monedas = Instance.new("IntValue")
     monedas.Name = "Monedas"
     monedas.Value = 0
     monedas.Parent = leaderstats
+    
+    -- Crear contador de saltos totales
+    local saltos = Instance.new("IntValue")
+    saltos.Name = "Saltos"
+    saltos.Value = 0
+    saltos.Parent = leaderstats
+    
+    print(player.Name .. " se unió con leaderstats")
 end)</code></pre>
 
-                        <h4 class="mt-4">Parte 3: Power-Ups (30 min)</h4>
-                        <p>Crea power-ups que:</p>
-                        <ul class="objectives-list">
-                            <li><strong>Velocidad:</strong> Aumenta WalkSpeed por 10 segundos</li>
-                            <li><strong>Salud Extra:</strong> Aumenta MaxHealth temporalmente</li>
-                            <li>Se destruyen al ser recogidos</li>
-                            <li>Reaparecen después de 30 segundos</li>
-                        </ul>
+                                    <div class="alert alert-success mt-2">
+                                        ✅ <strong>Pruébalo:</strong> Dale play y verás los contadores en la parte
+                                        superior!
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
 
-                        <h4 class="mt-4">Parte 4: Botón Reset (20 min)</h4>
-                        <p>El botón debe:</p>
-                        <ul class="objectives-list">
-                            <li>Solo funcione si el jugador tiene 10+ monedas</li>
-                            <li>Cueste 10 monedas usarlo</li>
-                            <li>Regenere todas las monedas del mapa</li>
-                            <li>Muestre un mensaje de confirmación</li>
-                        </ul>
+                <!-- Parte 2: Botones con ClickDetector -->
+                <div class="card mt-3">
+                    <h3>Parte 2: Botones que Activan Puentes 🔴 (20 min)</h3>
 
-                        <h4 class="mt-4">Bonus (15 min)</h4>
-                        <ul class="objectives-list">
-                            <li>Añade una "moneda dorada" que valga 5 monedas normales</li>
-                            <li>Crea un sistema de "combo" (recoger múltiples monedas rápido)</li>
-                            <li>Añade partículas a los power-ups</li>
-                        </ul>
+                    <p>Usaremos <strong>ClickDetector</strong> para crear botones que activan puentes cuando les haces
+                        clic.</p>
 
-                        <div class="alert alert-success mt-3">
-                            ✅ <strong>Al terminar</strong> deberías tener:
-                            <ul>
-                                <li>Sistema de recolección funcional</li>
-                                <li>Al menos 2 power-ups diferentes</li>
-                                <li>Leaderstats mostrando monedas</li>
-                                <li>Botón interactivo con costo</li>
-                                <li>Todo usando eventos correctamente</li>
+                    <div class="accordion">
+                        <div class="accordion-item">
+                            <button class="accordion-header">
+                                <span>Paso 1: Crear el Botón y el Puente</span>
+                                <span class="accordion-icon">▼</span>
+                            </button>
+                            <div class="accordion-content">
+                                <div class="accordion-body">
+                                    <ol>
+                                        <li>Crea un Part rojo (2x2x2) llamado "Boton1" en la carpeta Botones</li>
+                                        <li>Añádele un ClickDetector (Insert Object → ClickDetector)</li>
+                                        <li>Crea un Part verde (15x1x4) llamado "Puente1" a distancia</li>
+                                        <li>Pon el Puente1.Transparency = 0.8 (semitransparente)</li>
+                                        <li>Pon Puente1.CanCollide = false (para que esté desactivado)</li>
+                                    </ol>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item">
+                            <button class="accordion-header">
+                                <span>📝 Código: Botón que Activa Puente</span>
+                                <span class="accordion-icon">▼</span>
+                            </button>
+                            <div class="accordion-content">
+                                <div class="accordion-body">
+                                    <p>Crea un Script dentro del Boton1:</p>
+                                    <pre><code>local boton = script.Parent
+local clickDetector = boton.ClickDetector
+local puente = workspace.Parkour.Plataformas.Puente1
+
+local activado = false
+local duracion = 5  -- segundos que el puente está activo
+
+clickDetector.MouseClick:Connect(function(player)
+    if activado then
+        print("El puente ya está activado")
+        return
+    end
+    
+    activado = true
+    print(player.Name .. " activó el puente!")
+    
+    -- Activar puente (sólido y visible)
+    puente.Transparency = 0.2
+    puente.CanCollide = true
+    puente.BrickColor = BrickColor.new("Bright green")
+    puente.Material = Enum.Material.Neon
+    
+    -- Cambiar color del botón
+    boton.BrickColor = BrickColor.new("Bright green")
+    
+    -- Esperar duración
+    wait(duracion)
+    
+    -- Desactivar puente
+    puente.Transparency = 0.8
+    puente.CanCollide = false
+    puente.BrickColor = BrickColor.new("Medium stone grey")
+    
+    -- Resetear botón
+    boton.BrickColor = BrickColor.new("Bright red")
+    
+    print("¡Puente desactivado!")
+    activado = false
+end)</code></pre>
+
+                                    <div class="alert alert-success mt-2">
+                                        🎉 <strong>¡Pruébalo!</strong> Haz clic en el botón y el puente aparecerá por 5
+                                        segundos!
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Parte 3: Speed Pads -->
+                <div class="card mt-3">
+                    <h3>Parte 3: Speed Pads 💨 (15 min)</h3>
+
+                    <p>Crearemos pads que aumentan la velocidad cuando los tocas usando el evento
+                        <strong>Touched</strong>.</p>
+
+                    <div class="accordion">
+                        <div class="accordion-item">
+                            <button class="accordion-header">
+                                <span>📝 Código: Speed Pad Completo</span>
+                                <span class="accordion-icon">▼</span>
+                            </button>
+                            <div class="accordion-content">
+                                <div class="accordion-body">
+                                    <p>1. Crea un Part azul (6x0.5x6) en la carpeta SpeedPads</p>
+                                    <p>2. Crea un Script dentro del Part:</p>
+                                    <pre><code>local speedPad = script.Parent
+local velocidadBoost = 50  -- Velocidad temporal
+local duracionBoost = 3  -- Cuánto dura el boost
+
+-- Table para guardar jugadores que ya tienen boost
+local jugadoresConBoost = {}
+
+speedPad.Touched:Connect(function(hit)
+    -- Verificar que es un jugador
+    local humanoid = hit.Parent:FindFirstChild("Humanoid")
+    if not humanoid then return end
+    
+    local player = game.Players:GetPlayerFromCharacter(hit.Parent)
+    if not player then return end
+    
+    -- Verificar si ya tiene boost (debounce)
+    if jugadoresConBoost[player.Name] then
+        print(player.Name .. " ya tiene boost")
+        return
+    end
+    
+    -- Marcar que tiene boost
+    jugadoresConBoost[player.Name] = true
+    
+    -- Guardar velocidad original
+    local velocidadOriginal = humanoid.WalkSpeed
+    
+    -- Aplicar boost
+    humanoid.WalkSpeed = velocidadBoost
+    print("💨 " .. player.Name .. " obtuvo speed boost!")
+    
+    -- Efecto visual (opcional)
+    speedPad.BrickColor = BrickColor.new("Bright yellow")
+    
+    -- Esperar duración
+    wait(duracionBoost)
+    
+    -- Restaurar velocidad
+    if humanoid then
+        humanoid.WalkSpeed = velocidadOriginal
+    end
+    
+    -- Resetear visual
+    speedPad.BrickColor = BrickColor.new("Bright blue")
+    
+    -- Esperar cooldown antes de poder usar de nuevo
+    wait(1)
+    jugadoresConBoost[player.Name] = nil
+end)</code></pre>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Parte 4: Jump Pads -->
+                <div class="card mt-3">
+                    <h3>Parte 4: Jump Pads 🚀 (20 min)</h3>
+
+                    <p>Pads que te lanzan en dirección hacia arriba (o cualquier dirección que quieras).</p>
+
+                    <div class="accordion">
+                        <div class="accordion-item">
+                            <button class="accordion-header">
+                                <span>📝 Código: Jump Pad que te Lanza</span>
+                                <span class="accordion-icon">▼</span>
+                            </button>
+                            <div class="accordion-content">
+                                <div class="accordion-body">
+                                    <p>1. Crea un Part rojo (6x0.5x6) en JumpPads</p>
+                                    <p>2. Crea un Script dentro:</p>
+                                    <pre><code>local jumpPad = script.Parent
+local fuerzaSalto = Vector3.new(0, 100, 0)  -- Hacia arriba
+local debounceTable = {}
+
+jumpPad.Touched:Connect(function(hit)
+    local humanoid = hit.Parent:FindFirstChild("Humanoid")
+    if not humanoid then return end
+    
+    local player = game.Players:GetPlayerFromCharacter(hit.Parent)
+    if not player then return end
+    
+    -- Debounce para evitar múltiples saltos
+    if debounceTable[player.Name] then return end
+    debounceTable[player.Name] = true
+    
+    -- Obtener el HumanoidRootPart para aplicar fuerza
+    local rootPart = hit.Parent:FindFirstChild("HumanoidRootPart")
+    if rootPart then
+        -- Aplicar fuerza de salto
+        local bodyVelocity = Instance.new("BodyVelocity")
+        bodyVelocity.Velocity = fuerzaSalto
+        bodyVelocity.MaxForce = Vector3.new(0, math.huge, 0)
+        bodyVelocity.Parent = rootPart
+        
+        -- Incrementar contador de saltos en leaderstats
+        if player.leaderstats and player.leaderstats:FindFirstChild("Saltos") then
+            player.leaderstats.Saltos.Value = player.leaderstats.Saltos.Value + 1
+        end
+        
+        -- Efecto visual
+        jumpPad.BrickColor = BrickColor.new("Bright yellow")
+        
+        print("🚀 " .. player.Name .. " fue lanzado!")
+        
+        -- Eliminar bodyVelocity después de un momento
+        wait(0.2)
+        bodyVelocity:Destroy()
+        
+        -- Resetear visual
+        jumpPad.BrickColor = BrickColor.new("Bright red")
+    end
+    
+    -- Cooldown
+    wait(0.5)
+    debounceTable[player.Name] = nil
+end)</code></pre>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Parte 5: Monedas Recolectables -->
+                <div class="card mt-3">
+                    <h3>Parte 5: Monedas Recolectables 💰 (20 min)</h3>
+
+                    <p>Crearemos monedas que desaparecen al tocarlas y aumentan tu contador.</p>
+
+                    <div class="accordion">
+                        <div class="accordion-item">
+                            <button class="accordion-header">
+                                <span>📝 Código: Moneda Recolectable con Respawn</span>
+                                <span class="accordion-icon">▼</span>
+                            </button>
+                            <div class="accordion-content">
+                                <div class="accordion-body">
+                                    <p>1. Crea un Part amarillo en forma de cilindro (3x0.5x3)</p>
+                                    <p>2. Ponle CanCollide = false</p>
+                                    <p>3. Crea un Script dentro:</p>
+                                    <pre><code>local moneda = script.Parent
+local tiempoRespawn = 10  -- Segundos para reaparecer
+local valor = 1  -- Cuántas monedas da
+
+-- Guardar posición original
+local posicionOriginal = moneda.Position
+local recolectada = false
+
+moneda.Touched:Connect(function(hit)
+    if recolectada then return end
+    
+    local humanoid = hit.Parent:FindFirstChild("Humanoid")
+    if not humanoid then return end
+    
+    local player = game.Players:GetPlayerFromCharacter(hit.Parent)
+    if not player then return end
+    
+    -- Marcar como recolectada
+    recolectada = true
+    
+    -- Añadir monedas al jugador
+    if player.leaderstats and player.leaderstats:FindFirstChild("Monedas") then
+        player.leaderstats.Monedas.Value = player.leaderstats.Monedas.Value + valor
+    end
+    
+    print("💰 " .. player.Name .. " recogió una moneda!")
+    
+    -- Efecto de desaparición
+    for i = 1, 10 do
+        moneda.Transparency = i / 10
+        moneda.Size = moneda.Size * 0.9
+        wait(0.05)
+    end
+    
+    -- Esconder completamente
+    moneda.Transparency = 1
+    
+    -- Esperar tiempo de respawn
+    wait(tiempoRespawn)
+    
+    -- Reaparecer
+    moneda.Position = posicionOriginal
+    moneda.Size = Vector3.new(3, 0.5, 3)  -- Tamaño original
+    
+    -- Efecto de reaparición
+    for i = 10, 1, -1 do
+        moneda.Transparency = i / 10
+        wait(0.05)
+    end
+    
+    moneda.Transparency = 0
+    recolectada = false
+end)</code></pre>
+
+                                    <div class="alert alert-info mt-2">
+                                        💡 <strong>Tip:</strong> Duplica la moneda varias veces (Ctrl+D) para llenar tu
+                                        parkour de monedas!
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Parte 6: Habilidad con Tecla -->
+                <div class="card mt-3">
+                    <h3>Parte 6: Habilidad Especial con Tecla ✨ (20 min)</h3>
+
+                    <p>Usaremos <strong>UserInputService</strong> para crear una habilidad que se activa con una tecla.
+                    </p>
+
+                    <div class="accordion">
+                        <div class="accordion-item">
+                            <button class="accordion-header">
+                                <span>📝 Código: Habilidad de Doble Salto (Tecla Q)</span>
+                                <span class="accordion-icon">▼</span>
+                            </button>
+                            <div class="accordion-content">
+                                <div class="accordion-body">
+                                    <p>Crea un <strong>LocalScript</strong> en StarterPlayer → StarterCharacterScripts:
+                                    </p>
+                                    <pre><code>local UserInputService = game:GetService("UserInputService")
+local player = game.Players.LocalPlayer
+local character = script.Parent
+local humanoid = character:WaitForChild("Humanoid")
+local rootPart = character:WaitForChild("HumanoidRootPart")
+
+local dobleSaltoDisponible = true
+local cooldown = 5  -- segundos
+
+UserInputService.InputBegan:Connect(function(input, gameProcessed)
+    if gameProcessed then return end
+    
+    -- Detectar tecla Q
+    if input.KeyCode == Enum.KeyCode.Q then
+        if not dobleSaltoDisponible then
+            print("⏳ Habilidad en cooldown...")
+            return
+        end
+        
+        -- Verificar que el jugador está vivo
+        if humanoid.Health <= 0 then return end
+        
+        -- Desactivar habilidad
+        dobleSaltoDisponible = false
+        
+        -- Aplicar doble salto
+        local bodyVelocity = Instance.new("BodyVelocity")
+        bodyVelocity.Velocity = Vector3.new(0, 60, 0)
+        bodyVelocity.MaxForce = Vector3.new(0, math.huge, 0)
+        bodyVelocity.Parent = rootPart
+        
+        -- Efecto visual (partícula)
+        local particula = Instance.new("Part")
+        particula.Size = Vector3.new(4, 0.2, 4)
+        particula.Position = rootPart.Position - Vector3.new(0, 2, 0)
+        particula.Anchored = true
+        particula.CanCollide = false
+        particula.BrickColor = BrickColor.new("Cyan")
+        particula.Material = Enum.Material.Neon
+        particula.Transparency = 0.5
+        particula.Parent = workspace
+        
+        print("✨ ¡Doble salto activado!")
+        
+        -- Eliminar efectos después de un momento
+        wait(0.2)
+        bodyVelocity:Destroy()
+        
+        -- Desvanecer partícula
+        for i = 1, 10 do
+            particula.Transparency = 0.5 + (i * 0.05)
+            particula.Size = particula.Size + Vector3.new(0.5, 0, 0.5)
+            wait(0.05)
+        end
+        particula:Destroy()
+        
+        -- Cooldown
+        wait(cooldown)
+        dobleSaltoDisponible = true
+        print("✅ ¡Doble salto listo!")
+    end
+end)</code></pre>
+
+                                    <div class="alert alert-warning mt-2">
+                                        ⚠️ <strong>Importante:</strong> Este script DEBE ir en StarterCharacterScripts
+                                        (LocalScript), NO en ServerScriptService.
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Resumen Final -->
+                <div class="card mt-3"
+                    style="background: linear-gradient(135deg, rgba(40, 167, 69, 0.1), rgba(255, 193, 7, 0.1));">
+                    <h3>🎉 ¡Proyecto Completado!</h3>
+                    <p><strong>Has dominado los eventos en Roblox:</strong></p>
+
+                    <div class="grid grid-2">
+                        <div>
+                            <h4>⚡ Eventos que usaste:</h4>
+                            <ul class="objectives-list">
+                                <li><code>ClickDetector.MouseClick</code> - Botones</li>
+                                <li><code>Part.Touched</code> - Speed pads, jump pads, monedas</li>
+                                <li><code>UserInputService.InputBegan</code> - Habilidades</li>
+                                <li><code>Players.PlayerAdded</code> - Leaderstats</li>
                             </ul>
                         </div>
+                        <div>
+                            <h4>🎮 Mecánicas creadas:</h4>
+                            <ul class="objectives-list">
+                                <li>Sistema de puntos (leaderstats)</li>
+                                <li>Botones interactivos</li>
+                                <li>Power-ups (velocidad y salto)</li>
+                                <li>Objetos recolectables</li>
+                                <li>Habilidades especiales</li>
+                                <li>Sistema de debounce/cooldown</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="alert alert-success mt-3">
+                        ✅ <strong>¡Excelente!</strong> Ahora sabes cómo hacer que tu juego responda a TODO lo que hace
+                        el jugador.
+                    </div>
+
+                    <div class="alert alert-info mt-3">
+                        💡 <strong>Ideas para extender tu parkour:</strong>
+                        <ul>
+                            <li>Añade puertas que se abren con botones</li>
+                            <li>Crea zonas de teletransporte</li>
+                            <li>Añade power-ups más creativos (invisibilidad, volar)</li>
+                            <li>Crea un sistema de vidas con evento Humanoid.Died</li>
+                            <li>Añade un timer/cronometro</li>
+                            <li>Crea checkpoints que guardan tu progreso</li>
+                        </ul>
                     </div>
                 </div>
             </section>

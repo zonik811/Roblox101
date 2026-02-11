@@ -546,81 +546,458 @@ table.sort(nums)
             </section>
 
             <section data-animate="fadeIn">
-                <h2>📝 Ejercicio Práctico del Día</h2>
+                <h2>🎮 Proyecto Práctico: Obby con Plataformas Móviles</h2>
 
                 <div class="card"
                     style="background: linear-gradient(135deg, rgba(230, 57, 70, 0.1), rgba(69, 123, 157, 0.1));">
                     <div class="card-header">
-                        <h3 class="card-title">🎮 Sistema de Inventario y Tienda</h3>
+                        <h3 class="card-title">🚀 Crea tu Primer Obby Interactivo</h3>
                     </div>
                     <div class="card-body">
-                        <p>Crea un sistema completo de inventario con tienda para tu juego.</p>
-
-                        <h4>Parte 1: Crear la Tienda (25 min)</h4>
-                        <p>Crea una table con al menos 5 items a la venta:</p>
-                        <pre><code>local tienda = {
-    {nombre = "Espada", precio = 100, dano = 10},
-    {nombre = "Escudo", precio = 75, defensa = 5},
-    -- ... añade al menos 3 más
-}</code></pre>
-
-                        <p class="mt-2">Funciones requeridas:</p>
-                        <ul class="objectives-list">
-                            <li><code>mostrarTienda()</code> - Muestra todos los items con un loop</li>
-                            <li><code>buscarItem(nombre)</code> - Encuentra un item por nombre</li>
-                        </ul>
-
-                        <h4 class="mt-4">Parte 2: Sistema de Inventario (30 min)</h4>
-                        <p>Crea un inventario del jugador:</p>
-                        <pre><code>local inventario = {
-    oro = 500,
-    items = {}
-}</code></pre>
-
-                        <p class="mt-2">Funciones requeridas:</p>
-                        <ul class="objectives-list">
-                            <li><code>comprarItem(nombreItem)</code> - Compra si tienes suficiente oro</li>
-                            <li><code>venderItem(nombreItem)</code> - Vende por la mitad del precio</li>
-                            <li><code>mostrarInventario()</code> - Lista todo lo que tienes</li>
-                            <li><code>contarItems()</code> - Devuelve cuántos items diferentes tienes</li>
-                        </ul>
-
-                        <h4 class="mt-4">Parte 3: Estadísticas (20 min)</h4>
-                        <p>Añade funciones de análisis:</p>
-                        <ul class="objectives-list">
-                            <li><code>calcularDanoTotal()</code> - Suma el daño de todas las armas</li>
-                            <li><code>calcularDefensaTotal()</code> - Suma la defensa de todos los escudos</li>
-                            <li><code>itemMasCaro()</code> - Encuentra el item más valioso en el inventario</li>
-                        </ul>
-
-                        <h4 class="mt-4">Parte 4: Pruebas (15 min)</h4>
-                        <p>Simula una sesión de juego:</p>
-                        <pre><code>mostrarTienda()
-comprarItem("Espada")
-comprarItem("Escudo")
-mostrarInventario()
-print("Daño total:", calcularDanoTotal())
-venderItem("Escudo")
-print("Oro restante:", inventario.oro)</code></pre>
+                        <p>Vamos a crear un Obby completo con plataformas que se mueven, giran y objetos visuales usando <strong>Loops y Tables</strong>. ¡Todo lo verás moverse en tiempo real en Roblox Studio!</p>
 
                         <div class="alert alert-info mt-3">
-                            💡 <strong>Bonus:</strong>
-                            <ul>
-                                <li>Límite de capacidad en el inventario (máx 10 items)</li>
-                                <li>Descuentos aleatorios con <code>math.random()</code></li>
-                                <li>Sistema de "items únicos" (solo puedes tener 1)</li>
-                            </ul>
+                            💡 <strong>¿Qué es un Obby?</strong> Es un obstacle course (carrera de obstáculos) donde el jugador debe saltar entre plataformas para llegar a la meta.
                         </div>
 
-                        <div class="alert alert-success mt-3">
-                            ✅ <strong>Al terminar</strong> deberías tener:
-                            <ul>
-                                <li>Una tienda funcional con múltiples items</li>
-                                <li>Sistema de compra/venta completo</li>
-                                <li>Al menos 8 funciones trabajando juntas</li>
-                                <li>Uso extensivo de loops y tables</li>
+                        <h4 class="mt-4">🎯 Lo Que Vamos a Crear</h4>
+                        <ul class="objectives-list">
+                            <li>Plataformas que se mueven horizontalmente ⬅️➡️</li>
+                            <li>Plataformas que suben y bajan ⬆️⬇️</li>
+                            <li>Plataformas giratorias 🔄</li>
+                            <li>Sistema de checkpoints con tables 🚩</li>
+                            <li>Efectos visuales automáticos ✨</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Parte 1: Preparación -->
+                <div class="card mt-3">
+                    <h3>Parte 1: Preparación (10 min)</h3>
+                    <div class="accordion">
+                        <div class="accordion-item">
+                            <button class="accordion-header">
+                                <span>Paso 1: Configurar el Workspace</span>
+                                <span class="accordion-icon">▼</span>
+                            </button>
+                            <div class="accordion-content">
+                                <div class="accordion-body">
+                                    <ol>
+                                        <li>Abre Roblox Studio y crea un nuevo proyecto (Baseplate)</li>
+                                        <li>En el Workspace, crea una carpeta llamada "Obby"</li>
+                                        <li>Dentro de "Obby", crea 3 carpetas más:
+                                            <ul>
+                                                <li>"PlataformasMoviles"</li>
+                                                <li>"Checkpoints"</li>
+                                                <li>"Efectos"</li>
+                                            </ul>
+                                        </li>
+                                        <li>Crea un Part (plataforma de inicio) de tamaño 20x1x20</li>
+                                        <li>Ancla la plataforma (Anchored = true)</li>
+                                    </ol>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Parte 2: Plataformas Horizontales -->
+                <div class="card mt-3">
+                    <h3>Parte 2: Plataformas Horizontales ⬅️➡️ (20 min)</h3>
+                    
+                    <p>Primero crearemos plataformas que se mueven de lado a lado usando un <strong>while loop</strong>.</p>
+
+                    <div class="accordion">
+                        <div class="accordion-item">
+                            <button class="accordion-header">
+                                <span>📝 Código: Plataforma Horizontal</span>
+                                <span class="accordion-icon">▼</span>
+                            </button>
+                            <div class="accordion-content">
+                                <div class="accordion-body">
+                                    <pre><code>-- Crea un Script en ServerScriptService
+local plataforma = Instance.new("Part")
+plataforma.Size = Vector3.new(8, 1, 8)
+plataforma.Position = Vector3.new(0, 5, 20)
+plataforma.Anchored = true
+plataforma.BrickColor = BrickColor.new("Bright blue")
+plataforma.Material = Enum.Material.Neon
+plataforma.Parent = workspace.Obby.PlataformasMoviles
+
+-- Configuración del movimiento
+local posicionInicial = plataforma.Position
+local distancia = 15  -- Cuánto se mueve
+local velocidad = 0.05  -- Qué tan rápido
+local direccion = 1  -- 1 = derecha, -1 = izquierda
+
+-- Loop infinito de movimiento
+while true do
+    -- Mover la plataforma
+    plataforma.Position = plataforma.Position + Vector3.new(velocidad * direccion, 0, 0)
+    
+    -- Verificar si llegó al límite
+    local distanciaRecorrida = math.abs(plataforma.Position.X - posicionInicial.X)
+    
+    if distanciaRecorrida >= distancia then
+        direccion = direccion * -1  -- Cambiar dirección
+    end
+    
+    wait(0.03)  -- 30 FPS
+end</code></pre>
+
+                                    <div class="alert alert-success mt-2">
+                                        ✅ <strong>Pruébalo:</strong> Dale play y verás la plataforma moverse de izquierda a derecha!
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="accordion-item">
+                            <button class="accordion-header">
+                                <span>🔄 Crear Múltiples Plataformas con FOR Loop</span>
+                                <span class="accordion-icon">▼</span>
+                            </button>
+                            <div class="accordion-content">
+                                <div class="accordion-body">
+                                    <p>Ahora usemos un <strong>for loop</strong> para crear varias plataformas:</p>
+                                    <pre><code>-- Crear 5 plataformas horizontales en fila
+for i = 1, 5 do
+    local plataforma = Instance.new("Part")
+    plataforma.Size = Vector3.new(6, 1, 6)
+    plataforma.Position = Vector3.new(0, 5, 20 + (i * 15))  -- Separadas 15 studs
+    plataforma.Anchored = true
+    plataforma.BrickColor = BrickColor.new("Bright blue")
+    plataforma.Material = Enum.Material.Neon
+    plataforma.Name = "PlataformaH" .. i
+    plataforma.Parent = workspace.Obby.PlataformasMoviles
+    
+    -- Cada plataforma se mueve a diferente velocidad
+    local velocidad = 0.03 + (i * 0.01)
+    local distancia = 10 + (i * 2)
+    local posInicial = plataforma.Position
+    local dir = 1
+    
+    -- Corrutina para que cada una se mueva independientemente
+    coroutine.wrap(function()
+        while true do
+            plataforma.Position = plataforma.Position + Vector3.new(velocidad * dir, 0, 0)
+            
+            if math.abs(plataforma.Position.X - posInicial.X) >= distancia then
+                dir = dir * -1
+            end
+            
+            wait(0.03)
+        end
+    end)()
+end
+
+print("✅ 5 plataformas horizontales creadas!")</code></pre>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Parte 3: Plataformas Verticales -->
+                <div class="card mt-3">
+                    <h3>Parte 3: Plataformas Verticales ⬆️⬇️ (15 min)</h3>
+                    
+                    <div class="accordion">
+                        <div class="accordion-item">
+                            <button class="accordion-header">
+                                <span>📝 Código: Plataformas que Suben y Bajan</span>
+                                <span class="accordion-icon">▼</span>
+                            </button>
+                            <div class="accordion-content">
+                                <div class="accordion-body">
+                                    <pre><code>-- Crear 3 plataformas que suben y bajan
+for i = 1, 3 do
+    local plataforma = Instance.new("Part")
+    plataforma.Size = Vector3.new(8, 1, 8)
+    plataforma.Position = Vector3.new(20, 10, 30 + (i * 20))
+    plataforma.Anchored = true
+    plataforma.BrickColor = BrickColor.new("Bright green")
+    plataforma.Material = Enum.Material.Neon
+    plataforma.Name = "PlataformaV" .. i
+    plataforma.Parent = workspace.Obby.PlataformasMoviles
+    
+    local posInicial = plataforma.Position
+    local alturaMax = 15  -- Cuánto sube
+    local velocidad = 0.08
+    local direccion = 1  -- 1 = arriba, -1 = abajo
+    
+    coroutine.wrap(function()
+        while true do
+            -- Mover verticalmente (eje Y)
+            plataforma.Position = plataforma.Position + Vector3.new(0, velocidad * direccion, 0)
+            
+            local alturaRecorrida = math.abs(plataforma.Position.Y - posInicial.Y)
+            
+            if alturaRecorrida >= alturaMax then
+                direccion = direccion * -1
+            end
+            
+            wait(0.03)
+        end
+    end)()
+end
+
+print("✅ 3 plataformas verticales creadas!")</code></pre>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Parte 4: Plataformas Giratorias -->
+                <div class="card mt-3">
+                    <h3>Parte 4: Plataformas Giratorias 🔄 (20 min)</h3>
+                    
+                    <div class="accordion">
+                        <div class="accordion-item">
+                            <button class="accordion-header">
+                                <span>📝 Código: Plataformas que Giran</span>
+                                <span class="accordion-icon">▼</span>
+                            </button>
+                            <div class="accordion-content">
+                                <div class="accordion-body">
+                                    <pre><code>-- Crear plataforma giratoria con parts alrededor
+local centro = Instance.new("Part")
+centro.Size = Vector3.new(2, 1, 2)
+centro.Position = Vector3.new(-20, 10, 50)
+centro.Anchored = true
+centro.Transparency = 0.5
+centro.BrickColor = BrickColor.new("Dark stone grey")
+centro.Parent = workspace.Obby.PlataformasMoviles
+
+-- Crear parts que giran alrededor del centro usando una table
+local plataformasGiratorias = {}
+local numPlataformas = 4
+
+for i = 1, numPlataformas do
+    local plat = Instance.new("Part")
+    plat.Size = Vector3.new(6, 1, 6)
+    plat.Anchored = true
+    plat.BrickColor = BrickColor.new("Bright red")
+    plat.Material = Enum.Material.Neon
+    plat.Parent = workspace.Obby.PlataformasMoviles
+    
+    -- Guardar en la table
+    table.insert(plataformasGiratorias, plat)
+end
+
+-- Loop infinito para girarlas
+local angulo = 0
+local radio = 12  -- Distancia del centro
+
+while true do
+    angulo = angulo + 0.02  -- Velocidad de rotación
+    
+    -- Actualizar posición de cada plataforma
+    for i, plataforma in ipairs(plataformasGiratorias) do
+        -- Calcular ángulo único para cada plataforma
+        local anguloPlataforma = angulo + (i * (math.pi * 2 / numPlataformas))
+        
+        -- Posición circular usando trigonometría
+        local x = centro.Position.X + math.cos(anguloPlataforma) * radio
+        local z = centro.Position.Z + math.sin(anguloPlataforma) * radio
+        
+        plataforma.Position = Vector3.new(x, centro.Position.Y, z)
+    end
+    
+    wait(0.03)
+end</code></pre>
+
+                                    <div class="alert alert-success mt-2">
+                                        🎉 <strong>¡Increíble!</strong> Ahora tienes plataformas que giran en círculo. Intenta saltar entre ellas!
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Parte 5: Sistema de Checkpoints -->
+                <div class="card mt-3">
+                    <h3>Parte 5: Sistema de Checkpoints 🚩 (20 min)</h3>
+                    
+                    <p>Usaremos <strong>tables</strong> para guardar los checkpoints y teleportar al jugador si cae.</p>
+
+                    <div class="accordion">
+                        <div class="accordion-item">
+                            <button class="accordion-header">
+                                <span>📝 Código: Checkpoints con Tables</span>
+                                <span class="accordion-icon">▼</span>
+                            </button>
+                            <div class="accordion-content">
+                                <div class="accordion-body">
+                                    <pre><code>-- Table para guardar posiciones de checkpoints
+local checkpoints = {
+    {pos = Vector3.new(0, 5, 0), nombre = "Inicio"},
+    {pos = Vector3.new(0, 5, 40), nombre = "Checkpoint 1"},
+    {pos = Vector3.new(20, 10, 70), nombre = "Checkpoint 2"},
+    {pos = Vector3.new(-20, 10, 100), nombre = "Checkpoint 3"},
+    {pos = Vector3.new(0, 5, 130), nombre = "¡META!"}
+}
+
+-- Crear parts visuales para los checkpoints
+for i, checkpoint in ipairs(checkpoints) do
+    local part = Instance.new("Part")
+    part.Size = Vector3.new(10, 1, 10)
+    part.Position = checkpoint.pos
+    part.Anchored = true
+    part.CanCollide = false
+    part.Transparency = 0.5
+    
+    -- Color diferente para la meta
+    if i == #checkpoints then
+        part.BrickColor = BrickColor.new("Bright yellow")
+    else
+        part.BrickColor = BrickColor.new("Lime green")
+    end
+    
+    part.Material = Enum.Material.Neon
+    part.Name = "Checkpoint" .. i
+    part.Parent = workspace.Obby.Checkpoints
+    
+    -- Añadir brillo
+    local light = Instance.new("PointLight")
+    light.Brightness = 2
+    light.Range = 15
+    light.Color = part.Color
+    light.Parent = part
+end
+
+-- Table para guardar el último checkpoint de cada jugador
+local jugadoresCheckpoints = {}
+
+-- Detectar cuando un jugador toca un checkpoint
+for i, checkpoint in ipairs(checkpoints) do
+    local part = workspace.Obby.Checkpoints:FindFirstChild("Checkpoint" .. i)
+    
+    part.Touched:Connect(function(hit)
+        local humanoid = hit.Parent:FindFirstChild("Humanoid")
+        if humanoid then
+            local jugador = game.Players:GetPlayerFromCharacter(hit.Parent)
+            if jugador then
+                -- Guardar checkpoint en la table
+                jugadoresCheckpoints[jugador.Name] = checkpoint.pos
+                print(jugador.Name .. " alcanzó: " .. checkpoint.nombre)
+            end
+        end
+    end)
+end
+
+-- Detectar si el jugador cae
+local killHeight = -10
+
+game.Players.PlayerAdded:Connect(function(jugador)
+    jugador.CharacterAdded:Connect(function(character)
+        local humanoid = character:WaitForChild("Humanoid")
+        
+        -- Revisar altura constantemente
+        while wait(0.5) do
+            if character.PrimaryPart and character.PrimaryPart.Position.Y < killHeight then
+                -- Teleportar al último checkpoint
+                local ultimoCheckpoint = jugadoresCheckpoints[jugador.Name]
+                if ultimoCheckpoint then
+                    character:SetPrimaryPartCFrame(CFrame.new(ultimoCheckpoint))
+                else
+                    -- Si no tiene checkpoint, ir al inicio
+                    character:SetPrimaryPartCFrame(CFrame.new(checkpoints[1].pos))
+                end
+            end
+        end
+    end)
+end)
+
+print("✅ Sistema de checkpoints activado!")</code></pre>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Parte 6: Efectos Visuales -->
+                <div class="card mt-3">
+                    <h3>Parte 6: Efectos Visuales ✨ (15 min)</h3>
+                    
+                    <div class="accordion">
+                        <div class="accordion-item">
+                            <button class="accordion-header">
+                                <span>📝 Código: Cambio de Colores con Loop</span>
+                                <span class="accordion-icon">▼</span>
+                            </button>
+                            <div class="accordion-content">
+                                <div class="accordion-body">
+                                    <pre><code>-- Hacer que todas las plataformas cambien de color automáticamente
+local colores = {
+    BrickColor.new("Bright red"),
+    BrickColor.new("Bright blue"),
+    BrickColor.new("Bright green"),
+    BrickColor.new("Bright yellow"),
+    BrickColor.new("Bright violet"),
+    BrickColor.new("Bright orange")
+}
+
+local todasPlataformas = workspace.Obby.PlataformasMoviles:GetChildren()
+
+while true do
+    -- Iterar sobre la table de colores
+    for _, color in ipairs(colores) do
+        -- Cambiar el color de todas las plataformas
+        for _, plataforma in ipairs(todasPlataformas) do
+            if plataforma:IsA("Part") then
+                plataforma.BrickColor = color
+            end
+        end
+        wait(1)  -- Cambiar cada segundo
+    end
+end</code></pre>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Resumen Final -->
+                <div class="card mt-3" style="background: linear-gradient(135deg, rgba(40, 167, 69, 0.1), rgba(255, 193, 7, 0.1));">
+                    <h3>🎉 ¡Proyecto Completado!</h3>
+                    <p><strong>Has aprendido a usar loops y tables de forma práctica:</strong></p>
+                    
+                    <div class="grid grid-2">
+                        <div>
+                            <h4>🔄 Loops que usaste:</h4>
+                            <ul class="objectives-list">
+                                <li><code>while true do</code> - Movimiento continuo</li>
+                                <li><code>for i = 1, 5 do</code> - Crear múltiples objetos</li>
+                                <li><code>for _, item in ipairs()</code> - Iterar tables</li>
                             </ul>
                         </div>
+                        <div>
+                            <h4>🗂️ Tables que usaste:</h4>
+                            <ul class="objectives-list">
+                                <li>Table de checkpoints (array de diccionarios)</li>
+                                <li>Table de plataformas giratorias</li>
+                                <li>Table de colores</li>
+                                <li>Table de jugadores y sus checkpoints</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="alert alert-success mt-3">
+                        ✅ <strong>¡Excelente trabajo!</strong> Ahora sabes cómo crear juegos dinámicos con objetos en movimiento.
+                    </div>
+
+                    <div class="alert alert-info mt-3">
+                        💡 <strong>Ideas para extender tu Obby:</strong>
+                        <ul>
+                            <li>Añade plataformas que desaparecen y reaparecen</li>
+                            <li>Crea plataformas que cambian de tamaño</li>
+                            <li>Añade un sistema de tiempo/timer</li>
+                            <li>Crea power-ups que el jugador puede recoger</li>
+                            <li>Añade un leaderboard con la table de jugadores</li>
+                        </ul>
                     </div>
                 </div>
             </section>
